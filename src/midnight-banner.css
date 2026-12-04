@@ -53,3 +53,5 @@
 .editorial-role span{color:#a98bea;margin:0 .3em}
 .midnight-banner+.hero .hero-text{max-width:62ch;line-height:1.75}
 @media(max-width:700px){.midnight-banner+.hero h1.editorial-name{font-size:clamp(34px,9vw,48px)}.editorial-role{font-size:15px}}
+
+.editorial-social{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:24px}.editorial-social a{display:inline-flex;align-items:center;gap:7px;font-size:13px;text-decoration:none;transition:color .2s}.editorial-social svg{width:17px;height:17px;flex:none}.editorial-social a:hover{color:#bda5f5}.editorial-social a:focus-visible{outline:2px solid #a98bea;outline-offset:5px;border-radius:3px}
