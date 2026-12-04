@@ -104,8 +104,9 @@ function App() {
         {route === '/' && (<section className="hero wrap" id="home">
           <div className="hero-content">
             <div className="available"><i/> OPEN TO REMOTE ROLES, INTERNSHIPS & FREELANCE WORK</div><Clock/>
-            <div className="eyebrow">HELLO, I’M ASHMIT KUMAR <span className="mini-spark">✳</span></div>
-            <h1>Building useful software with <em>AI.</em></h1>
+            <div className="eyebrow editorial-kicker">HELLO, I’M</div>
+            <h1 className="editorial-name">Ashmit Kumar<span>.</span></h1>
+            <p className="editorial-role">Software developer <span>·</span> Applied AI &amp; automation</p>
             <p className="hero-text">Computer science student and developer exploring applied AI, automation and full-stack engineering. I turn ideas into practical software, one project at a time.</p>
             <div className="hero-actions">
               <Link to="/projects" className="btn btn-primary">Explore my work <Arrow diagonal/></Link>
