@@ -125,3 +125,23 @@ html body,html body button,html body input,html body textarea,html body select,h
 @keyframes zenitsu-charge{0%,100%{opacity:0}22%{opacity:.85}55%{opacity:.35}}
 @media(max-width:700px){.zenitsu-art{background-position:58% center}}
 @media(prefers-reduced-motion:reduce){.zenitsu-art{transition:none;transform:none!important}.zenitsu-atmosphere{animation:none!important}}
+
+/* Cinematic thunder sequence — no continuous animation at idle. */
+.wrap.breathing-banner{height:270px}
+.zenitsu-electric,.zenitsu-sparks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0}
+.zenitsu-electric .electric-bloom{stroke:#ffad25;stroke-width:7}
+.zenitsu-electric .electric-core{stroke:#fff0ae;stroke-width:1.8}
+.zenitsu-electric path{stroke-dasharray:.16 .84;stroke-dashoffset:1}
+.breathing-banner[data-active=true] .zenitsu-electric{animation:thunder-envelope 2.2s ease both}
+.breathing-banner[data-active=true] .zenitsu-electric path{animation:thunder-travel .8s .45s ease-out both}
+.breathing-banner[data-active=true] .zenitsu-sparks{opacity:1}
+.zenitsu-sparks i{position:absolute;width:3px;height:3px;border-radius:50%;background:#ffe5a0;box-shadow:0 0 7px #ffb62d;opacity:0}
+.breathing-banner[data-active=true] .zenitsu-sparks i{animation:thunder-spark 1.3s ease-out both}
+:root:not([data-theme=light]) .breathing-banner[data-active=true] .zenitsu-atmosphere{animation:thunder-charge 2.2s ease both}
+@keyframes thunder-envelope{0%,18%,100%{opacity:0}35%{opacity:.85}60%{opacity:.4}85%{opacity:0}}
+@keyframes thunder-travel{from{stroke-dashoffset:1}to{stroke-dashoffset:-.16}}
+@keyframes thunder-spark{0%{opacity:0;transform:translate(0,0)}25%{opacity:.85}100%{opacity:0;transform:translate(var(--drift),-48px) scale(.3)}}
+@keyframes thunder-charge{0%,100%{opacity:0}25%{opacity:.35}42%{opacity:.75}75%{opacity:.15}}
+:root[data-theme=light] .zenitsu-electric,:root[data-theme=light] .zenitsu-sparks{display:none}
+@media(max-width:700px){.wrap.breathing-banner{height:175px}}
+@media(prefers-reduced-motion:reduce){.zenitsu-electric,.zenitsu-sparks{display:none}}
