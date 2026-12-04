@@ -32,3 +32,5 @@
 .midnight-banner+.hero .portrait-frame:hover{box-shadow:0 0 0 4px var(--bg),0 0 24px #a879e888}
 .midnight-sky{background-size:cover;background-position:center 25%}
 @media(max-width:700px){.midnight-banner+.hero .hero-visual{width:96px;margin-top:-48px}}
+
+.midnight-sky{background:#10132f url('/midnight-banner.svg') center center/cover no-repeat}
