@@ -44,3 +44,12 @@
 
 .midnight-banner+.hero .portrait-frame img{transform:none;object-position:center}
 .about-portrait{max-width:220px;margin:24px 0}.about-portrait img{display:block;width:100%;border-radius:20px;border:1px solid var(--line)}
+
+/* V4.3 editorial identity */
+.midnight-banner+.hero .editorial-kicker{letter-spacing:.16em;font-size:11px;margin-top:18px}
+.midnight-banner+.hero h1.editorial-name{font-size:clamp(38px,6vw,64px);line-height:1.06;letter-spacing:-.055em;margin:8px 0 10px}
+.editorial-name span{color:#a98bea}
+.editorial-role{font-size:clamp(15px,2vw,20px);line-height:1.5;margin:0 0 18px;font-weight:500}
+.editorial-role span{color:#a98bea;margin:0 .3em}
+.midnight-banner+.hero .hero-text{max-width:62ch;line-height:1.75}
+@media(max-width:700px){.midnight-banner+.hero h1.editorial-name{font-size:clamp(34px,9vw,48px)}.editorial-role{font-size:15px}}
