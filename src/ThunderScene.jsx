@@ -22,9 +22,14 @@ q.x+=(sin(q.y*38.+t*2.1)*.003*hair+sin(q.y*19.-t*1.6)*(.004+.009*pulse)*cloth)*(
 q.y+=sin(t*1.45)*.002*cloth*(1.-reduced);
 if(water>.5){
 float flow=pow(abs(p.y-.55),.7);
-q=(p-.5)*cover*.96+.5+pointer*.012*(1.-reduced);
+// Preserve the full character vertically; softly extend the scenery at the sides.
+vec2 fit=vec2(resolution.x/resolution.y*imageSize.y/imageSize.x,1.);
+q=(p-.5)*fit+.5+pointer*.008*(1.-reduced);
+float outside=max(max(-q.x,q.x-1.),0.);
+q.x=1.-abs(mod(q.x,2.)-1.);
 q+=vec2(sin(p.y*35.+p.x*9.-t*2.4),cos(p.x*24.-t*1.8))*.008*flow*(1.-reduced);
 vec3 base=texture2D(art,clamp(q,0.,1.)).rgb;
+base=mix(base,vec3(.055,.12,.21),smoothstep(0.,.55,outside)*.7);
 float a=smoothstep(0.,.4,age)*(1.-smoothstep(1.1,2.4,age))*(1.-reduced);
 float wave=.24+.12*sin(p.x*8.-age*3.)+.1*sin(p.x*15.-age*2.);
 float d=abs(p.y-wave);
