@@ -1,4 +1,5 @@
 import Companions from './Companions.jsx';
+import MidnightBanner from './MidnightBanner.jsx';
 import React, { useState, useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
 import './style.css';
@@ -99,6 +100,7 @@ function App() {
       </header>
 
       <main key={route}>
+        {route === '/' && <MidnightBanner/>}
         {route === '/' && (<section className="hero wrap" id="home">
           <div className="hero-content">
             <div className="available"><i/> OPEN TO REMOTE ROLES, INTERNSHIPS & FREELANCE WORK</div><Clock/>
