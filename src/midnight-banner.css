@@ -34,3 +34,10 @@
 @media(max-width:700px){.midnight-banner+.hero .hero-visual{width:96px;margin-top:-48px}}
 
 .midnight-sky{background:#10132f url('/midnight-banner.svg') center center/cover no-repeat}
+
+/* Clean avatar: crop embedded artwork frame without modifying the source. */
+.midnight-banner+.hero .hero-visual{width:144px;margin-top:-72px}
+.midnight-banner+.hero .portrait-frame{border-radius:20px;border:1px solid #9c83c4;box-shadow:none}
+.midnight-banner+.hero .portrait-frame img{transform:scale(1.16);object-position:center 32%}
+.midnight-banner+.hero .portrait-frame:hover{box-shadow:0 0 18px #a879e855}
+@media(max-width:700px){.midnight-banner+.hero .hero-visual{width:108px;margin-top:-54px}}
