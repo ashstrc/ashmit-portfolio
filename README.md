@@ -34,3 +34,9 @@ The production site is generated in `dist/`.
 Push this project to GitHub and connect the repository to Vercel. For Vite projects the build command is `npm run build` and output directory is `dist`. Alternatively deploy `dist/` as a static site with a hosting provider.
 
 This is a standalone portfolio, not connected to any account or deployment yet.
+
+## Routing
+React Router uses clean URLs. Configure your production host to rewrite unknown paths to index.html (SPA fallback). Vite handles this locally.
+
+## V4 Midnight Aurora
+Run `npm install && npm run dev`. For real page-view counts run `npm run build && npm start` in a separate terminal (port 4173); dev proxies API requests there. Counts are anonymous daily page views, not unique visitors, stored in visits.json; no IPs or cookies collected by this counter. Public endpoint can be inflated by bots; not suitable for audited metrics. Deploy to a Node host with persistent disk for durable counts. Static hosting does not provide the API. GitHub calendar depends on ghchart.rshah.org; profile link remains available. Add your verified resume as public/resume.pdf and rebuild. Certification gallery is intentionally empty pending supplied evidence. Other projects retain existing descriptions; no invented screenshots. The landscape is original SVG artwork. 
