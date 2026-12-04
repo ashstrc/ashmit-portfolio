@@ -10,6 +10,8 @@ export default function MidnightBanner(){
   timer.current=setTimeout(()=>setActive(false),1500);
  }
  return <div className="wrap midnight-banner breathing-banner" data-active={active} onPointerEnter={breathe}>
+ <div className="zenitsu-art" aria-hidden="true"/>
+ <div className="zenitsu-atmosphere" aria-hidden="true"/>
  <svg className="breathing-art" viewBox="0 0 1000 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
  <defs>
  <linearGradient id="breathSky" x2="0" y2="1"><stop stopColor="var(--breath-sky)"/><stop offset="1" stopColor="var(--breath-ground)"/></linearGradient>
