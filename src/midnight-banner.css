@@ -145,3 +145,8 @@ html body,html body button,html body input,html body textarea,html body select,h
 :root[data-theme=light] .zenitsu-electric,:root[data-theme=light] .zenitsu-sparks{display:none}
 @media(max-width:700px){.wrap.breathing-banner{height:175px}}
 @media(prefers-reduced-motion:reduce){.zenitsu-electric,.zenitsu-sparks{display:none}}
+
+.giyu-art{position:absolute;inset:0;background:url('/giyu-banner.webp') center 42%/cover no-repeat;pointer-events:none}
+:root:not([data-theme=light]) .giyu-art,:root:not([data-theme=light]) .water-gpu{display:none}
+:root[data-theme=light] .thunder-gpu,:root[data-theme=light] .breathing-art{display:none}
+:root[data-theme=light] .breath-trigger:not(:focus-visible){opacity:0}
