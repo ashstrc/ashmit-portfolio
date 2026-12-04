@@ -1,0 +1,6 @@
+.living-atmosphere{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;transition:opacity .65s ease}
+.living-atmosphere[data-ready=true]{opacity:1}
+.atmosphere{background:radial-gradient(ellipse at 20% 10%,#20263c,#080d19 70%);z-index:-1}
+:root[data-theme=light] .atmosphere{background:radial-gradient(ellipse at 85% 15%,#e5d8c6,#f2eee4 70%)}
+.atmosphere .ripple{z-index:1}
+@media(prefers-reduced-motion:reduce){.living-atmosphere{transition:none}}
