@@ -97,3 +97,17 @@ html body,html body button,html body input,html body textarea,html body select,h
 .preview{background:linear-gradient(120deg,#24382c,#17231c)}
 :root[data-theme=light] .art{background:linear-gradient(135deg,#e7dfce,#d3d8c7)!important;color:#465b47!important}
 @media(max-width:700px){.midnight-banner+.hero h1.editorial-name{font-size:clamp(32px,8vw,46px)}}
+
+/* Breathing Arts — experimental banner; original artwork remains in public. */
+.breathing-banner{--breath-sky:#101514;--breath-ground:#26302a;--breath-ink:#080b0a;--breath-cloak:#9d8951;--breath-accent:#e4c879;background:var(--breath-sky)}
+:root[data-theme=light] .breathing-banner{--breath-sky:#f5f0e4;--breath-ground:#c9c8b9;--breath-ink:#353a35;--breath-cloak:#778580;--breath-accent:#476c70}
+.breathing-art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.breath-thunder,.breath-water{opacity:.08;stroke-dasharray:1200;stroke-dashoffset:0}
+.breath-water,.breath-light-label{display:none}
+:root[data-theme=light] .breath-thunder,:root[data-theme=light] .breath-dark-label{display:none}
+:root[data-theme=light] .breath-water,:root[data-theme=light] .breath-light-label{display:inline}
+.breathing-banner[data-active=true] .breath-thunder,.breathing-banner[data-active=true] .breath-water{animation:breath-release 1.5s ease-out both}
+@keyframes breath-release{0%{opacity:.08;stroke-dashoffset:1200}25%{opacity:.85;stroke-dashoffset:0}100%{opacity:.08;stroke-dashoffset:0}}
+.breath-trigger{position:absolute;top:14px;right:16px;border:1px solid var(--line);border-radius:6px;padding:7px 10px;background:var(--bg);color:var(--muted);font-size:10px;letter-spacing:.06em;cursor:pointer}
+.breath-trigger:hover{color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.breath-trigger{display:none}.breathing-banner[data-active=true] .breath-thunder,.breathing-banner[data-active=true] .breath-water{animation:none}}
