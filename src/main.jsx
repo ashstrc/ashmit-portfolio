@@ -116,7 +116,7 @@ function App() {
           </div>
           <div className="hero-visual">
             
-            <div className="portrait-frame"><img src="/avatar-profile.webp" onError={e=>{e.currentTarget.onerror=null;if(!e.currentTarget.src.endsWith("/avatar.webp"))e.currentTarget.src="/avatar.webp"}} alt="Anime developer avatar"/></div>
+            <div className="portrait-frame"><img className="avatar-sumie" src="/avatar-sumie.webp" onError={e=>{if(!e.currentTarget.src.endsWith('/avatar-profile.webp'))e.currentTarget.src='/avatar-profile.webp'}} alt="Japanese ink developer avatar"/><img className="avatar-emerald" src="/avatar-emerald.webp" onError={e=>{if(!e.currentTarget.src.endsWith('/avatar-profile.webp'))e.currentTarget.src='/avatar-profile.webp'}} alt="Emerald developer avatar"/></div>
             <div className="portrait-caption">ASHMIT KUMAR <span> / INDIA</span></div>
           </div>
         </section>)}
