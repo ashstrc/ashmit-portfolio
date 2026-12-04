@@ -11,12 +11,13 @@ float fbm(vec2 p){float v=0.;float a=.5;for(int i=0;i<5;i++){v+=a*noise(p);p=p*2
 void main(){
 vec2 p=uv;float t=time*(1.-reduced);
 vec2 ratio=resolution/imageSize;vec2 cover=resolution/(imageSize*max(ratio.x,ratio.y));
-vec2 q=(p-.5)*cover*.96+.5;
+vec2 q=(p-.5)*cover*.99+.5;
+if(water<.5) q.x+=max(0.,1.-cover.x)*.12;
 q+=pointer*.012*(1.-reduced);
 float mask=smoothstep(.35,.85,p.x)*smoothstep(.15,.7,p.y);
 // Localized deformation fields; keep the face and background comparatively stable.
-float hair=exp(-dot((p-vec2(.66,.73))*vec2(7.,12.),(p-vec2(.66,.73))*vec2(7.,12.)));
-float cloth=exp(-dot((p-vec2(.77,.35))*vec2(5.,6.),(p-vec2(.77,.35))*vec2(5.,6.)));
+float hair=exp(-dot((p-vec2(.49,.83))*vec2(7.,12.),(p-vec2(.66,.73))*vec2(7.,12.)));
+float cloth=exp(-dot((p-vec2(.83,.65))*vec2(5.,6.),(p-vec2(.77,.35))*vec2(5.,6.)));
 float pulse=smoothstep(.12,.48,age)*(1.-smoothstep(.65,1.7,age));
 q.x+=(sin(q.y*38.+t*2.1)*.003*hair+sin(q.y*19.-t*1.6)*(.004+.009*pulse)*cloth)*(1.-reduced);
 q.y+=sin(t*1.45)*.002*cloth*(1.-reduced);
@@ -42,9 +43,15 @@ vec3 col=texture2D(art,clamp(q,0.,1.)).rgb;
 float envelope=smoothstep(0.,.35,age)*(1.-smoothstep(.8,2.4,age))*(1.-reduced);
 float discharge=smoothstep(.35,.55,age)*(1.-smoothstep(.85,1.5,age))*envelope;
 float fog=fbm(vec2(p.x*5.-t*.07,p.y*4.));
-col+=vec3(.15,.12,.08)*fog*.12*(1.-reduced);
-float y=.22+.27*p.x+.10*(fbm(vec2(p.x*18.,floor(age*12.)))-.5);
-float d=abs(p.y-y);
+float sky=smoothstep(.35,.85,q.y)*(1.-smoothstep(.25,.55,q.x));
+col+=vec3(.07,.10,.17)*fog*sky*.22*(1.-reduced);
+float gold=max(0.,col.r-col.b)*smoothstep(.45,.85,col.r);
+col+=vec3(1.,.55,.12)*gold*envelope*.22;
+float blade=exp(-abs(q.y-(.12+.14*q.x))*52.)*smoothstep(.23,.38,q.x);
+float charge=smoothstep(0.,.35,age)*(1.-smoothstep(.48,1.3,age))*(1.-reduced);
+col+=vec3(1.,.65,.18)*blade*charge*.38;
+float y=.12+.14*q.x+.035*(fbm(vec2(q.x*38.,floor(age*10.)))-.5);
+float d=abs(q.y-y);
 float bolt=exp(-d*380.)+exp(-d*65.)*.55+exp(-d*15.)*.12;
 float sweep=smoothstep(p.x-.2,p.x+.04,(age-.35)*1.8);
 col+=vec3(1.,.68,.19)*bolt*discharge*sweep*1.4;
@@ -69,7 +76,7 @@ const program=gl.createProgram();gl.attachShader(program,vs);gl.attachShader(pro
 gl.useProgram(program);const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);const loc=gl.getAttribLocation(program,'position');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
 const u=Object.fromEntries(['art','resolution','imageSize','pointer','time','age','reduced','water'].map(n=>[n,gl.getUniformLocation(program,n)]));
 const texture=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,texture);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
-const img=new Image();img.onload=()=>{if(disposed)return;gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);gl.uniform2f(u.imageSize,img.width,img.height);ready=true;};img.src=water?'/giyu-banner.webp':'/zenitsu-banner.webp';
+const img=new Image();img.onload=()=>{if(disposed)return;gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);gl.uniform2f(u.imageSize,img.width,img.height);ready=true;};img.src=water?'/giyu-banner.webp':'/zenitsu-banner-v2.webp';if(!water)img.onerror=()=>{img.onerror=null;img.src='/zenitsu-banner.webp';};
 let x=0,y=0,px=0,py=0;const parent=c.parentElement;
 const move=e=>{const b=parent.getBoundingClientRect();x=(e.clientX-b.left)/b.width-.5;y=.5-(e.clientY-b.top)/b.height;};const leave=()=>{x=y=0;};parent.addEventListener('pointermove',move);parent.addEventListener('pointerleave',leave);
 const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;});observer.observe(c);
