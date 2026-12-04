@@ -4,3 +4,16 @@
 :root[data-theme=light] .atmosphere{background:radial-gradient(ellipse at 85% 15%,#e5d8c6,#f2eee4 70%)}
 .atmosphere .ripple{z-index:1}
 @media(prefers-reduced-motion:reduce){.living-atmosphere{transition:none}}
+
+/* Elemental chrome, deliberately scoped away from both character banners. */
+html:not([data-theme=light]) body{--element-action:#d4aa64;--element-on:#20170c;--element-accent:#e4c28a;--element-border:#d4aa6438;--element-header:#10121bea}
+html[data-theme=light] body{--element-action:#265c83;--element-on:#fff;--element-accent:#245d80;--element-border:#265c8338;--element-header:#f7f9f9ed}
+html body .site-header{background:var(--element-header);border-bottom-color:var(--element-border)}
+html body .site-header .nav-links a.active,html body .site-header .logo>span:first-child{color:var(--element-accent)}
+html body .btn-primary,html body .btn-light,html body .filters button.active{background:var(--element-action);color:var(--element-on);border-color:var(--element-action)}
+html body .btn-primary:hover,html body .btn-light:hover{filter:brightness(1.08)}
+html body .btn-outline:hover,html body .nav-contact:hover{background:var(--element-action);color:var(--element-on);border-color:var(--element-action)}
+html body .controls button,html body .nav-contact{border-color:var(--element-border)}
+html body .editorial-name span,html body .editorial-role span{color:var(--element-accent)}
+html body .nav-links.open{background:var(--element-header)}
+html body .atmosphere .ripple{display:none}
