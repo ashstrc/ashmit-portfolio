@@ -115,7 +115,7 @@ function App() {
           </div>
           <div className="hero-visual">
             
-            <div className="portrait-frame"><img src="/avatar.webp" alt="Anime developer avatar"/></div>
+            <div className="portrait-frame"><img src="/avatar-profile.webp" onError={e=>{e.currentTarget.onerror=null;if(!e.currentTarget.src.endsWith("/avatar.webp"))e.currentTarget.src="/avatar.webp"}} alt="Anime developer avatar"/></div>
             <div className="portrait-caption">ASHMIT KUMAR <span> / INDIA</span></div>
           </div>
         </section>)}
@@ -124,7 +124,7 @@ function App() {
 
         {route === '/about' && (<section className="section wrap about" id="about">
           <div className="section-label"><span>01 / ABOUT ME</span></div>
-          <div className="about-grid">
+          <div className="about-portrait"><img src="/avatar.webp" alt="Original anime developer portrait" loading="lazy"/></div><div className="about-grid">
             <h2>Curious by nature.<br/><span>Builder by choice.</span></h2>
             <div><p>I’m a final-year B.Tech Computer Science & Engineering student at Tula’s Institute, Dehradun, graduating in 2027.</p><p>I enjoy exploring the space where <strong>AI, software engineering and real-world problems</strong> meet. Whether I’m building voice-based automation with POXY, experimenting with NLP, or collaborating on a wearable safety system, I learn best by making things work.</p><p>I'm looking for an opportunity to contribute to meaningful products, learn from experienced engineers, and keep improving my craft.</p><div className="about-footer"><span>India</span><span>•</span><span>Open to opportunities</span></div></div>
           </div>
