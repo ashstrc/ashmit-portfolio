@@ -5,13 +5,21 @@ export default function MidnightBanner(){
  const timer=useRef(null), last=useRef(-Infinity);
  useEffect(()=>()=>clearTimeout(timer.current),[]);
  function breathe(){
-  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches || performance.now()-last.current<4500)return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches || performance.now()-last.current<5000)return;
   last.current=performance.now();setActive(true);
-  timer.current=setTimeout(()=>setActive(false),1500);
+  timer.current=setTimeout(()=>setActive(false),2200);
  }
  return <div className="wrap midnight-banner breathing-banner" data-active={active} onPointerEnter={breathe}>
  <div className="zenitsu-art" aria-hidden="true"/>
  <div className="zenitsu-atmosphere" aria-hidden="true"/>
+ <svg className="zenitsu-electric" viewBox="0 0 1000 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+ <defs><filter id="electricBloom"><feGaussianBlur stdDeviation="3"/></filter></defs>
+ {[0,1].map(i=><g key={i} className={i===0?'electric-bloom':'electric-core'} filter={i===0?'url(#electricBloom)':undefined} fill="none" strokeLinejoin="round" strokeLinecap="round">
+ <path pathLength="1" d="M0 258 72 212 105 224 155 174 214 183 253 145 300 170 350 163 400 212 460 202 500 231 555 210 610 215 670 194 731 207 800 173 845 183 910 115 950 122 1000 70"/>
+ <path pathLength="1" d="M290 170 270 215 230 240M610 215 645 260 700 280M845 183 820 225 865 245"/>
+ </g>)}
+ </svg>
+ <div className="zenitsu-sparks" aria-hidden="true">{Array.from({length:16},(_,i)=><i key={i} style={{left:(i*37%96)+'%',top:(40+i*19%56)+'%',animationDelay:(i%8)*.075+'s','--drift':(i%2?1:-1)*(18+i*3)+'px'}}/>)}</div>
  <svg className="breathing-art" viewBox="0 0 1000 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
  <defs>
  <linearGradient id="breathSky" x2="0" y2="1"><stop stopColor="var(--breath-sky)"/><stop offset="1" stopColor="var(--breath-ground)"/></linearGradient>
