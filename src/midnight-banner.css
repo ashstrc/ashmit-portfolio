@@ -55,3 +55,10 @@
 @media(max-width:700px){.midnight-banner+.hero h1.editorial-name{font-size:clamp(34px,9vw,48px)}.editorial-role{font-size:15px}}
 
 .editorial-social{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:24px}.editorial-social a{display:inline-flex;align-items:center;gap:7px;font-size:13px;text-decoration:none;transition:color .2s}.editorial-social svg{width:17px;height:17px;flex:none}.editorial-social a:hover{color:#bda5f5}.editorial-social a:focus-visible{outline:2px solid #a98bea;outline-offset:5px;border-radius:3px}
+
+/* Dual identity: follow the existing root theme attribute. */
+.midnight-banner+.hero .portrait-frame .avatar-emerald{display:none}
+html[data-theme="light"] .midnight-banner+.hero .portrait-frame .avatar-emerald{display:block}
+html[data-theme="light"] .midnight-banner+.hero .portrait-frame .avatar-sumie{display:none}
+.midnight-banner+.hero .portrait-frame{border-color:#80776a}
+html[data-theme="light"] .midnight-banner+.hero .portrait-frame{border-color:#476652}
