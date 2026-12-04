@@ -111,3 +111,17 @@ html body,html body button,html body input,html body textarea,html body select,h
 .breath-trigger{position:absolute;top:14px;right:16px;border:1px solid var(--line);border-radius:6px;padding:7px 10px;background:var(--bg);color:var(--muted);font-size:10px;letter-spacing:.06em;cursor:pointer}
 .breath-trigger:hover{color:var(--ink)}
 @media(prefers-reduced-motion:reduce){.breath-trigger{display:none}.breathing-banner[data-active=true] .breath-thunder,.breathing-banner[data-active=true] .breath-water{animation:none}}
+
+/* Cinematic dark banner. Light mode retains its existing prototype. */
+.zenitsu-art,.zenitsu-atmosphere{position:absolute;inset:0;pointer-events:none}
+.zenitsu-art{background:#101514 url('/zenitsu-banner.webp') center 48%/cover no-repeat;transform:scale(1.025);transition:transform 1.5s cubic-bezier(.2,.7,.2,1)}
+.zenitsu-atmosphere{background:radial-gradient(ellipse at 55% 58%,#ffcc652b,transparent 65%);opacity:0}
+:root:not([data-theme=light]) .breathing-art{display:none}
+:root:not([data-theme=light]) .breath-trigger{opacity:0;transition:opacity .2s}
+:root:not([data-theme=light]) .breathing-banner:focus-within .breath-trigger{opacity:1}
+:root:not([data-theme=light]) .breathing-banner[data-active=true] .zenitsu-atmosphere{animation:zenitsu-charge 1.5s ease-out both}
+:root:not([data-theme=light]) .breathing-banner:hover .zenitsu-art{transform:scale(1.065)}
+:root[data-theme=light] .zenitsu-art,:root[data-theme=light] .zenitsu-atmosphere{display:none}
+@keyframes zenitsu-charge{0%,100%{opacity:0}22%{opacity:.85}55%{opacity:.35}}
+@media(max-width:700px){.zenitsu-art{background-position:58% center}}
+@media(prefers-reduced-motion:reduce){.zenitsu-art{transition:none;transform:none!important}.zenitsu-atmosphere{animation:none!important}}
