@@ -14,7 +14,12 @@ vec2 ratio=resolution/imageSize;vec2 cover=resolution/(imageSize*max(ratio.x,rat
 vec2 q=(p-.5)*cover*.96+.5;
 q+=pointer*.012*(1.-reduced);
 float mask=smoothstep(.35,.85,p.x)*smoothstep(.15,.7,p.y);
-q.x+=sin(q.y*34.+t*1.8)*.0025*mask*(1.-reduced);
+// Localized deformation fields; keep the face and background comparatively stable.
+float hair=exp(-dot((p-vec2(.66,.73))*vec2(7.,12.),(p-vec2(.66,.73))*vec2(7.,12.)));
+float cloth=exp(-dot((p-vec2(.77,.35))*vec2(5.,6.),(p-vec2(.77,.35))*vec2(5.,6.)));
+float pulse=smoothstep(.12,.48,age)*(1.-smoothstep(.65,1.7,age));
+q.x+=(sin(q.y*38.+t*2.1)*.003*hair+sin(q.y*19.-t*1.6)*(.004+.009*pulse)*cloth)*(1.-reduced);
+q.y+=sin(t*1.45)*.002*cloth*(1.-reduced);
 vec3 col=texture2D(art,clamp(q,0.,1.)).rgb;
 float envelope=smoothstep(0.,.35,age)*(1.-smoothstep(.8,2.4,age))*(1.-reduced);
 float discharge=smoothstep(.35,.55,age)*(1.-smoothstep(.85,1.5,age))*envelope;
@@ -25,6 +30,11 @@ float d=abs(p.y-y);
 float bolt=exp(-d*380.)+exp(-d*65.)*.55+exp(-d*15.)*.12;
 float sweep=smoothstep(p.x-.2,p.x+.04,(age-.35)*1.8);
 col+=vec3(1.,.68,.19)*bolt*discharge*sweep*1.4;
+// A traveling luminous edge and soft reflected light beneath the discharge.
+float front=(age-.35)*1.8;
+float head=exp(-pow((p.x-front)*13.,2.));
+col+=vec3(1.,.86,.48)*head*exp(-d*85.)*discharge*1.7;
+col+=vec3(.9,.48,.09)*exp(-d*9.)*discharge*sweep*.18;
 col+=vec3(.8,.42,.08)*envelope*.14*exp(-length((p-vec2(.6,.4))*vec2(1.,2.))*3.);
 for(int i=0;i<32;i++){float k=float(i);vec2 seed=vec2(hash(vec2(k,3.)),hash(vec2(k,7.)));vec2 pos=vec2(fract(seed.x+t*.018),fract(seed.y+t*.045));float dist=length((p-pos)*vec2(resolution.x/resolution.y,1.));float spark=exp(-dist*650.)+exp(-dist*170.)*.15;col+=vec3(1.,.65,.22)*spark*(.08+envelope*.8)*(1.-reduced);}
 gl_FragColor=vec4(col,1.);
