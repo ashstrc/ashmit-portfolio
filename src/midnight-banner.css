@@ -41,3 +41,6 @@
 .midnight-banner+.hero .portrait-frame img{transform:scale(1.16);object-position:center 32%}
 .midnight-banner+.hero .portrait-frame:hover{box-shadow:0 0 18px #a879e855}
 @media(max-width:700px){.midnight-banner+.hero .hero-visual{width:108px;margin-top:-54px}}
+
+.midnight-banner+.hero .portrait-frame img{transform:none;object-position:center}
+.about-portrait{max-width:220px;margin:24px 0}.about-portrait img{display:block;width:100%;border-radius:20px;border:1px solid var(--line)}
