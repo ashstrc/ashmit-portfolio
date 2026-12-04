@@ -1,10 +1,14 @@
 # Changelog
 
-## 4.2.0-beta.1 — In development
+## 4.2.0 — Midnight Identity
+- Stable release following successful production build and user avatar testing.
+- Mobile verification remains outstanding.
+
+## 4.2.0-beta.1
 - Added dedicated homepage avatar integration, with fallback to the original portrait.
 - Preserved original portrait on About page.
 - Removed artificial avatar zoom.
-- Pending: add optimized WebP asset, verify desktop/mobile and production build, tag beta.
+- Production build passed in 705 ms; beta tag pushed.
 
 ## 4.2.0-alpha.4
 - Simplified avatar framing and removed competing borders.
