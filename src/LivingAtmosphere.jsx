@@ -10,36 +10,38 @@ float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h
 float fb(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*n(p);p=p*2.05+19.;a*=.5;}return s;}
 float ridge(float x,float seed){return fb(vec2(x*2.4,seed))*.15+fb(vec2(x*6.,seed+8.))*.045;}
 void main(){
-vec2 p=uv;float aspect=size.x/size.y;vec2 q=(p-.5)*vec2(aspect,1.);q+=mouse*.018;
-float t=time*.045;float edge=pow(abs(p.x-.5)*2.,1.7);
-float mist=fb(vec2(q.x*2.8+t,q.y*4.));
-float grain=h(gl_FragCoord.xy)*.008;
+vec2 p=uv;float aspect=size.x/size.y;
+vec2 q=(p-.5)*vec2(aspect,1.)+mouse*.025;
+float t=time*.035;
+float edge=smoothstep(.18,.48,abs(p.x-.5));
+vec2 z=q;
+z.x+=.15*sin(q.y*5.+t)+.07*fb(q*5.+t);
+z.y+=.10*sin(q.x*3.-t);
+float field=fb(z*3.+vec2(t,-t));
+float fold=sin(z.x*10.+z.y*6.+field*5.);
+float silk=pow(.5+.5*fold,9.);
+float wide=pow(.5+.5*fold,2.);
+float grain=h(gl_FragCoord.xy);
 vec3 c;
 if(light<.5){
-c=mix(vec3(.025,.035,.065),vec3(.045,.07,.12),p.y);
-for(int i=0;i<3;i++){float k=float(i);float band=.64+k*.085+.09*sin(q.x*2.3+k*1.7+t)+.045*sin(q.x*5.+t*.8+k);
-float d=abs(p.y-band);float veil=exp(-d*(12.+k*4.))*fb(vec2(q.x*4.+k*8.,p.y*8.+t));
-vec3 tint=mix(vec3(.09,.25,.24),vec3(.17,.11,.32),k*.5);
-c+=tint*veil*(.32+edge*.48);}
-vec2 st=q*95.;float star=h(floor(st));float point=exp(-length(fract(st)-.5)*24.);
-c+=vec3(.5,.65,.85)*point*step(.985,star)*smoothstep(.35,.8,p.y)*(.65+.25*sin(time*.7+star*70.));
-for(int i=0;i<4;i++){float k=float(i);float y=.045+k*.047+ridge(q.x+k*.2,8.+k*7.);
-float silhouette=1.-smoothstep(y-.007,y+.005,p.y);
-c=mix(c,vec3(.025,.04,.065)+vec3(.012,.018,.023)*k,silhouette*(.28+k*.10));}
-c+=vec3(.04,.08,.11)*mist*exp(-abs(p.y-.2)*8.);
-c*=.87+.13*edge;
+c=vec3(.028,.033,.048);
+float gold=exp(-abs(fold-.86)*19.)*wide;
+float cool=fb(z*2.+7.);
+c+=vec3(.025,.045,.085)*cool;
+c+=edge*(vec3(.11,.075,.036)*wide*.42+vec3(.23,.13,.035)*gold*.45);
+c+=vec3(.10,.065,.028)*silk*edge*.35;
+vec2 cell=q*36.;float seed=h(floor(cell));
+vec2 pos=fract(cell+vec2(0.,t*(.5+seed)))-.5;
+float ember=exp(-length(pos)*32.)*step(.975,seed);
+c+=vec3(.85,.49,.15)*ember*edge*.45;
+c+=(grain-.5)*.009;
 }else{
-c=vec3(.945,.925,.875)-grain;
-float wash=fb(vec2(q.x*1.5+t*.1,p.y*2.8));
-c=mix(c,vec3(.79,.81,.77),wash*.14*edge);
-vec2 sun=q-vec2(aspect*.35,.24);
-float disk=1.-smoothstep(.075,.079,length(sun));
-c=mix(c,vec3(.70,.36,.27),disk*.14);
-for(int i=0;i<4;i++){float k=float(i);float y=.045+k*.066+ridge(q.x+k*.25,15.+k*9.);
-float shape=1.-smoothstep(y-.011,y+.012,p.y);
-float ink=shape*(.07+k*.018)*(.6+.4*fb(vec2(q.x*8.,p.y*12.)));
-c=mix(c,vec3(.27,.35,.34),ink);}
-c=mix(c,vec3(.87,.88,.82),mist*.05);
+c=vec3(.956,.953,.938);
+float ink=wide*fb(z*5.+3.);
+float contour=exp(-abs(fold-.83)*16.);
+c=mix(c,vec3(.43,.59,.68),edge*(ink*.17+contour*.07));
+c=mix(c,vec3(.70,.78,.79),edge*silk*.12);
+c+=(grain-.5)*.022;
 }
 gl_FragColor=vec4(c,1.);
 }`;
