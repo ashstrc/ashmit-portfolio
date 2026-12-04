@@ -1,0 +1,53 @@
+import React,{useEffect,useRef} from 'react';
+const vertex=`attribute vec2 position; varying vec2 uv; void main(){uv=position*.5+.5;gl_Position=vec4(position,0.,1.);}`;
+const fragment=`precision highp float;
+varying vec2 uv;
+uniform sampler2D art;
+uniform vec2 resolution, imageSize, pointer;
+uniform float time, age, reduced;
+float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}
+float fbm(vec2 p){float v=0.;float a=.5;for(int i=0;i<5;i++){v+=a*noise(p);p=p*2.03+13.;a*=.5;}return v;}
+void main(){
+vec2 p=uv;float t=time*(1.-reduced);
+vec2 ratio=resolution/imageSize;vec2 cover=resolution/(imageSize*max(ratio.x,ratio.y));
+vec2 q=(p-.5)*cover*.96+.5;
+q+=pointer*.012*(1.-reduced);
+float mask=smoothstep(.35,.85,p.x)*smoothstep(.15,.7,p.y);
+q.x+=sin(q.y*34.+t*1.8)*.0025*mask*(1.-reduced);
+vec3 col=texture2D(art,clamp(q,0.,1.)).rgb;
+float envelope=smoothstep(0.,.35,age)*(1.-smoothstep(.8,2.4,age))*(1.-reduced);
+float discharge=smoothstep(.35,.55,age)*(1.-smoothstep(.85,1.5,age))*envelope;
+float fog=fbm(vec2(p.x*5.-t*.07,p.y*4.));
+col+=vec3(.15,.12,.08)*fog*.12*(1.-reduced);
+float y=.22+.27*p.x+.10*(fbm(vec2(p.x*18.,floor(age*12.)))-.5);
+float d=abs(p.y-y);
+float bolt=exp(-d*380.)+exp(-d*65.)*.55+exp(-d*15.)*.12;
+float sweep=smoothstep(p.x-.2,p.x+.04,(age-.35)*1.8);
+col+=vec3(1.,.68,.19)*bolt*discharge*sweep*1.4;
+col+=vec3(.8,.42,.08)*envelope*.14*exp(-length((p-vec2(.6,.4))*vec2(1.,2.))*3.);
+for(int i=0;i<32;i++){float k=float(i);vec2 seed=vec2(hash(vec2(k,3.)),hash(vec2(k,7.)));vec2 pos=vec2(fract(seed.x+t*.018),fract(seed.y+t*.045));float dist=length((p-pos)*vec2(resolution.x/resolution.y,1.));float spark=exp(-dist*650.)+exp(-dist*170.)*.15;col+=vec3(1.,.65,.22)*spark*(.08+envelope*.8)*(1.-reduced);}
+gl_FragColor=vec4(col,1.);
+}`;
+export default function ThunderScene({active}){
+const canvas=useRef(null),trigger=useRef(-100),clock=useRef(0);
+useEffect(()=>{if(active)trigger.current=clock.current;},[active]);
+useEffect(()=>{
+const c=canvas.current,gl=c.getContext('webgl',{alpha:false,antialias:false});if(!gl)return;
+let frame=0,disposed=false,visible=true,ready=false;const motion=matchMedia('(prefers-reduced-motion: reduce)');
+function compile(type,source){const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){gl.deleteShader(s);return null;}return s;}
+const vs=compile(gl.VERTEX_SHADER,vertex),fs=compile(gl.FRAGMENT_SHADER,fragment);if(!vs||!fs)return;
+const program=gl.createProgram();gl.attachShader(program,vs);gl.attachShader(program,fs);gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))return;
+gl.useProgram(program);const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);const loc=gl.getAttribLocation(program,'position');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+const u=Object.fromEntries(['art','resolution','imageSize','pointer','time','age','reduced'].map(n=>[n,gl.getUniformLocation(program,n)]));
+const texture=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,texture);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+const img=new Image();img.onload=()=>{if(disposed)return;gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);gl.uniform2f(u.imageSize,img.width,img.height);ready=true;};img.src='/zenitsu-banner.webp';
+let x=0,y=0,px=0,py=0;const parent=c.parentElement;
+const move=e=>{const b=parent.getBoundingClientRect();x=(e.clientX-b.left)/b.width-.5;y=.5-(e.clientY-b.top)/b.height;};const leave=()=>{x=y=0;};parent.addEventListener('pointermove',move);parent.addEventListener('pointerleave',leave);
+const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;});observer.observe(c);
+function render(ms){frame=requestAnimationFrame(render);clock.current=ms/1000;if(!ready||!visible||document.hidden||document.documentElement.dataset.theme==='light')return;const dpr=Math.min(devicePixelRatio,2);const w=Math.max(1,Math.round(c.clientWidth*dpr)),h=Math.max(1,Math.round(c.clientHeight*dpr));if(c.width!==w||c.height!==h){c.width=w;c.height=h;gl.viewport(0,0,w,h);}px+=(x-px)*.06;py+=(y-py)*.06;gl.uniform2f(u.resolution,w,h);gl.uniform2f(u.pointer,motion.matches?0:px,motion.matches?0:py);gl.uniform1f(u.time,ms/1000);gl.uniform1f(u.age,Math.max(0,clock.current-trigger.current));gl.uniform1f(u.reduced,motion.matches?1:0);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);c.style.opacity='1';}
+frame=requestAnimationFrame(render);
+return()=>{disposed=true;cancelAnimationFrame(frame);observer.disconnect();parent.removeEventListener('pointermove',move);parent.removeEventListener('pointerleave',leave);gl.deleteTexture(texture);gl.deleteBuffer(buffer);gl.deleteProgram(program);gl.deleteShader(vs);gl.deleteShader(fs);};
+},[]);
+return <canvas ref={canvas} className="thunder-gpu" aria-hidden="true" style={{position:'absolute',inset:0,width:'100%',height:'100%',opacity:0,pointerEvents:'none'}}/>;
+}
