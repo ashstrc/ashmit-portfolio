@@ -114,7 +114,7 @@ html body,html body button,html body input,html body textarea,html body select,h
 
 /* Cinematic dark banner. Light mode retains its existing prototype. */
 .zenitsu-art,.zenitsu-atmosphere{position:absolute;inset:0;pointer-events:none}
-.zenitsu-art{background:#101514 url('/zenitsu-banner.webp') center 48%/cover no-repeat;transform:scale(1.025);transition:transform 1.5s cubic-bezier(.2,.7,.2,1)}
+.zenitsu-art{background:#101514 url('/zenitsu-banner-v2.webp') center 48%/cover no-repeat;transform:scale(1.025);transition:transform 1.5s cubic-bezier(.2,.7,.2,1)}
 .zenitsu-atmosphere{background:radial-gradient(ellipse at 55% 58%,#ffcc652b,transparent 65%);opacity:0}
 :root:not([data-theme=light]) .breathing-art{display:none}
 :root:not([data-theme=light]) .breath-trigger{opacity:0;transition:opacity .2s}
@@ -150,3 +150,5 @@ html body,html body button,html body input,html body textarea,html body select,h
 :root:not([data-theme=light]) .giyu-art,:root:not([data-theme=light]) .water-gpu{display:none}
 :root[data-theme=light] .thunder-gpu,:root[data-theme=light] .breathing-art{display:none}
 :root[data-theme=light] .breath-trigger:not(:focus-visible){opacity:0}
+
+.midnight-banner+.hero .avatar-emerald-active{filter:brightness(1.12)}

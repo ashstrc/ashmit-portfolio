@@ -4,15 +4,27 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#080d16" />
+  <script>
+    (function(){
+      var theme='dark';
+      try{if(localStorage.getItem('theme')==='light')theme='light'}catch(e){}
+      document.documentElement.dataset.theme=theme;
+      var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      try{reduce=reduce||localStorage.getItem('aurora-motion')==='reduce'}catch(e){}
+      document.documentElement.dataset.motion=reduce?'reduce':'full';
+      if(location.pathname==='/'){
+        var link=document.createElement('link');
+        link.rel='preload';link.as='image';link.href=theme==='light'?'/giyu-banner.webp':'/zenitsu-banner-v2.webp';
+        link.setAttribute('fetchpriority','high');document.head.appendChild(link);
+      }
+    })();
+  </script>
   <!-- seo:start -->
   <meta name="description" content="Ashmit Kumar — AI engineering and software development portfolio." />
   <meta name="robots" content="noindex,follow" />
   <title>Ashmit Kumar | AI Engineer &amp; Software Developer</title>
   <!-- seo:end -->
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
 </head>
 <body><div id="root"></div><script type="module" src="/src/main.jsx"></script></body>
 </html>

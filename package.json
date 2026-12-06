@@ -8,7 +8,7 @@
     "build": "vite build && node scripts/build-seo.mjs",
     "preview": "vite preview --host 0.0.0.0",
     "start": "node server/index.mjs",
-    "test": "node --test src/lab/*.test.js src/skills/*.test.js src/evolution-data.test.js src/certificates-data.test.js server/analytics.test.mjs src/home-hub-data.test.js src/seo-data.test.js src/accessibility-data.test.js",
+    "test": "node --test src/lab/*.test.js src/skills/*.test.js src/evolution-data.test.js src/certificates-data.test.js server/analytics.test.mjs src/home-hub-data.test.js src/seo-data.test.js src/accessibility-data.test.js src/asset-data.test.js",
     "check": "npm test && npm run build",
     "report:bundle": "node scripts/bundle-report.mjs"
   },

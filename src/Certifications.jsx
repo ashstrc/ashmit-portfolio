@@ -7,7 +7,7 @@ function CertificateCard({item,onOpen}){
   const [status,setStatus]=useState('loading');
   return <article className="credential-card">
     <button className="credential-image" type="button" onClick={()=>onOpen(item)} aria-label={'View '+item.title} disabled={status!=='ready'}>
-      {status!=='missing'&&<img src={certificatePath(item.id,'webp')} alt={item.title+' completion certificate issued by '+item.issuer} loading="lazy" onLoad={()=>setStatus('ready')} onError={()=>setStatus('missing')}/>}
+      {status!=='missing'&&<img src={certificatePath(item.id,'webp')} alt={item.title+' completion certificate issued by '+item.issuer} loading="lazy" decoding="async" onLoad={()=>setStatus('ready')} onError={()=>setStatus('missing')}/>}
       {status!=='ready'&&<span className="credential-placeholder">{status==='loading'?'Loading document…':'Preview not uploaded'}</span>}
       {status==='ready'&&<span className="credential-zoom" aria-hidden="true">↗</span>}
     </button>
@@ -39,7 +39,7 @@ function CertificateViewer({item,onClose}){
   return <dialog className="credential-viewer" ref={dialog} onCancel={e=>{e.preventDefault();onClose()}} onClick={e=>{if(e.target===e.currentTarget)onClose()}} aria-labelledby="credential-viewer-title">
     <div className="credential-viewer-inner">
       <header><div><span className="section-label">{item.issuer} / {item.type}</span><h2 id="credential-viewer-title">{item.title}</h2></div><button type="button" onClick={onClose} aria-label="Close certificate" autoFocus>×</button></header>
-      {previewError?<p role="status">Preview unavailable.</p>:<img className="credential-full-image" src={certificatePath(item.id,'webp')} alt={item.title+' certificate'} onError={()=>setPreviewError(true)}/>}
+      {previewError?<p role="status">Preview unavailable.</p>:<img decoding="async" className="credential-full-image" src={certificatePath(item.id,'webp')} alt={item.title+' certificate'} onError={()=>setPreviewError(true)}/>}
       <div className="credential-viewer-details"><p>{formatCertificateDate(item.date)}{item.hours?' · '+item.hours+' hours':''}</p>{item.credentialId&&<p>Credential ID: <span>{item.credentialId}</span></p>}{item.instructor&&<p>Instructor: {item.instructor}</p>}</div>
       <footer className="credential-actions">{pdf==='ready'?<><a className="btn btn-primary" href={certificatePath(item.id,'pdf')} download={item.id+'.pdf'}>Download PDF ↓</a><a className="btn btn-outline" href={certificatePath(item.id,'pdf')} target="_blank" rel="noopener noreferrer">Open original ↗</a></>:<span role="status">{pdf==='loading'?'Checking PDF…':'Original PDF unavailable.'}</span>}{item.credentialUrl&&<a href={item.credentialUrl} target="_blank" rel="noopener noreferrer">Issuer credential link ↗</a>}</footer>
     </div>

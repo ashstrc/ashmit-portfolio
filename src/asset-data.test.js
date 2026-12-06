@@ -1,0 +1,7 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {themeName,themeAssets,avatarFallback} from './asset-data.js';
+import {cachePolicy,fileTag,matchesTag} from '../server/static-assets.mjs';
+test('theme selects one existing asset pair while preserving placement-specific portrait choices',()=>{assert.deepEqual(themeAssets('dark'),{banner:'/zenitsu-banner-v2.webp',avatar:'/avatar-emerald.webp'});assert.deepEqual(themeAssets('light'),{banner:'/giyu-banner.webp',avatar:'/avatar-sumie.webp'});assert.equal(themeAssets('dark','profile').avatar,'/avatar-sumie.webp');assert.equal(themeAssets('light','profile').avatar,'/avatar-emerald.webp');assert.equal(themeName('unknown'),'dark');assert.equal(avatarFallback,'/avatar.webp')});
+test('only hashed build assets are immutable; documents and HTML revalidate',()=>{assert.equal(cachePolicy('assets/index-B8h7Fxyz.js'),'public, max-age=31536000, immutable');assert.equal(cachePolicy('resume.pdf'),'no-cache');assert.equal(cachePolicy('certificates/claude-101.pdf'),'no-cache');assert.equal(cachePolicy('index.html'),'no-cache');assert.equal(cachePolicy('zenitsu-banner-v2.webp'),'public, max-age=3600, must-revalidate')});
+test('weak conditional file tags support lists and wildcard but reject a different version',()=>{const tag=fileTag({size:123,mtimeMs:456});assert.ok(matchesTag(tag,tag));assert.ok(matchesTag('"other", '+tag.replace(/^W\//,''),tag));assert.ok(matchesTag('*',tag));assert.ok(!matchesTag(fileTag({size:124,mtimeMs:456}),tag));assert.ok(!matchesTag(undefined,tag))});

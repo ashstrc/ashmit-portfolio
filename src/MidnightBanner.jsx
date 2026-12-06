@@ -1,10 +1,10 @@
+import {useDocumentTheme} from './ThemePortrait.jsx';
 import ThunderScene from './ThunderScene.jsx';
 import React,{useRef,useState,useEffect} from 'react';
 import './midnight-banner.css';
 export default function MidnightBanner({reduced=false}){
  const [active,setActive]=useState(false);
- const [water,setWater]=useState(()=>{try{return (document.documentElement.dataset.theme||localStorage.getItem('theme'))==='light'}catch{return false}});
- useEffect(()=>{const update=()=>setWater(document.documentElement.dataset.theme==='light');const observer=new MutationObserver(update);observer.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});update();return()=>observer.disconnect()},[]);
+ const water=useDocumentTheme()==='light';
  const timer=useRef(null), last=useRef(-Infinity);
  useEffect(()=>()=>clearTimeout(timer.current),[]);
  function breathe(){

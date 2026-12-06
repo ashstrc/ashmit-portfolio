@@ -1,3 +1,4 @@
+import {themeAssets} from './asset-data.js';
 import React,{useEffect,useRef} from 'react';
 const vertex=`attribute vec2 position; varying vec2 uv; void main(){uv=position*.5+.5;gl_Position=vec4(position,0.,1.);}`;
 const fragment=`precision highp float;
@@ -76,7 +77,7 @@ const program=gl.createProgram();gl.attachShader(program,vs);gl.attachShader(pro
 gl.useProgram(program);const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);const loc=gl.getAttribLocation(program,'position');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
 const u=Object.fromEntries(['art','resolution','imageSize','pointer','time','age','reduced','water'].map(n=>[n,gl.getUniformLocation(program,n)]));
 const texture=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,texture);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
-const img=new Image();img.onload=()=>{if(disposed)return;gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);gl.uniform2f(u.imageSize,img.width,img.height);ready=true;wake();};img.src=water?'/giyu-banner.webp':'/zenitsu-banner-v2.webp';
+const img=new Image();img.onload=()=>{if(disposed)return;gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);gl.uniform2f(u.imageSize,img.width,img.height);ready=true;wake();};img.decoding='async';img.src=themeAssets(water?'light':'dark').banner;
 let x=0,y=0,px=0,py=0;const parent=c.parentElement;
 const move=e=>{const b=parent.getBoundingClientRect();x=(e.clientX-b.left)/b.width-.5;y=.5-(e.clientY-b.top)/b.height;};const leave=()=>{x=y=0;};parent.addEventListener('pointermove',move);parent.addEventListener('pointerleave',leave);
 function canRender(){return !disposed&&!lost&&ready&&visible&&!document.hidden&&!motion.matches}
