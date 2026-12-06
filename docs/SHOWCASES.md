@@ -6,3 +6,7 @@ Acceptance: npm run check; open the case study directly on the Node production s
 
 ## Amrutam (candidate case study)
 Added /projects/amrutam with public backend source and candidate PR evidence only. PR #2 remains open; the exact standard Docker build has not been verified. The interactive slot illustration is local state, not an API demo or actual concurrency test. No private frontend screenshots, real records, or clinical claims. Update the status after explicit acceptance. Test direct production route, booking A/attempt B/cancel/book B/reset, both themes, narrow screens and source links.
+
+
+## DukaanOS (candidate case study)
+Added /projects/dukaanos using the maintainer-supplied high-level implementation report and verification counts. No private repository links, source snippets, internal identifiers, screenshots or real records are published. The synthetic stock demonstration is purely local state, not live persistence, authentication or concurrency verification. Candidate acceptance and merge remain pending. Test both shops, reserve/oversell, repeated cancellation, reset, direct production URL, responsive layout and both themes. Four portfolio tests cover the illustration and route integration.

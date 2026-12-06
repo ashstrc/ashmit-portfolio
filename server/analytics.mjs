@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 
 const fixedPages=new Map([['/','Home'],['/about','About'],['/projects','Projects'],['/skills','Skills'],['/experience','Experience'],['/contact','Contact'],['/resume','Resume'],['/certifications','Certifications'],['/analytics','Analytics'],['/lab','Engineering laboratory'],['/journal','Developer journal'],['/evolution','Portfolio evolution'],['/guestbook','Guestbook'],['/discoveries','Discoveries']]);
-const projectPages=new Map([['amrutam','Amrutam'],['midnight-aurora','Midnight Aurora'],['documind-ai','DocuMind-AI'],['kardo','KarDO'],['poxy','POXY'],['medical-qa-chatbot','Medical QA chatbot'],['aegis','Aegis'],['rakshak','Rakshak']]);
+const projectPages=new Map([['dukaanos','DukaanOS'],['amrutam','Amrutam'],['midnight-aurora','Midnight Aurora'],['documind-ai','DocuMind-AI'],['kardo','KarDO'],['poxy','POXY'],['medical-qa-chatbot','Medical QA chatbot'],['aegis','Aegis'],['rakshak','Rakshak']]);
 const labels=new Set([...fixedPages.values(),...projectPages.values(),'Project detail','Lab experiment','Journal entry']);
 const ranges=new Set([7,30,90]);
 const validDay=s=>/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString().slice(0,10)===s;
