@@ -2,8 +2,8 @@ import {entries} from './journal-data.js';
 import React,{useEffect,useRef,useState} from 'react';
 import {useNavigate} from 'react-router-dom';
 import './terminal.css';
-const routes={home:'/',about:'/about',projects:'/projects',skills:'/skills',experience:'/experience',resume:'/resume',certifications:'/certifications',analytics:'/analytics',journal:'/journal',contact:'/contact',documind:'/projects/documind-ai',kardo:'/projects/kardo',poxy:'/projects/poxy'};
-const commands=['help','whoami','neofetch','ls','cd','open','projects','skills','pwd','date','theme','summon','clear','history','echo','exit','music','journal','sudo'];
+const routes={home:'/',about:'/about',projects:'/projects',skills:'/skills',experience:'/experience',resume:'/resume',certifications:'/certifications',analytics:'/analytics',journal:'/journal',guestbook:'/guestbook',contact:'/contact',documind:'/projects/documind-ai',kardo:'/projects/kardo',poxy:'/projects/poxy'};
+const commands=['help','whoami','neofetch','ls','cd','open','projects','skills','pwd','date','theme','summon','clear','history','echo','exit','music','journal','guestbook','sudo'];
 const welcome='AK / RYOKU SHELL v1.0\nAn interactive portfolio, not a system shell.\nType help to discover available commands.';
 const logo=['       /\\','      /  \\','     /\\   \\','    /      \\','   /   ,,   \\','  /   |  |  -\\',' /_-\'\'    \'\'-_\\'].join('\n');
 export default function DeveloperTerminal({open,onClose,onTheme}){
@@ -30,6 +30,7 @@ case 'history':add(history.current.map((c,i)=>String(i+1).padStart(3,' ')+'  '+c
 case 'echo':add(arg);break;
 case 'exit':onClose();break;
 case 'music':if(['play','pause','next','prev','open','close','toggle'].includes(arg)){window.dispatchEvent(new CustomEvent('portfolio:music',{detail:arg}));add('Radio command sent: '+arg);if(arg==='open')onClose();}else add('Usage: music play | pause | next | prev | open | close | toggle');break;
+case 'guestbook':go('guestbook');break;
 case 'journal':if(!arg||arg==='latest'){nav(arg==='latest'?'/journal/'+entries[0].id:'/journal');onClose();}else add('Usage: journal | journal latest');break;
 case 'sudo':add('Permission denied. Kuro is the only root user.','error');break;
 case 'kuro':add(' /\\_/\\\n( o.o )\n > ^ <   You found Kuro.');break;
