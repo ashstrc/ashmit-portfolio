@@ -7,7 +7,9 @@
     "dev": "vite --host 0.0.0.0",
     "build": "vite build",
     "preview": "vite preview --host 0.0.0.0",
-    "start": "node server/index.mjs"
+    "start": "node server/index.mjs",
+    "test": "node --test src/lab/*.test.js src/skills/*.test.js src/evolution-data.test.js",
+    "check": "npm test && npm run build"
   },
   "dependencies": {
     "react": "^19.0.0",
