@@ -1,12 +1,17 @@
-import CryptographyLab from './CryptographyLab.jsx';
-import ShaderStudio from './ShaderStudio.jsx';
-import SemanticLab from './SemanticLab.jsx';
-import PhysicsSandbox from './PhysicsSandbox.jsx';
-import NeuralPlayground from './NeuralPlayground.jsx';
+
+
+
+
+
 import React,{useEffect,useRef,useState} from 'react';
 import {Link,useLocation} from 'react-router-dom';
 import {algorithms,solve,preset} from './pathfinding.js';
 import './lab.css';
+const CryptographyLab=React.lazy(()=>import('./CryptographyLab.jsx'));
+const ShaderStudio=React.lazy(()=>import('./ShaderStudio.jsx'));
+const SemanticLab=React.lazy(()=>import('./SemanticLab.jsx'));
+const PhysicsSandbox=React.lazy(()=>import('./PhysicsSandbox.jsx'));
+const NeuralPlayground=React.lazy(()=>import('./NeuralPlayground.jsx'));
 const rows=15,cols=25,initialStart=7*cols+2,initialGoal=7*cols+22;
 const experiments=[['01','Pathfinding','Search algorithms','Draw walls, change terrain costs and compare four real graph-search algorithms.','pathfinding'],['02','Neural networks','Machine learning','Train a small network and explore its decision boundary.','neural'],['03','Physics sandbox','Computational graphics','Explore forces, attraction and motion.','physics'],['04','Semantic search','Information retrieval','Explore vector similarity and document retrieval.','semantic'],['05','Shader studio','GPU programming','Manipulate procedural graphics in real time.','shader'],['06','Cryptography','Computer science','Investigate hashing and encryption.','crypto']];
 function PreviewGrid(){return <div className="lab-mini-grid" aria-hidden="true">{Array.from({length:120},(_,i)=><i key={i} data-type={i===41?'start':i===78?'goal':i%12===6&&i!==66?'wall':(i>=40&&i<=45)||(i%12===5&&i>=45&&i<=77)||(i>=77&&i<=78)?'path':i%12<6&&i>12&&i<95?'visited':'empty'}/>)}</div>}

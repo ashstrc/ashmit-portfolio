@@ -27,3 +27,5 @@ html[data-motion=reduce] :is(.project-card,.editorial-project img,.hub-link-card
 @media(forced-colors:active){html body :is(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:2px solid Highlight}.motion-toggle[aria-pressed=true]{border:2px solid Highlight}.hub-event-dot,.hub-building-status i{forced-color-adjust:none}}
 
 .copy-feedback{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.route-loading{min-height:240px;color:var(--muted);font-size:14px}

@@ -65,24 +65,30 @@ for(int i=0;i<32;i++){float k=float(i);vec2 seed=vec2(hash(vec2(k,3.)),hash(vec2
 gl_FragColor=vec4(col,1.);
 }`;
 export default function ThunderScene({active,water=false}){
-const canvas=useRef(null),trigger=useRef(-100),clock=useRef(0);
-useEffect(()=>{if(active)trigger.current=clock.current;},[active]);
+const canvas=useRef(null),trigger=useRef(-100);
+useEffect(()=>{if(active)trigger.current=performance.now()/1000;},[active]);
 useEffect(()=>{
 const c=canvas.current,gl=c.getContext('webgl',{alpha:false,antialias:false});if(!gl)return;
-let frame=0,disposed=false,visible=true,ready=false;const motion=matchMedia('(prefers-reduced-motion: reduce)');
+let frame=0,disposed=false,visible=true,ready=false,last=-Infinity,lost=false;const motion=matchMedia('(prefers-reduced-motion: reduce)');
 function compile(type,source){const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){gl.deleteShader(s);return null;}return s;}
-const vs=compile(gl.VERTEX_SHADER,vertex),fs=compile(gl.FRAGMENT_SHADER,fragment);if(!vs||!fs)return;
-const program=gl.createProgram();gl.attachShader(program,vs);gl.attachShader(program,fs);gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))return;
+const vs=compile(gl.VERTEX_SHADER,vertex),fs=compile(gl.FRAGMENT_SHADER,fragment);if(!vs||!fs){if(vs)gl.deleteShader(vs);if(fs)gl.deleteShader(fs);return;}
+const program=gl.createProgram();gl.attachShader(program,vs);gl.attachShader(program,fs);gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS)){gl.deleteProgram(program);gl.deleteShader(vs);gl.deleteShader(fs);return;}
 gl.useProgram(program);const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);const loc=gl.getAttribLocation(program,'position');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
 const u=Object.fromEntries(['art','resolution','imageSize','pointer','time','age','reduced','water'].map(n=>[n,gl.getUniformLocation(program,n)]));
 const texture=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,texture);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
-const img=new Image();img.onload=()=>{if(disposed)return;gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);gl.uniform2f(u.imageSize,img.width,img.height);ready=true;};img.src=water?'/giyu-banner.webp':'/zenitsu-banner-v2.webp';if(!water)img.onerror=()=>{img.onerror=null;img.src='/zenitsu-banner.webp';};
+const img=new Image();img.onload=()=>{if(disposed)return;gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);gl.uniform2f(u.imageSize,img.width,img.height);ready=true;wake();};img.src=water?'/giyu-banner.webp':'/zenitsu-banner-v2.webp';
 let x=0,y=0,px=0,py=0;const parent=c.parentElement;
 const move=e=>{const b=parent.getBoundingClientRect();x=(e.clientX-b.left)/b.width-.5;y=.5-(e.clientY-b.top)/b.height;};const leave=()=>{x=y=0;};parent.addEventListener('pointermove',move);parent.addEventListener('pointerleave',leave);
-const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;});observer.observe(c);
-function render(ms){frame=requestAnimationFrame(render);clock.current=ms/1000;if(!ready||!visible||document.hidden||(document.documentElement.dataset.theme==='light')!==water)return;const dpr=Math.min(devicePixelRatio,2);const w=Math.max(1,Math.round(c.clientWidth*dpr)),h=Math.max(1,Math.round(c.clientHeight*dpr));if(c.width!==w||c.height!==h){c.width=w;c.height=h;gl.viewport(0,0,w,h);}px+=(x-px)*.06;py+=(y-py)*.06;gl.uniform2f(u.resolution,w,h);gl.uniform2f(u.pointer,motion.matches?0:px,motion.matches?0:py);gl.uniform1f(u.time,ms/1000);gl.uniform1f(u.age,Math.max(0,clock.current-trigger.current));gl.uniform1f(u.reduced,motion.matches?1:0);gl.uniform1f(u.water,water?1:0);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);c.style.opacity='1';}
-frame=requestAnimationFrame(render);
-return()=>{disposed=true;cancelAnimationFrame(frame);observer.disconnect();parent.removeEventListener('pointermove',move);parent.removeEventListener('pointerleave',leave);gl.deleteTexture(texture);gl.deleteBuffer(buffer);gl.deleteProgram(program);gl.deleteShader(vs);gl.deleteShader(fs);};
+function canRender(){return !disposed&&!lost&&ready&&visible&&!document.hidden&&!motion.matches}
+function wake(){if(canRender()){if(!frame)frame=requestAnimationFrame(render)}else{cancelAnimationFrame(frame);frame=0;if(lost||motion.matches)c.style.opacity='0'}}
+const observer=typeof IntersectionObserver!=='undefined'?new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;wake()}):null;observer?.observe(c);
+const onLost=e=>{e.preventDefault();lost=true;wake()};c.addEventListener('webglcontextlost',onLost);
+document.addEventListener('visibilitychange',wake);motion.addEventListener('change',wake);window.addEventListener('resize',wake);
+function render(ms){frame=0;if(!canRender())return;frame=requestAnimationFrame(render);if(ms-last<32)return;last=ms;
+const width=Math.max(1,c.clientWidth),height=Math.max(1,c.clientHeight);const dpr=Math.min(devicePixelRatio||1,1.5,Math.sqrt(650000/(width*height)));const w=Math.max(1,Math.floor(width*dpr)),h=Math.max(1,Math.floor(height*dpr));
+if(c.width!==w||c.height!==h){c.width=w;c.height=h;gl.viewport(0,0,w,h);}px+=(x-px)*.06;py+=(y-py)*.06;gl.uniform2f(u.resolution,w,h);gl.uniform2f(u.pointer,px,py);gl.uniform1f(u.time,ms/1000);gl.uniform1f(u.age,Math.max(0,ms/1000-trigger.current));gl.uniform1f(u.reduced,0);gl.uniform1f(u.water,water?1:0);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);c.style.opacity='1';}
+wake();
+return()=>{disposed=true;cancelAnimationFrame(frame);observer?.disconnect();img.onload=null;img.onerror=null;document.removeEventListener('visibilitychange',wake);motion.removeEventListener('change',wake);window.removeEventListener('resize',wake);c.removeEventListener('webglcontextlost',onLost);parent.removeEventListener('pointermove',move);parent.removeEventListener('pointerleave',leave);gl.deleteTexture(texture);gl.deleteBuffer(buffer);gl.deleteProgram(program);gl.deleteShader(vs);gl.deleteShader(fs);};
 },[water]);
 return <canvas ref={canvas} className={water?"water-gpu":"thunder-gpu"} aria-hidden="true" style={{position:'absolute',inset:0,width:'100%',height:'100%',opacity:0,pointerEvents:'none'}}/>;
 }

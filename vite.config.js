@@ -1,6 +1,7 @@
 import {defineConfig} from 'vite';
 import {spawn} from 'node:child_process';
 export default defineConfig({
+  build:{manifest:true},
   plugins:[{
     name:'local-analytics',
     configureServer(server){

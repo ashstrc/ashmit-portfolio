@@ -1,15 +1,15 @@
 import {useMotionPreference} from './useMotionPreference.js';
 import './accessibility.css';
 import Seo from './Seo.jsx';
-import DocuMindShowcase from './showcases/DocuMindShowcase.jsx';
+
 import SignatureMotion from './SignatureMotion.jsx';
-import PortfolioEvolution from './PortfolioEvolution.jsx';
-import LivingProfile from './LivingProfile.jsx';
-import SkillUniverse from './skills/SkillUniverse.jsx';
-import EngineeringLab from './lab/EngineeringLab.jsx';
+
+
+
+
 import {DiscoverySystem,Collection,Sanctuary} from './Discoveries.jsx';
-import Guestbook from './Guestbook.jsx';
-import DeveloperJournal from './DeveloperJournal.jsx';
+
+
 import RyokuRadio from './RyokuRadio.jsx';
 import Companions from './Companions.jsx';
 import MidnightBanner from './MidnightBanner.jsx';
@@ -22,6 +22,13 @@ import './signature-motion.css';
 import {Atmosphere,Clock,Controls,Dashboard,Preview,Extras,Tracking,tilt} from './aurora.jsx';
 import { BrowserRouter, Link, NavLink, useLocation } from 'react-router-dom';
 
+const DocuMindShowcase=React.lazy(()=>import('./showcases/DocuMindShowcase.jsx'));
+const PortfolioEvolution=React.lazy(()=>import('./PortfolioEvolution.jsx'));
+const LivingProfile=React.lazy(()=>import('./LivingProfile.jsx'));
+const SkillUniverse=React.lazy(()=>import('./skills/SkillUniverse.jsx'));
+const EngineeringLab=React.lazy(()=>import('./lab/EngineeringLab.jsx'));
+const Guestbook=React.lazy(()=>import('./Guestbook.jsx'));
+const DeveloperJournal=React.lazy(()=>import('./DeveloperJournal.jsx'));
 const GITHUB = 'https://github.com/ashstrc';
 const LINKEDIN = 'https://linkedin.com/in/ashmit-kumar-934b69278';
 const EMAIL = 'ashmitkstrc2004@gmail.com';
@@ -131,6 +138,7 @@ function App() {
 
         
 
+        <React.Suspense fallback={<section className="wrap section route-loading" role="status">Loading page…</section>}>
         {route === '/about' && <LivingProfile/>}
 
         {route === '/projects' && (<section className="section projects-section" id="work">
@@ -167,6 +175,7 @@ function App() {
         {route==='/sanctuary'&&<Sanctuary/>}
         {['/resume','/certifications','/analytics'].includes(route) && <Extras route={route}/>}
         {!detail && !route.startsWith('/journal/') && !['/lab','/lab/pathfinding','/lab/neural','/lab/physics','/lab/semantic','/lab/shader','/lab/crypto','/discoveries','/sanctuary','/guestbook','/evolution','/journal','/','/about','/projects','/skills','/experience','/contact','/resume','/certifications','/analytics'].includes(route) && <section className="section wrap"><h1>Page not found.</h1><Link to="/" className="btn btn-outline">Back home →</Link></section>}
+        </React.Suspense>
       </main>
       <footer className="footer wrap"><Link to="/" className="logo">AK<span>.</span></Link><p>© {new Date().getFullYear()} Ashmit Kumar. Built with React & curiosity.</p><div><a href={GITHUB} target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href={LINKEDIN} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href={`mailto:${EMAIL}`}>Email ↗</a></div></footer>
     </>
