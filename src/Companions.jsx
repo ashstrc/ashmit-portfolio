@@ -28,6 +28,16 @@ const dt=previous?Math.min((t-previous)/1000,.05):0;previous=t;
 const mobile=coarse.matches||reduced.matches;
 const quiet=radioSignal.playing&&radioSignal.index===3;
 const music=radioSignal.playing&&!reduced.matches;
+const kuro=pos.find(p=>p.kind==='kuro');
+const gathering=t-last>2800;
+const quietGroup=gathering&&!!kuro&&t-Math.max(last,actions.current.kuro||0)>(quiet?4500:traits.kuro.sleep);
+// Prefer the empty right gutter; on narrow screens use a bottom dock.
+const content=document.querySelector('main .wrap');
+const bounds=content?.getBoundingClientRect();
+const gutter=bounds?innerWidth-bounds.right:0;
+const vertical=!mobile&&gutter>=100;
+const dockX=vertical?Math.min(innerWidth-45,bounds.right+gutter*.5):innerWidth-43;
+const dockY=vertical?Math.max(110,Math.min(innerHeight-250,innerHeight*.42)):innerHeight-125;
 pos.forEach((p,i)=>{
 const el=nodes.current[i],tr=traits[p.kind];if(!el)return;
 const idle=t-Math.max(last,actions.current[p.kind]||0),react=t-(actions.current[p.kind]||-10000)<900;
@@ -36,15 +46,23 @@ const sleeping=!react&&idle>(quiet&&p.kind==='kuro'?4500:tr.sleep);
 const resting=!react&&idle>restAfter;
 let x=mobile?innerWidth-43-i*65:target.x-64-i*55;
 let y=mobile?innerHeight-110:target.y+45+i*22;
-if(!mobile&&p.kind==='kitsune'&&idle>1200&&!resting){x+=Math.sin(t*.0015)*34;y+=Math.cos(t*.0015)*18;}
+if(!mobile&&!gathering&&p.kind==='kitsune'&&idle>1200&&!resting){x+=Math.sin(t*.0015)*34;y+=Math.cos(t*.0015)*18;}
 if(!mobile&&p.kind==='dev'){x-=18;y+=12;}
+if(gathering||mobile){
+x=vertical?dockX:dockX-i*78;
+y=vertical?dockY+i*98:dockY;
+}
+// Followers occupy separate slots, including while tracking a stationary cursor.
+else if(choice==='all'){x=target.x-70-i*82;y=target.y+48+i*12;
+if(x<35){x=target.x+65+i*82;}if(x>innerWidth-35){x=innerWidth-35-i*78;}
+}
 if(mobile&&innerWidth<360)x-=5;
 x=clamp(x,35,Math.max(35,innerWidth-35));y=clamp(y,48,Math.max(48,innerHeight-75));
 const dx=x-p.x,dy=y-p.y,d=Math.hypot(dx,dy);
 if(mobile){p.x=x;p.y=y;p.speed=0;p.running=false;}
 else{const remaining=Math.max(0,d-9),desired=Math.min(tr.speed,Math.sqrt(2*260*remaining));const change=desired-p.speed;p.speed+=Math.sign(change)*Math.min(Math.abs(change),(change>0?240:340)*dt);const step=Math.min(remaining,p.speed*dt);if(d>0){p.x+=dx/d*step;p.y+=dy/d*step;}if(Math.abs(dx)>10&&step>0)p.dir=dx>0?1:-1;p.running=step>0&&p.speed>18;}
-let pose=p.running?'run':react?'stand':sleeping?'sleep':resting?'rest':'stand';
-const dancing=music&&!p.running&&!sleeping&&(p.kind==='dev'||p.kind==='kitsune')&&radioSignal.index!==3;
+let pose=p.running?'run':react?'stand':sleeping?'sleep':(resting||quietGroup)?'rest':'stand';
+const dancing=music&&!quietGroup&&!gathering&&!p.running&&!sleeping&&(p.kind==='dev'||p.kind==='kitsune')&&radioSignal.index!==3;
 if(dancing)pose='stand';
 p.pose=pose;
 el.style.transform='translate3d('+(p.x-35)+'px,'+(p.y-46)+'px,0) scaleX('+p.dir+')';el.style.opacity='1';
