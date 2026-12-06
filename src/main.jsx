@@ -1,3 +1,4 @@
+import LivingProfile from './LivingProfile.jsx';
 import SkillUniverse from './skills/SkillUniverse.jsx';
 import EngineeringLab from './lab/EngineeringLab.jsx';
 import {DiscoverySystem,Collection,Sanctuary} from './Discoveries.jsx';
@@ -130,13 +131,7 @@ function App() {
 
         
 
-        {route === '/about' && (<section className="section wrap about" id="about">
-          <div className="section-label"><span>01 / ABOUT ME</span></div>
-          <div className="about-portrait"><img src="/avatar.webp" alt="Original anime developer portrait" loading="lazy"/></div><div className="about-grid">
-            <h2>Curious by nature.<br/><span>Builder by choice.</span></h2>
-            <div><p>I’m a software developer focused on applied AI, automation and full-stack engineering.</p><p>I enjoy exploring the space where <strong>AI, software engineering and real-world problems</strong> meet. Whether I’m building voice-based automation with POXY, experimenting with NLP, or collaborating on a wearable safety system, I learn best by making things work.</p><p>I’m interested in building meaningful products, collaborating with engineering teams and continuously improving my craft.</p><div className="about-footer"><span>India</span><span>•</span><span>Open to opportunities</span></div></div>
-          </div>
-        </section>)}
+        {route === '/about' && <LivingProfile/>}
 
         {route === '/projects' && (<section className="section projects-section" id="work">
           <div className="wrap"><div className="section-label"><span>02 / SELECTED WORK</span><span className="muted-label">A FEW THINGS I'VE BUILT</span></div>
