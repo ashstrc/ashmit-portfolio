@@ -23,7 +23,7 @@ if(choice==='none')return;
 const coarse=matchMedia('(pointer:coarse)'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let raf=0,previous=0,last=performance.now(),target={x:innerWidth*.5,y:innerHeight*.65},nextSocial=last+20000;
 const pos=pets.map((kind,i)=>({kind,x:Math.max(35,innerWidth-70-i*66),y:innerHeight-110,dir:-1,speed:0,running:false,pose:'stand'}));
-const move=e=>{if(e.pointerType==='touch')return;target={x:e.clientX,y:e.clientY};last=performance.now();};
+const move=e=>{if(e.pointerType==='touch'||e.target.closest?.('.pet-touch,.pet-settings'))return;target={x:e.clientX,y:e.clientY};last=performance.now();};
 function tick(t){
 const dt=previous?Math.min((t-previous)/1000,.05):0;previous=t;
 const mobile=coarse.matches||reduced.matches;
@@ -59,9 +59,9 @@ let pose=p.running?'run':react?'stand':sleeping?'sleep':(resting||quietGroup)?'r
 const dancing=music&&!quietGroup&&!gathering&&!p.running&&!sleeping&&(p.kind==='dev'||p.kind==='kitsune')&&radioSignal.index!==3;
 if(dancing)pose='stand';
 p.pose=pose;
-el.style.transform='translate3d('+(p.x-35)+'px,'+(p.y-46)+'px,0) scaleX('+p.dir+')';el.style.opacity='1';
-el.style.setProperty('--pet-energy',String(music?radioSignal.bass:0));
-el.dataset.running=String(p.running);el.dataset.pose=pose;el.dataset.sleep=String(pose==='sleep');el.dataset.idle=String(pose==='rest'||pose==='sleep');el.dataset.react=String(react);el.dataset.dance=String(dancing&&!react);el.dataset.facing=String(p.dir);
+const transform='translate3d('+Math.round(p.x-35)+'px,'+Math.round(p.y-46)+'px,0) scaleX('+p.dir+')';if(el.style.transform!==transform)el.style.transform=transform;if(el.style.opacity!=='1')el.style.opacity='1';
+const energy=String(dancing?Math.round(radioSignal.bass*100)/100:0);if(el.style.getPropertyValue('--pet-energy')!==energy)el.style.setProperty('--pet-energy',energy);
+const flags={running:String(p.running),pose,sleep:String(pose==='sleep'),idle:String(pose==='rest'||pose==='sleep'),react:String(react),dance:String(dancing&&!react),facing:String(p.dir)};for(const [key,value] of Object.entries(flags))if(el.dataset[key]!==value)el.dataset[key]=value;
 });
 if(conversation.current&&t>=conversation.current.at){
 const pending=conversation.current;conversation.current=null;
