@@ -1,3 +1,4 @@
+import {DiscoverySystem,Collection,Sanctuary} from './Discoveries.jsx';
 import Guestbook from './Guestbook.jsx';
 import DeveloperJournal from './DeveloperJournal.jsx';
 import RyokuRadio from './RyokuRadio.jsx';
@@ -83,7 +84,7 @@ function App() {
   const { pathname } = useLocation();
   const route = pathname.replace(/\/$/, '') || '/';
   const detail = projects.find(p => route === '/projects/' + slug(p));
-  useEffect(() => { window.scrollTo(0, 0); setMenu(false); setFilter('All work'); document.title = (route.startsWith('/journal/')?'Journal':detail?.title || ({'/':'Home','/about':'About','/projects':'Projects','/skills':'Skills','/experience':'Experience','/contact':'Contact','/resume':'Resume','/certifications':'Certifications','/analytics':'Analytics','/journal':'Journal','/guestbook':'Guestbook'}[route] || 'Page not found')) + ' | Ashmit Kumar'; }, [route]);
+  useEffect(() => { window.scrollTo(0, 0); setMenu(false); setFilter('All work'); document.title = (route.startsWith('/journal/')?'Journal':detail?.title || ({'/':'Home','/about':'About','/projects':'Projects','/skills':'Skills','/experience':'Experience','/contact':'Contact','/resume':'Resume','/certifications':'Certifications','/analytics':'Analytics','/journal':'Journal','/guestbook':'Guestbook','/discoveries':'Discoveries','/sanctuary':'Sanctuary'}[route] || 'Page not found')) + ' | Ashmit Kumar'; }, [route]);
   const [filter, setFilter] = useState('All work');
   const [menu, setMenu] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -92,7 +93,7 @@ function App() {
   return (
     <>
       
-      <Atmosphere/><Companions/><Tracking/><RyokuRadio/><header className="site-header">
+      <DiscoverySystem/><Atmosphere/><Companions/><Tracking/><RyokuRadio/><header className="site-header">
         <nav className="nav wrap" aria-label="Main navigation">
           <Link className="logo" to="/">AK<span>.</span><span className="logo-note"> / portfolio</span></Link>
           <button className="menu-toggle" aria-label="Toggle menu" aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? '✕' : '☰'}</button>
@@ -165,8 +166,10 @@ function App() {
         {detail && <section className="section wrap detail editorial-detail"><Link to="/projects" className="project-link detail-back">← All projects</Link><header className="detail-heading"><div className="section-label detail-label">{detail.tag}<span>PROJECT / {detail.id}</span></div><h1>{detail.title}<span>.</span></h1><p className="detail-subtitle">{detail.subtitle}</p><div className="detail-meta"><div><span>DOMAIN</span><strong>{detail.category}</strong></div><div><span>PROJECT STATUS</span><strong>{detail.id==='01'?'Development prototype':detail.id==='06'?'R&D concept':detail.link?'Project portfolio':'In development'}</strong></div><div><span>TECHNOLOGIES</span><strong>{detail.skills.length} core tools</strong></div></div><div className="detail-actions">{detail.link && <a className="btn btn-primary" href={detail.link} target="_blank" rel="noopener noreferrer">{detail.button} <Arrow diagonal/></a>}<a className="btn btn-outline" href="#project-overview">Project overview <Arrow/></a></div></header><div className="detail-overview" id="project-overview"><div><span className="section-label">01 / OVERVIEW</span><h2>About the project.</h2><p>{detail.description}</p></div><aside><span className="section-label">02 / TOOLKIT</span><h3>Technical stack</h3><div className="project-skills">{detail.skills.map(s=><Chip key={s}>{s}</Chip>)}</div></aside></div>{detail.id==='01'?<DocuMindCaseStudy/>:<div className={'art detail-art '+detail.artwork}><span className="art-symbol">{detail.mark}</span><span className="art-caption">{detail.tag}</span></div>}<nav className="detail-next" aria-label="More projects"><Link to="/projects">← All projects</Link><Link to={'/projects/'+slug(projects[(projects.indexOf(detail)+1)%projects.length])}><span>Next project</span><strong>{projects[(projects.indexOf(detail)+1)%projects.length].title} →</strong></Link></nav></section>}
         {(route==='/journal'||route.startsWith('/journal/'))&&<DeveloperJournal/>}
         {route==='/guestbook'&&<Guestbook/>}
+        {route==='/discoveries'&&<Collection/>}
+        {route==='/sanctuary'&&<Sanctuary/>}
         {['/resume','/certifications','/analytics'].includes(route) && <Extras route={route}/>}
-        {!detail && !route.startsWith('/journal/') && !['/guestbook','/journal','/','/about','/projects','/skills','/experience','/contact','/resume','/certifications','/analytics'].includes(route) && <section className="section wrap"><h1>Page not found.</h1><Link to="/" className="btn btn-outline">Back home →</Link></section>}
+        {!detail && !route.startsWith('/journal/') && !['/discoveries','/sanctuary','/guestbook','/journal','/','/about','/projects','/skills','/experience','/contact','/resume','/certifications','/analytics'].includes(route) && <section className="section wrap"><h1>Page not found.</h1><Link to="/" className="btn btn-outline">Back home →</Link></section>}
       </main>
       <footer className="footer wrap"><Link to="/" className="logo">AK<span>.</span></Link><p>© {new Date().getFullYear()} Ashmit Kumar. Built with React & curiosity.</p><div><a href={GITHUB} target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href={LINKEDIN} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href={`mailto:${EMAIL}`}>Email ↗</a></div></footer>
     </>
