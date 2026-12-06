@@ -1,3 +1,4 @@
+import SkillUniverse from './skills/SkillUniverse.jsx';
 import EngineeringLab from './lab/EngineeringLab.jsx';
 import {DiscoverySystem,Collection,Sanctuary} from './Discoveries.jsx';
 import Guestbook from './Guestbook.jsx';
@@ -148,10 +149,7 @@ function App() {
           </div>
         </section>)}
 
-        {route === '/skills' && (<section className="section wrap skills-section" id="skills">
-          <div className="section-label"><span>03 / TOOLKIT</span></div><div className="section-heading"><div><h2>My technical <em>toolkit.</em></h2><p>Technologies I've used across my projects and learning.</p></div></div>
-          <div className="skills-grid">{skillGroups.map((g,i)=><div className="skill-box" key={g.heading}><div className="skill-index">0{i+1} <span>↗</span></div><h3>{g.heading}</h3><div className="skills-cloud">{g.items.map(s=><span key={s}>{s}</span>)}</div></div>)}</div>
-        </section>)}
+        {route === '/skills' && <SkillUniverse/>}
 
         {route === '/experience' && (<section className="section experience-section" id="experience"><div className="wrap"><div className="section-label"><span>04 / JOURNEY</span></div><div className="section-heading"><div><h2>Learning by <em>doing.</em></h2><p>A few milestones along the way.</p></div></div>
           <div className="timeline">
