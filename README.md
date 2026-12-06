@@ -1,6 +1,6 @@
 # Midnight Aurora — Ashmit Kumar
 
-**V4.7.0 Stable release checkpoint** · React, Vite, WebGL and browser-based engineering experiments.
+**V4.8.0 Stable release checkpoint** · React, Vite, WebGL and browser-based engineering experiments.
 
 A personal software engineering and AI portfolio with a cinematic first-visit entrance, dual elemental themes, professional credentials, interactive technical demonstrations and a local Node backend.
 
@@ -24,13 +24,13 @@ npm run report:bundle
 npm start
 ```
 
-Open http://localhost:4173. Stop the server with Ctrl+C. The Node server serves generated route HTML and the analytics/guestbook APIs. Use the [release checklist](docs/releases/4.7.0.md) for acceptance.
+Open http://localhost:4173. Stop the server with Ctrl+C. The Node server serves generated route HTML and the analytics/guestbook APIs. Use the [release checklist](docs/releases/4.8.0.md) for acceptance.
 
 ## Features
 
 - The Awakening: first-visit entrance, silent by default, skippable.
 - Thunder and water visual themes, optional companions, synthesized Ryoku Radio, reduced-motion controls.
-- Project pages, resume, certificate previews, engineering laboratory, skill universe, journal and evolution archive.
+- Searchable Project Explorer with eight curated entries, seven technical case studies, resume, certificate previews, engineering laboratory, skill universe, journal and evolution archive.
 - Professional homepage with sampled public GitHub activity and aggregate traffic reporting.
 
 ## Deployment and privacy
@@ -43,4 +43,4 @@ Review the public resume, credentials, project links and project status before s
 
 ## Documentation
 
-See [changelog](CHANGELOG.md), [release verification](docs/releases/4.7.0.md), [SEO](docs/SEO.md), [accessibility](docs/ACCESSIBILITY.md), [performance](docs/PERFORMANCE.md), [assets](docs/ASSETS.md), [mobile](docs/MOBILE.md), [entrance](docs/AWAKENING.md), [analytics](docs/ANALYTICS.md), [credentials](docs/CREDENTIALS.md) and [home hub](docs/HOME-HUB.md).
+See [changelog](CHANGELOG.md), [release verification](docs/releases/4.8.0.md), [SEO](docs/SEO.md), [accessibility](docs/ACCESSIBILITY.md), [performance](docs/PERFORMANCE.md), [assets](docs/ASSETS.md), [mobile](docs/MOBILE.md), [entrance](docs/AWAKENING.md), [analytics](docs/ANALYTICS.md), [credentials](docs/CREDENTIALS.md) [home hub](docs/HOME-HUB.md) and [showcases](docs/SHOWCASES.md).
