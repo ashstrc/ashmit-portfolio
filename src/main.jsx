@@ -1,3 +1,4 @@
+import DocuMindShowcase from './showcases/DocuMindShowcase.jsx';
 import SignatureMotion from './SignatureMotion.jsx';
 import PortfolioEvolution from './PortfolioEvolution.jsx';
 import LivingProfile from './LivingProfile.jsx';
@@ -15,7 +16,7 @@ import './style.css';
 import './aurora.css';
 import './editorial.css';
 import './signature-motion.css';
-import {Atmosphere,Clock,Controls,Dashboard,Preview,Architecture,Extras,Tracking,tilt} from './aurora.jsx';
+import {Atmosphere,Clock,Controls,Dashboard,Preview,Extras,Tracking,tilt} from './aurora.jsx';
 import { BrowserRouter, Link, NavLink, useLocation } from 'react-router-dom';
 
 const GITHUB = 'https://github.com/ashstrc';
@@ -28,7 +29,7 @@ const Chip = ({ children }) => <span className="chip">{children}</span>;
 const projects = [
   {
     id: '01', title: 'DocuMind-AI', subtitle: 'Private, local-first document intelligence', tag: 'RAG / DOCUMENT AI', category: 'AI / ML',
-    description: 'Local PDF question answering with semantic retrieval, OCR fallback and multi-document analysis. Built with Python, FAISS, Sentence Transformers and Ollama; with a modular engine and an Android V5.4 prototype demonstrating scanning, offline retrieval and AI answers.',
+    description: 'Local-first document intelligence across three independent implementations: the V3.8 Python RAG engine, V4.8 Chromium extension and V5.8 Android testing beta. Includes OCR, scoped retrieval and optional local AI.',
     skills: ['Python', 'FAISS', 'OCR', 'Ollama'],
     artwork: 'med', mark: 'D', link: 'https://github.com/ashstrc/DocuMind-AI', button: 'View on GitHub'
   },
@@ -70,22 +71,6 @@ const skillGroups = [
 ];
 
 const slug = p => p.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '');
-function DocuMindCaseStudy() {
-  const screens = [
-    ['scanner','01 / Capture','Camera preview with detected document boundary and auto-capture control.'],
-    ['retrieval','02 / Retrieve','OCR text retrieved from page 2, with a source reference and verification warning.'],
-    ['lite','03 / Offline Lite mode','An unrelated query returns no matching passages instead of inventing an answer.'],
-    ['answer','04 / AI-assisted Q&A','One generation completed in 5.54 seconds; retrieved sources are separate and the missing inline citation is flagged.']
-  ];
-  return <div className="case-study">
-    <div className="case-intro"><span className="section-label">ANDROID V5.4 / DEVELOPMENT PROTOTYPE</span><h2>From paper to searchable knowledge.</h2><p>A privacy-focused document workflow that combines scanning, OCR, local retrieval and optional AI generation.</p></div>
-    <div className="case-gallery">{screens.map(([file,title,caption])=><figure key={file}><a href={'/documind/'+file+'.webp'} target="_blank" rel="noopener noreferrer" aria-label={'Open screenshot: '+title}><img src={'/documind/'+file+'.webp'} alt={caption} loading="lazy" width="720" height="1528"/></a><figcaption><strong>{title}</strong><p>{caption}</p></figcaption></figure>)}</div>
-    <h2>The document workflow.</h2><Architecture/>
-    <h2>Engineering journey.</h2><div className="case-versions"><p><strong>V1 — Local RAG foundation</strong><br/>PDF extraction and semantic retrieval.</p><p><strong>V2 — Document intelligence</strong><br/>OCR fallback and multi-document retrieval.</p><p><strong>V3 — Modular engine</strong><br/>Query routing and local LLM integration.</p><p><strong>V5.4 — Android prototype</strong><br/>Camera scanning, offline Lite search and optional AI answers.</p></div>
-    <aside className="case-note"><strong>Current limitations</strong><p>OCR output needs verification against the original image. The demonstrated AI answer lacks an inline citation, and the 5.54-second result is a single observed run, not a benchmark.</p></aside>
-  </div>;
-}
-
 function App() {
   const { pathname } = useLocation();
   const route = pathname.replace(/\/$/, '') || '/';
@@ -160,7 +145,8 @@ function App() {
         {route === '/contact' && (<section className="section contact-section wrap" id="contact"><div className="contact-panel"><div className="contact-grid"/><div className="contact-top"><span className="section-label">05 / LET’S CONNECT</span><span className="contact-star">✳</span></div><div className="contact-body"><h2>Have an idea?<br/><em>Let’s build it.</em></h2><p>Available for paid freelance projects, remote software roles and AI/ML internships. Have a project in mind? Get in touch.</p><div className="contact-actions"><a href={`mailto:${EMAIL}`} className="btn btn-light">Say hello <Arrow diagonal/></a><button className="btn btn-contact-outline" onClick={copyEmail}>{copied ? 'Email copied ✓' : 'Copy email'} <span aria-hidden="true">⧉</span></button></div></div></div>
         </section>)}
       {route === '/' && <section className="section wrap selected-home"><div className="section-label">SELECTED PROJECTS / 01—03</div><div className="section-heading"><div><h2>What I’m building<span>.</span></h2><p>Applied AI, automation and practical software.</p></div><Link to="/projects" className="project-link">All projects <Arrow/></Link></div><div className="editorial-projects">{projects.slice(0,3).map((p,i)=><Link className={'editorial-project project-'+p.artwork} key={p.id} to={'/projects/'+slug(p)}><div className="editorial-project-art">{i===0?<img src="/documind/scanner.webp" alt="DocuMind Android scanner interface" loading="lazy"/>:<span className="project-monogram" aria-hidden="true">{p.mark}</span>}<span className="project-art-label">{i===0?'ANDROID PROTOTYPE':'IN DEVELOPMENT'}</span></div><div className="editorial-project-body"><div className="project-top"><span>{p.tag}</span><span>{p.id}</span></div><h3>{p.title}<Arrow diagonal/></h3><p>{p.subtitle}</p><div className="project-skills">{p.skills.slice(0,3).map(skill=><Chip key={skill}>{skill}</Chip>)}</div></div></Link>)}</div></section>}{route === '/' && <Dashboard/>}{route === '/' && <section className="wrap"><Link className="journal-home-link" to="/lab"><span>Engineering Laboratory<small>Interactive computer science experiments.</small></span><Arrow diagonal/></Link><Link className="journal-home-link" to="/evolution"><span>Portfolio Evolution<small>Explore the development archive.</small></span><Arrow diagonal/></Link><Link className="journal-home-link" to="/journal"><span>Developer’s Log<small>Engineering notes, experiments and release history.</small></span><Arrow diagonal/></Link><Link className="journal-home-link" to="/guestbook"><span>Guestbook<small>Leave a trace of your visit.</small></span><Arrow diagonal/></Link></section>}
-        {detail && <section className="section wrap detail editorial-detail"><Link to="/projects" className="project-link detail-back">← All projects</Link><header className="detail-heading"><div className="section-label detail-label">{detail.tag}<span>PROJECT / {detail.id}</span></div><h1>{detail.title}<span>.</span></h1><p className="detail-subtitle">{detail.subtitle}</p><div className="detail-meta"><div><span>DOMAIN</span><strong>{detail.category}</strong></div><div><span>PROJECT STATUS</span><strong>{detail.id==='01'?'Development prototype':detail.id==='06'?'R&D concept':detail.link?'Project portfolio':'In development'}</strong></div><div><span>TECHNOLOGIES</span><strong>{detail.skills.length} core tools</strong></div></div><div className="detail-actions">{detail.link && <a className="btn btn-primary" href={detail.link} target="_blank" rel="noopener noreferrer">{detail.button} <Arrow diagonal/></a>}<a className="btn btn-outline" href="#project-overview">Project overview <Arrow/></a></div></header><div className="detail-overview" id="project-overview"><div><span className="section-label">01 / OVERVIEW</span><h2>About the project.</h2><p>{detail.description}</p></div><aside><span className="section-label">02 / TOOLKIT</span><h3>Technical stack</h3><div className="project-skills">{detail.skills.map(s=><Chip key={s}>{s}</Chip>)}</div></aside></div>{detail.id==='01'?<DocuMindCaseStudy/>:<div className={'art detail-art '+detail.artwork}><span className="art-symbol">{detail.mark}</span><span className="art-caption">{detail.tag}</span></div>}<nav className="detail-next" aria-label="More projects"><Link to="/projects">← All projects</Link><Link to={'/projects/'+slug(projects[(projects.indexOf(detail)+1)%projects.length])}><span>Next project</span><strong>{projects[(projects.indexOf(detail)+1)%projects.length].title} →</strong></Link></nav></section>}
+        {detail?.id==='01' && <DocuMindShowcase/>}
+        {detail && detail.id!=='01' && <section className="section wrap detail editorial-detail"><Link to="/projects" className="project-link detail-back">← All projects</Link><header className="detail-heading"><div className="section-label detail-label">{detail.tag}<span>PROJECT / {detail.id}</span></div><h1>{detail.title}<span>.</span></h1><p className="detail-subtitle">{detail.subtitle}</p><div className="detail-meta"><div><span>DOMAIN</span><strong>{detail.category}</strong></div><div><span>PROJECT STATUS</span><strong>{detail.id==='01'?'Development prototype':detail.id==='06'?'R&D concept':detail.link?'Project portfolio':'In development'}</strong></div><div><span>TECHNOLOGIES</span><strong>{detail.skills.length} core tools</strong></div></div><div className="detail-actions">{detail.link && <a className="btn btn-primary" href={detail.link} target="_blank" rel="noopener noreferrer">{detail.button} <Arrow diagonal/></a>}<a className="btn btn-outline" href="#project-overview">Project overview <Arrow/></a></div></header><div className="detail-overview" id="project-overview"><div><span className="section-label">01 / OVERVIEW</span><h2>About the project.</h2><p>{detail.description}</p></div><aside><span className="section-label">02 / TOOLKIT</span><h3>Technical stack</h3><div className="project-skills">{detail.skills.map(s=><Chip key={s}>{s}</Chip>)}</div></aside></div>{<div className={'art detail-art '+detail.artwork}><span className="art-symbol">{detail.mark}</span><span className="art-caption">{detail.tag}</span></div>}<nav className="detail-next" aria-label="More projects"><Link to="/projects">← All projects</Link><Link to={'/projects/'+slug(projects[(projects.indexOf(detail)+1)%projects.length])}><span>Next project</span><strong>{projects[(projects.indexOf(detail)+1)%projects.length].title} →</strong></Link></nav></section>}
         {route==='/evolution'&&<PortfolioEvolution/>}
         {(route==='/journal'||route.startsWith('/journal/'))&&<DeveloperJournal/>}
         {route==='/guestbook'&&<Guestbook/>}
