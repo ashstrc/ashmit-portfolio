@@ -21,9 +21,9 @@ export const projects = [
     artwork: 'applied-ai', mark: 'AI', link: 'https://github.com/ashstrc/ElevanceSkills-Data-Science-Internship', button: 'View internship source'
   },
   {
-    id: '06', title: 'Rakshak-IFF', subtitle: 'Wearable safety and monitoring', tag: 'IOT / EMBEDDED', category: 'Systems',
-    description: 'A collaborative wearable identification and safety R&D concept exploring wireless communication and sensor telemetry.',
-    skills: ['ESP32-S3', 'C++', 'ESP-NOW', 'Sensors'],
+    id: '06', title: 'Rakshak-IFF', subtitle: 'Wearable embedded systems research', tag: 'IOT / EMBEDDED', category: 'Systems',
+    description: 'Collaborative wearable firmware research exploring touch interfaces, environmental sensing, power management and local media. Physical-device validation pending.',
+    skills: ['ESP32','C++','LVGL','I2C','Sensors'],
     artwork: 'rak', mark: '⌁', link: null, button: 'R&D concept'
   },
   {
@@ -58,7 +58,7 @@ const meta={
  '03':{status:'academic',featured:6,showcase:true,source:'Not linked'},
  '04':{status:'internship',featured:5,showcase:true,source:'Public source'},
  '05':{status:'prototype',source:'GitHub profile'},
- '06':{status:'research',source:'Not linked'},
+ '06':{status:'research',showcase:true,source:'Not linked'},
  '07':{status:'checkpoint',featured:2,showcase:true,source:'Public source'},
  '08':{status:'candidate',featured:3,showcase:true,source:'Public backend'},
  '09':{status:'candidate',featured:4,showcase:true,source:'Private source'}
