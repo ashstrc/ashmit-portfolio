@@ -30,7 +30,8 @@ export const pages={
   '/projects/documind-ai':page('DocuMind-AI','Local-first document intelligence with OCR, retrieval and optional local generation across Python, browser and Android implementations.'),
   '/projects/kardo':page('KarDO','An early-stage conversational workflow automation project exploring email and notification integrations.'),
   '/projects/poxy':page('POXY','An ongoing academic Python desktop assistant project exploring voice interaction and automation.'),
-  '/projects/medical-qa-chatbot':page('Medical QA Chatbot','Semantic medical question retrieval using MedQuAD and sentence embeddings; an information retrieval demonstration, not clinical advice.'),
+  '/projects/applied-ai-collection':page('Applied AI Collection','Six internship implementations in sentiment classification, semantic retrieval, knowledge ingestion, research assistance, multimodal and multilingual AI.'),
+  '/projects/medical-qa-chatbot':page('Medical QA Chatbot','Medical question retrieval within the Applied AI Collection; an educational demonstration, not clinical advice.',{index:false}),
   '/projects/rakshak-iff':page('Rakshak-IFF','A collaborative embedded systems research concept exploring wearable identification and wireless sensor telemetry.'),
   '/projects/silentsos-aegis':page('SilentSOS / Aegis','Collaborative safety application prototype exploring discreet SOS workflows.')
 };

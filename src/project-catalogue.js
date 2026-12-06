@@ -15,10 +15,10 @@ export const projects = [
     artwork: 'poxy', mark: 'P', link: null, button: 'In development'
   },
   {
-    id: '04', title: 'Medical QA Chatbot', subtitle: 'Semantic medical information retrieval', tag: 'NLP / SEARCH', category: 'AI / ML',
-    description: 'An NLP application using MedQuAD and Sentence Transformers to match user questions with relevant medical information using embeddings and cosine similarity.',
-    skills: ['Python', 'Streamlit', 'Sentence Transformers', 'MedQuAD'],
-    artwork: 'med', mark: '✳', link: 'https://github.com/ashstrc/ElevanceSkills-Data-Science-Internship/tree/main/Task-02-Medical-QA-Chatbot', button: 'View on GitHub'
+    id: '04', title: 'Applied AI Collection', subtitle: 'Six source-backed internship implementations', tag: 'NLP / MULTIMODAL AI', category: 'AI / ML',
+    description: 'ElevanceSkills projects covering sentiment analysis, Medical QA Chatbot, dynamic knowledge base updates, research paper assistance, multimodal vision and multilingual reasoning.',
+    skills: ['Python','Transformers','Sentence Transformers','Qwen2.5-VL','SmolLM2','NLLB-200','MedQuAD'],
+    artwork: 'applied-ai', mark: 'AI', link: 'https://github.com/ashstrc/ElevanceSkills-Data-Science-Internship', button: 'View internship source'
   },
   {
     id: '06', title: 'Rakshak-IFF', subtitle: 'Wearable safety and monitoring', tag: 'IOT / EMBEDDED', category: 'Systems',
@@ -49,13 +49,14 @@ export const maturityLabels={
  'prototype':'Prototype',
  'academic':'Academic project',
  'paused':'Development paused',
- 'research':'R&D concept'
+ 'research':'R&D concept',
+ 'internship':'Internship implementation'
 };
 const meta={
  '01':{status:'testing',featured:1,showcase:true,source:'Public source'},
  '02':{status:'paused',source:'Not linked'},
  '03':{status:'academic',source:'Not linked'},
- '04':{status:'prototype',source:'Public source'},
+ '04':{status:'internship',featured:5,showcase:true,source:'Public source'},
  '05':{status:'prototype',source:'GitHub profile'},
  '06':{status:'research',source:'Not linked'},
  '07':{status:'checkpoint',featured:2,showcase:true,source:'Public source'},

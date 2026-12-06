@@ -28,6 +28,7 @@ import './signature-motion.css';
 import {Atmosphere,Clock,Controls,Dashboard,Extras,Tracking} from './aurora.jsx';
 import { BrowserRouter, Link, NavLink, useLocation } from 'react-router-dom';
 
+const AppliedAIShowcase=React.lazy(()=>import('./showcases/AppliedAIShowcase.jsx'));
 const ProjectExplorer=React.lazy(()=>import('./ProjectExplorer.jsx'));
 const DukaanShowcase=React.lazy(()=>import('./showcases/DukaanShowcase.jsx'));
 const AmrutamShowcase=React.lazy(()=>import('./showcases/AmrutamShowcase.jsx'));
@@ -66,7 +67,7 @@ function App() {
   const navigation=useFloatingPanel('navigation');
   const {open:menu,setOpen:setMenu,trigger:menuButton}=navigation;
   const route = pathname.replace(/\/$/, '') || '/';
-  const detail = projects.find(p => route === '/projects/' + slug(p));
+  const detail = projects.find(p => route === '/projects/' + slug(p) || (p.id==='04' && route==='/projects/medical-qa-chatbot'));
   useEffect(() => {
     const changed = previousRoute.current !== null && previousRoute.current !== route;
     previousRoute.current = route;
@@ -136,7 +137,8 @@ function App() {
         {detail?.id==='07' && <AuroraShowcase/>}
         {detail?.id==='08' && <AmrutamShowcase/>}
         {detail?.id==='09' && <DukaanShowcase/>}
-        {detail && !['01','07','08','09'].includes(detail.id) && <section className="section wrap detail editorial-detail"><Link to="/projects" className="project-link detail-back">← All projects</Link><header className="detail-heading"><div className="section-label detail-label">{detail.tag}<span>PROJECT / {detail.id}</span></div><h1>{detail.title}<span>.</span></h1><p className="detail-subtitle">{detail.subtitle}</p><div className="detail-meta"><div><span>DOMAIN</span><strong>{detail.category}</strong></div><div><span>PROJECT STATUS</span><strong>{detail.id==='01'?'Development prototype':detail.id==='06'?'R&D concept':detail.link?'Project portfolio':'In development'}</strong></div><div><span>TECHNOLOGIES</span><strong>{detail.skills.length} core tools</strong></div></div><div className="detail-actions">{detail.link && <a className="btn btn-primary" href={detail.link} target="_blank" rel="noopener noreferrer">{detail.button} <Arrow diagonal/></a>}<a className="btn btn-outline" href="#project-overview">Project overview <Arrow/></a></div></header><div className="detail-overview" id="project-overview"><div><span className="section-label">01 / OVERVIEW</span><h2>About the project.</h2><p>{detail.description}</p></div><aside><span className="section-label">02 / TOOLKIT</span><h3>Technical stack</h3><div className="project-skills">{detail.skills.map(s=><Chip key={s}>{s}</Chip>)}</div></aside></div>{<div className={'art detail-art '+detail.artwork}><span className="art-symbol">{detail.mark}</span><span className="art-caption">{detail.tag}</span></div>}<nav className="detail-next" aria-label="More projects"><Link to="/projects">← All projects</Link><Link to={'/projects/'+slug(projects[(projects.indexOf(detail)+1)%projects.length])}><span>Next project</span><strong>{projects[(projects.indexOf(detail)+1)%projects.length].title} →</strong></Link></nav></section>}
+        {detail?.id==='04' && <AppliedAIShowcase medical={route==='/projects/medical-qa-chatbot'}/>}
+        {detail && !['01','04','07','08','09'].includes(detail.id) && <section className="section wrap detail editorial-detail"><Link to="/projects" className="project-link detail-back">← All projects</Link><header className="detail-heading"><div className="section-label detail-label">{detail.tag}<span>PROJECT / {detail.id}</span></div><h1>{detail.title}<span>.</span></h1><p className="detail-subtitle">{detail.subtitle}</p><div className="detail-meta"><div><span>DOMAIN</span><strong>{detail.category}</strong></div><div><span>PROJECT STATUS</span><strong>{detail.id==='01'?'Development prototype':detail.id==='06'?'R&D concept':detail.link?'Project portfolio':'In development'}</strong></div><div><span>TECHNOLOGIES</span><strong>{detail.skills.length} core tools</strong></div></div><div className="detail-actions">{detail.link && <a className="btn btn-primary" href={detail.link} target="_blank" rel="noopener noreferrer">{detail.button} <Arrow diagonal/></a>}<a className="btn btn-outline" href="#project-overview">Project overview <Arrow/></a></div></header><div className="detail-overview" id="project-overview"><div><span className="section-label">01 / OVERVIEW</span><h2>About the project.</h2><p>{detail.description}</p></div><aside><span className="section-label">02 / TOOLKIT</span><h3>Technical stack</h3><div className="project-skills">{detail.skills.map(s=><Chip key={s}>{s}</Chip>)}</div></aside></div>{<div className={'art detail-art '+detail.artwork}><span className="art-symbol">{detail.mark}</span><span className="art-caption">{detail.tag}</span></div>}<nav className="detail-next" aria-label="More projects"><Link to="/projects">← All projects</Link><Link to={'/projects/'+slug(projects[(projects.indexOf(detail)+1)%projects.length])}><span>Next project</span><strong>{projects[(projects.indexOf(detail)+1)%projects.length].title} →</strong></Link></nav></section>}
         {route==='/evolution'&&<PortfolioEvolution/>}
         {(route==='/journal'||route.startsWith('/journal/'))&&<DeveloperJournal/>}
         {route==='/guestbook'&&<Guestbook/>}
