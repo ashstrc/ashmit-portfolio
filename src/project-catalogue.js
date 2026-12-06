@@ -26,12 +26,6 @@ export const projects = [
     skills: ['ESP32','C++','LVGL','I2C','Sensors'],
     artwork: 'rak', mark: '⌁', link: null, button: 'R&D concept'
   },
-  {
-    id: '05', title: 'SilentSOS / Aegis', subtitle: 'Discreet safety web application', tag: 'FULL-STACK', category: 'Full-Stack',
-    description: 'Collaborative safety application work involving React interfaces and a Django REST backend, designed around discreet SOS-triggering and emergency communication concepts.',
-    skills: ['React', 'Django REST', 'REST APIs', 'JavaScript'],
-    artwork: 'sos', mark: '◎', link: 'https://github.com/ashstrc', button: 'Explore GitHub'
-  },
   {id:'07',title:'Midnight Aurora',subtitle:'Cinematic portfolio and interactive engineering platform',tag:'WEB / ENGINEERING',category:'Full-Stack',description:'A React and WebGL portfolio featuring six live engineering experiments, local preferences, a Node analytics and guestbook backend, and a documented V4.7 acceptance checkpoint.',skills:['React','WebGL','Node.js','Vite'],artwork:'aurora-case-card',mark:'AK.',link:'https://github.com/ashstrc/ashmit-portfolio',button:'View on GitHub'},
   {id:'08',title:'Amrutam',subtitle:'Transactional healthcare appointment API',tag:'BACKEND / HEALTHCARE',category:'Full-Stack',description:'A healthcare engineering demonstration with role-based access, transactional booking, clinical-record boundaries and simulated billing. Backend release candidate awaiting final acceptance.',skills:['Node.js','Express','PostgreSQL','Prisma'],artwork:'amrutam-case-card',mark:'A',link:'https://github.com/ashstrc/amrutam-healthcare-backend',button:'Public backend'},
   {id:'09',title:'DukaanOS',subtitle:'Persistent retail management system',tag:'FULL-STACK / RETAIL',category:'Full-Stack',description:'A retail management MVP with persistent inventory, customers, orders and reporting, shop isolation and transactional stock reservations. Release candidate under review; private source.',skills:['Next.js','Express','MongoDB','TypeScript'],artwork:'dukaan-case-card',mark:'D',link:null,button:'Private project'},
@@ -57,7 +51,6 @@ const meta={
  '02':{status:'paused',source:'Not linked'},
  '03':{status:'academic',featured:6,showcase:true,source:'Not linked'},
  '04':{status:'internship',featured:5,showcase:true,source:'Public source'},
- '05':{status:'prototype',source:'GitHub profile'},
  '06':{status:'research',showcase:true,source:'Not linked'},
  '07':{status:'checkpoint',featured:2,showcase:true,source:'Public source'},
  '08':{status:'candidate',featured:3,showcase:true,source:'Public backend'},

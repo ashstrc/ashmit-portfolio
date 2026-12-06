@@ -1,3 +1,4 @@
+import {catalogue} from './project-catalogue.js';
 import {unlock,snapshot} from './discoveries.js';
 import {entries} from './journal-data.js';
 import React,{useEffect,useRef,useState} from 'react';
@@ -20,7 +21,7 @@ case 'whoami':add('Ashmit Kumar\nSoftware Developer / AI Engineer\nApplied AI, a
 case 'neofetch':add(logo+'\n\nvisitor@ryoku\n------------------\nEnvironment: AK Portfolio\nShell: Ryoku Web Shell\nUI: React / Vite\nGraphics: WebGL / GLSL\nTheme: '+(document.documentElement.dataset.theme||'dark')+'\nHost: Browser sandbox');break;
 case 'ls':add(Object.keys(routes).join('   '));break;
 case 'cd':case 'open':go(arg.toLowerCase());break;
-case 'projects':add('01 DocuMind-AI — Local document intelligence\n02 KarDO — Conversational automation\n03 POXY — Desktop assistant\n04 Medical QA Chatbot\n05 SilentSOS / Aegis\n06 Rakshak-IFF\nUse open documind, open kardo, or open projects.');break;
+case 'projects':add(catalogue.map(p=>p.id+' '+p.title+' — '+p.subtitle).join('\n')+'\nUse open projects to explore the catalogue.');break;
 case 'skills':add('Python · React · JavaScript · Node.js\nREST APIs · NLP · FAISS · OCR · Linux · Git\nUse open skills for the full toolkit.');break;
 case 'pwd':add('/home/visitor/portfolio');break;
 case 'date':add(new Date().toLocaleString('en-IN',{timeZone:'Asia/Kolkata',timeZoneName:'short'}));break;

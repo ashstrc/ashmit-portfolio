@@ -9,6 +9,7 @@ const validDay=s=>/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s))&
 const validCount=n=>Number.isSafeInteger(n)&&n>=0;
 export function pageLabel(route){
   if(typeof route!=='string'||route.length>160||route.includes('?')||route.includes('#'))return null;
+  if(['/projects/silentsos-aegis','/projects/aegis'].includes(route))return null;
   if(fixedPages.has(route))return fixedPages.get(route);
   if(/^\/projects\/[a-z0-9-]+$/.test(route))return projectPages.get(route.split('/')[2])||'Project detail';
   if(/^\/lab\/[a-z0-9-]+$/.test(route))return 'Lab experiment';

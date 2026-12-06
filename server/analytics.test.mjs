@@ -17,3 +17,5 @@ test('concurrent writes persist totals and attribution across restart',async()=>
   try{await fs.writeFile(file,JSON.stringify({'2026-12-07':2}));const store=await openAnalytics(file);await Promise.all([store.record('Home',now),store.record('Home',now),store.record('Resume',now)]);const reloaded=await openAnalytics(file);const r=reloaded.report(7,now);assert.equal(r.total,5);assert.equal(r.attributed,3);assert.equal(r.unattributed,2);assert.deepEqual(r.pages,[{page:'Home',count:2},{page:'Resume',count:1}]);}finally{await fs.rm(dir,{recursive:true,force:true})}
 });
 test('malformed storage and invalid ranges fail instead of resetting history',()=>{assert.throws(()=>normalize({'bad':5}));assert.throws(()=>normalize({version:2,days:{'2026-12-07':{total:1,pages:{Home:2}}}}));assert.throws(()=>summarize(normalize({}),8,now));});
+
+test('retired project routes are not collected but historical counts remain readable',()=>{assert.equal(pageLabel('/projects/silentsos-aegis'),null);assert.equal(pageLabel('/projects/aegis'),null);assert.equal(summarize(normalize({version:2,days:{'2026-12-07':{total:1,pages:{Aegis:1}}}}),7,now).total,1)});

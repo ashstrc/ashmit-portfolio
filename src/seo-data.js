@@ -33,7 +33,6 @@ export const pages={
   '/projects/applied-ai-collection':page('Applied AI Collection','Six internship implementations in sentiment classification, semantic retrieval, knowledge ingestion, research assistance, multimodal and multilingual AI.'),
   '/projects/medical-qa-chatbot':page('Medical QA Chatbot','Medical question retrieval within the Applied AI Collection; an educational demonstration, not clinical advice.',{index:false}),
   '/projects/rakshak-iff':page('Rakshak-IFF','Embedded firmware research case study covering touch interfaces, environmental sensing, power management and unverified prototype limitations.'),
-  '/projects/silentsos-aegis':page('SilentSOS / Aegis','Collaborative safety application prototype exploring discreet SOS workflows.')
 };
 for(const entry of entries)pages['/journal/'+entry.id]=page(entry.title,entry.summary,{type:'article'});
 export const notFound=page('Page not found','The requested portfolio page could not be found.',{index:false,missing:true});

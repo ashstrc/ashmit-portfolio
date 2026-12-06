@@ -26,3 +26,7 @@ Existing /projects/poxy now presents the architecture and reported evaluation fr
 
 ## Rakshak-IFF
 Existing /projects/rakshak-iff becomes a general-purpose embedded firmware case study. Source modules were inspected, but no build or physical hardware run was performed. The four-module explorer is conceptual, not live telemetry. Physiological output includes simulated placeholders and is not clinically validated. Direct source links withheld pending repository hygiene review; no underlying firmware changes, operational identification procedures, credentials, or personal data included. Nine catalogue entries, seven case studies, six featured. Three tests added. Verify all four module selections, mobile layouts, both themes and direct URL. NightContactAlarm remains excluded by maintainer preference.
+
+
+## Portfolio curation
+Maintainer requested exclusion of SilentSOS/Aegis, JARVIS, NET0ZE and NightContactAlarm. Remove the SilentSOS catalogue entry, route metadata, skill evidence and terminal listing; the retired URL resolves to the existing not-found screen after rebuilding. Historical analytics labels remain supported without recording new visits to retired routes. The terminal project listing now derives from the catalogue. Keep IDs stable rather than renumbering projects. Eight catalogue entries, seven technical case studies, six featured. No original project repositories or historical release records altered. Verify npm run check and that the retired route is absent from sitemap and links.
