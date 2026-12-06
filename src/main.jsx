@@ -1,3 +1,5 @@
+import {useFloatingPanel} from './useFloatingPanel.js';
+import './mobile.css';
 import ThemePortrait from './ThemePortrait.jsx';
 import {useMotionPreference} from './useMotionPreference.js';
 import './accessibility.css';
@@ -86,7 +88,8 @@ function App() {
   const { pathname } = useLocation();
   const motion = useMotionPreference();
   const previousRoute = useRef(null);
-  const menuButton = useRef(null);
+  const navigation=useFloatingPanel('navigation');
+  const {open:menu,setOpen:setMenu,trigger:menuButton}=navigation;
   const route = pathname.replace(/\/$/, '') || '/';
   const detail = projects.find(p => route === '/projects/' + slug(p));
   useEffect(() => {
@@ -96,8 +99,7 @@ function App() {
     if(changed){const frame=requestAnimationFrame(()=>document.getElementById('main-content')?.focus({preventScroll:true}));return()=>cancelAnimationFrame(frame)}
   }, [route]);
   const [filter, setFilter] = useState('All work');
-  const [menu, setMenu] = useState(false);
-  useEffect(()=>{if(!menu)return;const escape=e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]')){setMenu(false);menuButton.current?.focus()}};window.addEventListener('keydown',escape);return()=>window.removeEventListener('keydown',escape)},[menu]);
+  useEffect(()=>{const media=matchMedia('(min-width: 701px)');const close=()=>{if(media.matches)setMenu(false)};media.addEventListener('change',close);return()=>media.removeEventListener('change',close)},[setMenu]);
   const [copied, setCopied] = useState(false);
   const visible = filter === 'All work' ? projects : projects.filter(p => p.category === filter);
   const copyEmail = async () => { try { await navigator.clipboard.writeText(EMAIL); setCopied(true); window.setTimeout(() => setCopied(false), 2000); } catch { window.location.href = `mailto:${EMAIL}`; } };
@@ -105,12 +107,12 @@ function App() {
     <>
       
       <Seo/>{!motion.reduced&&<SignatureMotion/>}<DiscoverySystem/><a className="skip-content" href="#main-content" onClick={e=>{e.preventDefault();const target=document.getElementById('main-content');target?.focus();target?.scrollIntoView({block:'start',behavior:'instant'})}}>Skip to content</a><Atmosphere reduced={motion.reduced}/>{!motion.reduced&&<Companions/>}<Tracking/><RyokuRadio/><header className="site-header">
-        <nav className="nav wrap" aria-label="Main navigation">
+        <nav ref={navigation.root} className="nav wrap" aria-label="Main navigation">
           <Link className="logo" to="/">AK<span>.</span><span className="logo-note"> / portfolio</span></Link>
           <button ref={menuButton} type="button" className="menu-toggle" aria-controls="primary-nav-links" aria-label={menu?"Close navigation":"Open navigation"} aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? '✕' : '☰'}</button>
           <div id="primary-nav-links" className={`nav-links ${menu ? 'open' : ''}`}>
-            {['Home','About','Projects','Skills','Experience'].map(item => <NavLink end={item==='Home'} to={item==='Home'?'/':`/${item.toLowerCase()}`} key={item}>{item}</NavLink>)}
-            <NavLink className="nav-contact" to="/contact">Let’s talk <Arrow diagonal/></NavLink>
+            {['Home','About','Projects','Skills','Experience'].map(item => <NavLink end={item==='Home'} to={item==='Home'?'/':`/${item.toLowerCase()}`} onClick={()=>setMenu(false)} key={item}>{item}</NavLink>)}
+            <NavLink className="nav-contact" to="/contact" onClick={()=>setMenu(false)}>Let’s talk <Arrow diagonal/></NavLink>
           </div>
         <Controls motion={motion}/></nav>
       </header>

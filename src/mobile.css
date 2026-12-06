@@ -1,0 +1,73 @@
+/* Responsive viewport accommodations; do not hide horizontal overflow globally. */
+.pet-menu-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pet-menu-head button{min-width:36px;min-height:36px;padding:4px 10px}
+.touch-canvas-toggle{display:none}
+@media(any-pointer:coarse){
+ .touch-canvas-toggle{display:flex;align-items:start;flex-direction:column;gap:6px;margin:12px 0}
+ .touch-canvas-toggle button{min-height:44px;padding:8px 12px;color:var(--ink);border:1px solid var(--line);background:var(--bg);border-radius:8px}
+ .touch-canvas-toggle button[aria-pressed=true]{border-color:var(--element-accent,var(--accent))}
+ .touch-canvas-toggle small{font-size:12px;color:var(--muted)}
+ html body :is(.lab-canvas,.physics-canvas)[data-touch-edit=false]{touch-action:pan-y pinch-zoom}
+ html body :is(.lab-canvas,.physics-canvas)[data-touch-edit=true]{touch-action:none}
+}
+@media(max-width:700px),(pointer:coarse){
+ .pet-settings{right:max(12px,env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));z-index:25}
+ .pet-settings>button{min-height:44px;min-width:44px;background:var(--bg)}
+ .pet-menu{position:fixed;bottom:calc(66px + env(safe-area-inset-bottom));right:max(12px,env(safe-area-inset-right));width:min(330px,calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right)));max-height:calc(100dvh - 100px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow:auto;overscroll-behavior:contain}
+ .pet-menu>button{min-height:44px}
+ .mobile-pet-greetings{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;border-top:1px solid var(--line);padding-top:8px}
+ .mobile-pet-greetings button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 6px;font-size:11px;min-width:70px}
+ .mobile-pet-greetings i{display:block;width:56px;height:74px;background-repeat:no-repeat;background-size:448px 74px}
+ .mobile-pet-message{font-size:12px;line-height:1.5;margin:0;padding:8px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+ .ryoku-radio{bottom:calc(12px + env(safe-area-inset-bottom));left:max(12px,env(safe-area-inset-left))}
+ .radio-launch{min-height:44px}
+ .radio-panel{max-height:calc(100dvh - 100px - env(safe-area-inset-top) - env(safe-area-inset-bottom));max-width:calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right));bottom:54px}
+ .radio-panel header button,.radio-controls button,.radio-volume button,.radio-list button{min-height:44px;min-width:44px}
+ .radio-panel input[type=range]{min-height:28px}
+}
+@media(max-width:700px){
+ html body .site-header{padding-top:env(safe-area-inset-top);z-index:30}
+ html body .nav{min-height:64px;gap:8px;width:calc(100% - 24px - env(safe-area-inset-left) - env(safe-area-inset-right))}
+ html body .menu-toggle{margin-left:auto;min-width:44px;min-height:44px;padding:0}
+ html body .controls{gap:4px;flex-shrink:0}
+ html body .controls>button{min-width:44px;min-height:44px;padding:6px}
+ html body .nav-links{top:100%;max-height:calc(100dvh - 64px - env(safe-area-inset-top));padding:12px max(18px,env(safe-area-inset-left));overflow-y:auto;overscroll-behavior:contain;gap:4px}
+ html body .nav-links a{display:flex;align-items:center;min-height:44px;padding:10px 12px;font-size:14px}
+ html body .wrap:not(.nav){width:calc(100% - 32px - env(safe-area-inset-left) - env(safe-area-inset-right))}
+ html body main{min-width:0}
+ html body .footer{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+ html body .footer>div{flex-wrap:wrap;gap:10px 16px}
+ html body :is(.hero-actions,.contact-actions,.detail-actions,.credential-actions) .btn{min-height:44px;gap:10px}
+ html body :is(.lab,.universe,.guestbook,.credentials-page,.analytics-page) h1{font-size:clamp(30px,9vw,46px);overflow-wrap:anywhere}
+ html body :is(.lab,.universe,.guestbook,.credentials-page,.analytics-page,.command-head,.command-item,.detail-heading,.hub-link-card,.hub-space-card){min-width:0;overflow-wrap:anywhere}
+ html body :is(.lab-tools,.lab-actions,.universe-filters,.universe-switch,.universe-camera,.credential-filters,.filters,.analytics-controls,.guestbook-form) button{min-height:44px}
+ html body :is(input:not([type=range]):not([type=checkbox]):not([type=color]),textarea,select){font-size:16px}
+ html body dialog{max-width:calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right));max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overscroll-behavior:contain}
+ html body dialog.developer-terminal .terminal-scroll{min-height:0;flex:1}
+ html body dialog.developer-terminal .terminal-form button{min-height:44px}
+ html body .command-item{min-height:44px}
+ html body .credential-viewer .credential-full-image{max-height:52dvh}
+ html body .analytics-chart{min-height:120px}
+ html body .lab-controls{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ html body .lab-controls label{min-width:0}
+ html body .lab-table-scroll{max-width:100%;overscroll-behavior-inline:contain}
+ html body .universe-quick{max-height:180px}
+ html body .universe-catalog button{min-height:44px}
+ html body .preview{min-width:0;max-width:100%}
+}
+@media(max-width:380px){
+ html body .nav .logo{font-size:22px}
+ html body .nav{gap:4px}
+ html body .controls{gap:2px}
+ html body .nav .controls kbd{display:none}
+ html body :is(.hero-actions,.contact-actions)>.btn{width:100%}
+ html body .lab-controls{grid-template-columns:minmax(0,1fr)}
+ html body .lab-controls label:last-child{grid-column:auto}
+ html body .radio-cover{width:62px;height:62px}
+ html body .radio-controls{gap:12px}
+ html body .radio-panel{padding:12px}
+}
+@media(max-height:450px) and (orientation:landscape){
+ html body .radio-panel,html body .pet-menu{max-height:calc(100dvh - 80px - env(safe-area-inset-bottom))}
+ html body dialog.developer-terminal{max-height:calc(100dvh - 20px)}
+}

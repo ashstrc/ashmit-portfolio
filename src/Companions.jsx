@@ -1,3 +1,4 @@
+import {useFloatingPanel,useCompactLayout} from './useFloatingPanel.js';
 import {record,snapshot} from './discoveries.js';
 import React,{useEffect,useRef,useState} from 'react';
 import './companions.css';
@@ -11,7 +12,8 @@ dev:{speed:142,rest:3800,sleep:45000,color:'#a0d8b2',intro:'Focused builder · h
 };
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 export default function Companions(){
-const [choice,setChoice]=useState(()=>{try{const v=localStorage.getItem('aurora-pet');return Object.hasOwn(names,v)?v:'kuro'}catch{return 'kuro'}}),[open,setOpen]=useState(false),[message,setMessage]=useState(null);
+const compact=useCompactLayout(),panel=useFloatingPanel('companions'),{open,setOpen}=panel;
+const [choice,setChoice]=useState(()=>{try{const v=localStorage.getItem('aurora-pet');return Object.hasOwn(names,v)?v:'kuro'}catch{return 'kuro'}}),[message,setMessage]=useState(null);
 const nodes=useRef([]),actions=useRef({}),messageTimer=useRef(0),lastTalk=useRef(0),conversation=useRef(null);
 const pets=choice==='all'?['kuro','kitsune','dev']:traits[choice]?[choice]:[];
 function speak(kind,text){clearTimeout(messageTimer.current);setMessage({kind,text});messageTimer.current=setTimeout(()=>setMessage(null),3300);}
@@ -19,7 +21,7 @@ function greet(kind){const tr=traits[kind];if(!tr)return;conversation.current=nu
 useEffect(()=>{const summon=e=>{if(Object.prototype.hasOwnProperty.call(names,e.detail))setChoice(e.detail);};window.addEventListener('portfolio:companion',summon);return()=>{window.removeEventListener('portfolio:companion',summon);clearTimeout(messageTimer.current)}},[]);
 useEffect(()=>{try{localStorage.setItem('aurora-pet',choice)}catch{}clearTimeout(messageTimer.current);conversation.current=null;setMessage(null);},[choice]);
 useEffect(()=>{
-if(choice==='none')return;
+if(choice==='none'||compact)return;
 const coarse=matchMedia('(pointer:coarse)'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let raf=0,previous=0,last=performance.now(),target={x:innerWidth*.5,y:innerHeight*.65},nextSocial=last+20000;
 const pos=pets.map((kind,i)=>({kind,x:Math.max(35,innerWidth-70-i*66),y:innerHeight-110,dir:-1,speed:0,running:false,pose:'stand'}));
@@ -82,6 +84,6 @@ raf=requestAnimationFrame(tick);
 const visibility=()=>{cancelAnimationFrame(raf);previous=0;if(!document.hidden)raf=requestAnimationFrame(tick);};
 window.addEventListener('pointermove',move,{passive:true});document.addEventListener('visibilitychange',visibility);if(!document.hidden)raf=requestAnimationFrame(tick);
 return()=>{cancelAnimationFrame(raf);window.removeEventListener('pointermove',move);document.removeEventListener('visibilitychange',visibility);};
-},[choice]);
-return <><div className="pet-layer">{pets.map((p,i)=><div key={p} ref={el=>nodes.current[i]=el} className="pet" data-kind={p} style={{'--sprite':'url(/'+p+'.webp)','--pet-color':traits[p].color}}><button className="pet-touch" aria-label={'Greet '+names[p]} onClick={()=>greet(p)}><i/><RestingCompanion kind={p}/><span className="pet-idle-mark"/></button>{message?.kind===p&&<span className="pet-dialogue" role="status">{message.text}</span>}<span className="pet-aura" aria-hidden="true"/></div>)}</div><div className="pet-settings"><button aria-label="Companion settings" aria-expanded={open} onClick={()=>setOpen(v=>!v)}>🐾</button>{open&&<div className="pet-menu"><strong>Spirit companions</strong>{Object.entries(names).map(([id,label])=><button key={id} aria-pressed={choice===id} onClick={()=>{setChoice(id);setOpen(false)}}><span>{label}{choice===id?' ✓':''}</span>{traits[id]&&<small>{traits[id].intro}</small>}</button>)}<small>Tap a companion to greet them.</small></div>}</div></>;
+},[choice,compact]);
+return <>{!compact&&<div className="pet-layer">{pets.map((p,i)=><div key={p} ref={el=>nodes.current[i]=el} className="pet" data-kind={p} style={{'--sprite':'url(/'+p+'.webp)','--pet-color':traits[p].color}}><button className="pet-touch" aria-label={'Greet '+names[p]} onClick={()=>greet(p)}><i/><RestingCompanion kind={p}/><span className="pet-idle-mark"/></button>{message?.kind===p&&<span className="pet-dialogue" role="status">{message.text}</span>}<span className="pet-aura" aria-hidden="true"/></div>)}</div>}<div ref={panel.root} className="pet-settings"><button ref={panel.trigger} aria-controls="companion-panel" aria-label="Companion settings" aria-expanded={open} onClick={()=>setOpen(v=>!v)}>🐾</button>{open&&<div id="companion-panel" className="pet-menu" aria-label="Companion controls"><div className="pet-menu-head"><strong>Spirit companions</strong><button type="button" onClick={panel.close} aria-label="Close companions">×</button></div>{Object.entries(names).map(([id,label])=><button key={id} aria-pressed={choice===id} onClick={()=>{setChoice(id);if(!compact)setOpen(false)}}><span>{label}{choice===id?' ✓':''}</span>{traits[id]&&<small>{traits[id].intro}</small>}</button>)}{compact?<><div className="mobile-pet-greetings">{pets.map(p=><button type="button" key={p} onClick={()=>greet(p)} aria-label={'Greet '+names[p]}><i aria-hidden="true" style={{backgroundImage:'url(/'+p+'.webp)'}}/><span>{names[p]}</span></button>)}</div>{message&&<p className="mobile-pet-message" role="status">{message.text}</p>}<small>Choose a companion, then tap to greet.</small></>:<small>Tap a companion to greet them.</small>}</div>}</div></>;
 }
