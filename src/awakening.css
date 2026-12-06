@@ -29,6 +29,7 @@ html body .awakening .awakening-sound{border-color:#65616b;background:transparen
 .awakening-slash{position:absolute;z-index:3;pointer-events:none;left:-40%;top:50%;width:180%;height:2px;background:linear-gradient(90deg,transparent,#e7ca99,transparent);opacity:0;transform:translateX(-120%) rotate(-24deg)}
 .awakening[data-leaving=true] .awakening-stage{animation:awakening-exit .65s ease forwards}
 .awakening[data-leaving=true] .awakening-slash{animation:awakening-slash .55s ease-out both}
+html body dialog.awakening[data-leaving=true]{background:transparent}
 .awakening[data-leaving=true]::backdrop{background:transparent}
 @keyframes awakening-rise{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
 @keyframes awakening-draw{to{stroke-dashoffset:0}}
