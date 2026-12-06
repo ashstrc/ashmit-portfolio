@@ -1,3 +1,4 @@
+import Seo from './Seo.jsx';
 import DocuMindShowcase from './showcases/DocuMindShowcase.jsx';
 import SignatureMotion from './SignatureMotion.jsx';
 import PortfolioEvolution from './PortfolioEvolution.jsx';
@@ -75,7 +76,7 @@ function App() {
   const { pathname } = useLocation();
   const route = pathname.replace(/\/$/, '') || '/';
   const detail = projects.find(p => route === '/projects/' + slug(p));
-  useEffect(() => { window.scrollTo(0, 0); setMenu(false); setFilter('All work'); document.title = (route.startsWith('/journal/')?'Journal':route.startsWith('/lab/')?'Engineering Laboratory':detail?.title || ({'/':'Home','/about':'About','/projects':'Projects','/skills':'Skills','/experience':'Experience','/contact':'Contact','/resume':'Resume','/certifications':'Certifications','/analytics':'Analytics','/journal':'Journal','/evolution':'Portfolio Evolution','/guestbook':'Guestbook','/discoveries':'Discoveries','/sanctuary':'Sanctuary','/lab':'Engineering Laboratory'}[route] || 'Page not found')) + ' | Ashmit Kumar'; }, [route]);
+  useEffect(() => { window.scrollTo(0, 0); setMenu(false); setFilter('All work'); }, [route]);
   const [filter, setFilter] = useState('All work');
   const [menu, setMenu] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -84,7 +85,7 @@ function App() {
   return (
     <>
       
-      <SignatureMotion/><DiscoverySystem/><a className="skip-content" href="#main-content">Skip to content</a><Atmosphere/><Companions/><Tracking/><RyokuRadio/><header className="site-header">
+      <Seo/><SignatureMotion/><DiscoverySystem/><a className="skip-content" href="#main-content">Skip to content</a><Atmosphere/><Companions/><Tracking/><RyokuRadio/><header className="site-header">
         <nav className="nav wrap" aria-label="Main navigation">
           <Link className="logo" to="/">AK<span>.</span><span className="logo-note"> / portfolio</span></Link>
           <button className="menu-toggle" aria-label="Toggle menu" aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? '✕' : '☰'}</button>
