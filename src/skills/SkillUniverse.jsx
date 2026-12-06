@@ -6,7 +6,7 @@ import './universe.css';
 const domainOf=id=>domains.find(d=>d.id===id);
 const stars=Array.from({length:105},(_,i)=>({x:(i*137.83+17)%W,y:(i*83.51+31)%H,r:i%9===0?1.5:.65}));
 export default function SkillUniverse(){
- const [query,setQuery]=useState(''),[domain,setDomain]=useState('all'),[selected,setSelected]=useState('python'),[view,setView]=useState('graph'),[zoom,setZoom]=useState(1),[pan,setPan]=useState({x:0,y:0}),[revision,setRevision]=useState(0);
+ const [query,setQuery]=useState(''),[domain,setDomain]=useState('all'),[selected,setSelected]=useState('python'),[view,setView]=useState(()=>matchMedia('(max-width: 600px)').matches?'list':'graph'),[zoom,setZoom]=useState(1),[pan,setPan]=useState({x:0,y:0}),[revision,setRevision]=useState(0);
  const graph=useRef(null);if(!graph.current)graph.current=createGraph(domains,skills,relatedPairs);
  const svg=useRef(null),gesture=useRef(null),wake=useRef(200),held=useRef(null);
  const visible=useMemo(()=>filterSkills(query,domain),[query,domain]),ids=useMemo(()=>new Set(visible.map(s=>s.id)),[visible]);
@@ -21,6 +21,7 @@ export default function SkillUniverse(){
  function end(e,cancel=false){const g=gesture.current;if(!g||g.pointer!==e.pointerId)return;if(!cancel&&!g.moved&&g.id){const n=graph.current.map.get(g.id);if(n.kind==='skill')choose(n.id);if(n.kind==='domain')filter(domain===n.id?'all':n.id);if(n.kind==='root'){setDomain('all');setQuery('');}}gesture.current=null;held.current=null;}
  function reset(){graph.current=createGraph(domains,skills,relatedPairs);wake.current=200;setPan({x:0,y:0});setZoom(1);setRevision(v=>v+1);}
  function focus(){const n=graph.current.map.get(selected);if(n){setZoom(1.65);setPan({x:(W/2-n.x)*1.65,y:(H/2-n.y)*1.65});}}
+ useEffect(()=>{if(visible.length&&!ids.has(selected))setSelected(visible[0].id);},[visible,ids,selected]);
  const graphData=graph.current;
  return <section className="section wrap universe" id="skills"><header className="universe-heading"><span className="section-label">03 / 技術 / TECHNICAL CONSTELLATION</span><h1>Everything connects<span>.</span></h1><p>A living map of the technologies I work with, the systems I build and the computer science behind them. Explore the connections, then follow the evidence.</p><div className="universe-stats"><span><b>{stats.skills}</b> technologies</span><span><b>{stats.domains}</b> domains</span><span><b>{stats.linked}</b> linked to work</span></div></header>
  <div className="universe-toolbar"><label className="universe-search"><span>⌕</span><input type="search" placeholder="Find a skill or project…" aria-label="Search skills" value={query} onChange={e=>setQuery(e.target.value)}/></label><div className="universe-switch" role="group" aria-label="Display mode"><button aria-pressed={view==='graph'} onClick={()=>setView('graph')}>Constellation</button><button aria-pressed={view==='list'} onClick={()=>setView('list')}>Catalog</button></div></div>
