@@ -11,17 +11,17 @@ dev:{speed:142,rest:3800,sleep:45000,color:'#a0d8b2',intro:'Focused builder · h
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 export default function Companions(){
 const [choice,setChoice]=useState(()=>{try{const v=localStorage.getItem('aurora-pet');return Object.hasOwn(names,v)?v:'kuro'}catch{return 'kuro'}}),[open,setOpen]=useState(false),[message,setMessage]=useState(null);
-const nodes=useRef([]),actions=useRef({}),messageTimer=useRef(0),lastTalk=useRef(0);
+const nodes=useRef([]),actions=useRef({}),messageTimer=useRef(0),lastTalk=useRef(0),conversation=useRef(null);
 const pets=choice==='all'?['kuro','kitsune','dev']:traits[choice]?[choice]:[];
 function speak(kind,text){clearTimeout(messageTimer.current);setMessage({kind,text});messageTimer.current=setTimeout(()=>setMessage(null),3300);}
-function greet(kind){const tr=traits[kind];if(!tr)return;actions.current[kind]=performance.now();speak(kind,tr.messages[Math.floor(Math.random()*tr.messages.length)]);}
+function greet(kind){const tr=traits[kind];if(!tr)return;conversation.current=null;actions.current[kind]=performance.now();speak(kind,tr.messages[Math.floor(Math.random()*tr.messages.length)]);}
 useEffect(()=>{const summon=e=>{if(Object.prototype.hasOwnProperty.call(names,e.detail))setChoice(e.detail);};window.addEventListener('portfolio:companion',summon);return()=>{window.removeEventListener('portfolio:companion',summon);clearTimeout(messageTimer.current)}},[]);
-useEffect(()=>{try{localStorage.setItem('aurora-pet',choice)}catch{}setMessage(null);},[choice]);
+useEffect(()=>{try{localStorage.setItem('aurora-pet',choice)}catch{}clearTimeout(messageTimer.current);conversation.current=null;setMessage(null);},[choice]);
 useEffect(()=>{
 if(choice==='none')return;
 const coarse=matchMedia('(pointer:coarse)'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let raf=0,previous=0,last=performance.now(),target={x:innerWidth*.5,y:innerHeight*.65},nextSocial=last+20000;
-const pos=pets.map((kind,i)=>({kind,x:Math.max(35,innerWidth-70-i*66),y:innerHeight-110,dir:-1,speed:0,running:false}));
+const pos=pets.map((kind,i)=>({kind,x:Math.max(35,innerWidth-70-i*66),y:innerHeight-110,dir:-1,speed:0,running:false,pose:'stand'}));
 const move=e=>{if(e.pointerType==='touch')return;target={x:e.clientX,y:e.clientY};last=performance.now();};
 function tick(t){
 const dt=previous?Math.min((t-previous)/1000,.05):0;previous=t;
@@ -30,7 +30,7 @@ const quiet=radioSignal.playing&&radioSignal.index===3;
 const music=radioSignal.playing&&!reduced.matches;
 pos.forEach((p,i)=>{
 const el=nodes.current[i],tr=traits[p.kind];if(!el)return;
-const idle=t-last,react=t-(actions.current[p.kind]||-10000)<900;
+const idle=t-Math.max(last,actions.current[p.kind]||0),react=t-(actions.current[p.kind]||-10000)<900;
 const restAfter=quiet&&p.kind==='kuro'?2000:tr.rest;
 const sleeping=!react&&idle>(quiet&&p.kind==='kuro'?4500:tr.sleep);
 const resting=!react&&idle>restAfter;
@@ -46,12 +46,25 @@ else{const remaining=Math.max(0,d-9),desired=Math.min(tr.speed,Math.sqrt(2*260*r
 let pose=p.running?'run':react?'stand':sleeping?'sleep':resting?'rest':'stand';
 const dancing=music&&!p.running&&!sleeping&&(p.kind==='dev'||p.kind==='kitsune')&&radioSignal.index!==3;
 if(dancing)pose='stand';
+p.pose=pose;
 el.style.transform='translate3d('+(p.x-35)+'px,'+(p.y-46)+'px,0) scaleX('+p.dir+')';el.style.opacity='1';
 el.style.setProperty('--pet-energy',String(music?radioSignal.bass:0));
-el.dataset.running=String(p.running);el.dataset.pose=pose;el.dataset.sleep=String(pose==='sleep');el.dataset.idle=String(pose==='rest'||pose==='sleep');el.dataset.react=String(react);el.dataset.dance=String(dancing);
+el.dataset.running=String(p.running);el.dataset.pose=pose;el.dataset.sleep=String(pose==='sleep');el.dataset.idle=String(pose==='rest'||pose==='sleep');el.dataset.react=String(react);el.dataset.dance=String(dancing&&!react);el.dataset.facing=String(p.dir);
 });
+if(conversation.current&&t>=conversation.current.at){
+const pending=conversation.current;conversation.current=null;
+const a=pos.find(p=>p.kind==='kuro'),b=pos.find(p=>p.kind==='kitsune');
+if(a&&b&&a.pose!=='sleep'&&!a.running&&!b.running&&Math.hypot(a.x-b.x,a.y-b.y)<180){
+actions.current.kuro=t;speak('kuro',pending.reply);
+}}
 if(!reduced.matches&&choice==='all'&&t>nextSocial&&t-lastTalk.current>18000&&!mobile&&t-last>3500){
-nextSocial=t+26000;const a=pos[0],b=pos[1];if(Math.hypot(a.x-b.x,a.y-b.y)<180){lastTalk.current=t;speak('kitsune',quiet?'Shh… Kuro is dreaming.':'Kuro, shall we explore?');}}
+nextSocial=t+26000;const a=pos[0],b=pos[1];
+if(!a.running&&!b.running&&b.pose!=='sleep'&&Math.hypot(a.x-b.x,a.y-b.y)<180){
+lastTalk.current=t;
+if(a.pose==='sleep'){speak('kitsune','Shh… Kuro is dreaming.');}
+else if(a.pose==='rest'){speak('kitsune','Enjoying the quiet, Kuro?');conversation.current={at:t+3400,reply:'Mrrp. It is peaceful here.'};}
+else{actions.current.kuro=t;speak('kitsune','Kuro, shall we explore?');conversation.current={at:t+3400,reply:'Lead the way.'};}
+}}
 raf=requestAnimationFrame(tick);
 }
 const visibility=()=>{cancelAnimationFrame(raf);previous=0;if(!document.hidden)raf=requestAnimationFrame(tick);};
