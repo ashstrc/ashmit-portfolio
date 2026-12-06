@@ -1,3 +1,5 @@
+import Awakening from './Awakening.jsx';
+import {readIntro,rememberIntro} from './awakening-data.js';
 import {useFloatingPanel} from './useFloatingPanel.js';
 import './mobile.css';
 import ThemePortrait from './ThemePortrait.jsx';
@@ -87,6 +89,12 @@ const slug = p => p.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/
 function App() {
   const { pathname } = useLocation();
   const motion = useMotionPreference();
+  const [intro,setIntro]=useState(()=>{try{return readIntro(pathname,motion.reduced,window.localStorage)}catch{return false}});
+  function finishIntro(){
+    try{rememberIntro(window.localStorage)}catch{}
+    setIntro(false);
+    requestAnimationFrame(()=>document.getElementById('main-content')?.focus({preventScroll:true}));
+  }
   const previousRoute = useRef(null);
   const navigation=useFloatingPanel('navigation');
   const {open:menu,setOpen:setMenu,trigger:menuButton}=navigation;
@@ -106,7 +114,7 @@ function App() {
   return (
     <>
       
-      <Seo/>{!motion.reduced&&<SignatureMotion/>}<DiscoverySystem/><a className="skip-content" href="#main-content" onClick={e=>{e.preventDefault();const target=document.getElementById('main-content');target?.focus();target?.scrollIntoView({block:'start',behavior:'instant'})}}>Skip to content</a><Atmosphere reduced={motion.reduced}/>{!motion.reduced&&<Companions/>}<Tracking/><RyokuRadio/><header className="site-header">
+      <Seo/>{intro&&<Awakening onDone={finishIntro} reduced={motion.reduced||pathname!=='/'}/>}{!motion.reduced&&!intro&&<SignatureMotion/>}<DiscoverySystem/><a className="skip-content" href="#main-content" onClick={e=>{e.preventDefault();const target=document.getElementById('main-content');target?.focus();target?.scrollIntoView({block:'start',behavior:'instant'})}}>Skip to content</a><Atmosphere reduced={motion.reduced||intro}/>{!motion.reduced&&!intro&&<Companions/>}<Tracking/><RyokuRadio/><header className="site-header">
         <nav ref={navigation.root} className="nav wrap" aria-label="Main navigation">
           <Link className="logo" to="/">AK<span>.</span><span className="logo-note"> / portfolio</span></Link>
           <button ref={menuButton} type="button" className="menu-toggle" aria-controls="primary-nav-links" aria-label={menu?"Close navigation":"Open navigation"} aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? '✕' : '☰'}</button>
@@ -118,7 +126,7 @@ function App() {
       </header>
 
       <main id="main-content" tabIndex={-1} key={route} className={route==='/'?'home-route':'inner-route'}>
-        {route === '/' && <MidnightBanner reduced={motion.reduced}/>}
+        {route === '/' && <MidnightBanner reduced={motion.reduced||intro}/>}
         {route === '/' && (<section className="hero wrap" id="home">
           <div className="hero-content">
             <div className="available"><i/> OPEN TO REMOTE ROLES & FREELANCE WORK</div><Clock/>

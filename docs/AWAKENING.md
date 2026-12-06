@@ -1,0 +1,7 @@
+# The Awakening
+
+First homepage visit only: a short native-modal entrance with a gold AK mark, original CSS/SVG lightning, particles, title and a slash/fade. Automatic entry is scheduled after 3.35 seconds plus a 650 ms exit. Skip and Escape dismiss immediately. Enter the experience is silent; Enter with sound creates a short original Web Audio cue in the explicit click gesture. No audio file, external service, autoplay or loading simulation. Browser timers can be delayed on inactive tabs.
+
+Completion is remembered locally under aurora-awakening-seen-v1. Direct links, returning visitors, reduced-motion users and browsers with inaccessible local storage bypass the entrance. No identity or analytics cookie is added. The page mounts behind a native modal, with decorative background, companions and banner shaders held back until dismissal. No extra image or library dependency. Clear the single key or use a new private window to test. The entrance is not a security gate.
+
+Acceptance: npm run check; open / in a fresh profile, time automatic exit, verify skip/Escape, both enter buttons, no autoplay, keyboard focus, reduced motion at initial load and during intro, reload, direct /resume link, narrow viewport and both themes. Verify ordinary portfolio navigation after exit. Browser testing remains required.

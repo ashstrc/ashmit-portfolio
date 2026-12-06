@@ -1,0 +1,42 @@
+/* A short, first-visit introduction; native modal keeps background inert. */
+html body dialog.awakening{--intro-gold:#d4b17a;position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#080b13;color:#eee8dc;overflow:auto;overscroll-behavior:contain}
+.awakening::backdrop{background:#080b13;backdrop-filter:none}
+.awakening-stage{position:relative;min-height:100%;isolation:isolate;display:grid;place-items:center;padding:72px max(20px,env(safe-area-inset-right)) 76px max(20px,env(safe-area-inset-left));overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#201b1b 0%,#0d111d 45%,#080b13 78%)}
+.awakening-grain{position:absolute;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(0deg,#ffffff03 0px,#ffffff03 1px,transparent 1px,transparent 4px);opacity:.5}
+.awakening-halo{position:absolute;width:min(600px,90vw);aspect-ratio:1;border:1px solid #d4b17a14;border-radius:50%;box-shadow:0 0 90px #c99a4710,inset 0 0 90px #c99a4709;z-index:-1;animation:awakening-halo 3.35s ease both}
+.awakening-particles{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.awakening-particles i{position:absolute;background:var(--intro-gold);border-radius:50%;opacity:.3;box-shadow:0 0 9px #d4b17a55;animation:awakening-drift 3.4s ease-in-out both}
+.awakening-center{width:min(720px,100%);text-align:center;position:relative}
+.awakening-jp{display:block;font-size:12px;letter-spacing:.35em;color:var(--intro-gold);margin-bottom:16px;animation:awakening-rise .7s .15s both}
+.awakening-mark{font-size:clamp(66px,15vw,138px);font-weight:600;letter-spacing:-.12em;padding-right:.12em;line-height:1.08;color:#f4e8ce;animation:awakening-rise .8s .65s both}
+.awakening-mark span{color:var(--intro-gold)}
+.awakening-lightning{display:block;width:100%;height:clamp(30px,7vw,62px);color:var(--intro-gold);overflow:visible;margin:-8px 0 8px}
+.awakening-bloom{opacity:.1;filter:blur(5px);animation:awakening-rise .7s .7s both}
+.awakening-bolt{stroke-dasharray:1;stroke-dashoffset:1;animation:awakening-draw .85s .55s ease-out forwards}
+html body .awakening h1{font-size:clamp(24px,6vw,48px);line-height:1.12;letter-spacing:.04em;text-transform:uppercase;margin:8px 0 12px;animation:awakening-rise .8s 1.25s both}
+html body .awakening p{font-size:clamp(10px,2.3vw,13px);letter-spacing:.08em;color:#b9bbc6;margin:0;animation:awakening-rise .7s 1.45s both}
+.awakening-actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;margin-top:28px}
+html body .awakening button{min-height:44px;border:1px solid #a88955;background:#10131e;color:#f1d6a8;font-size:12px;letter-spacing:.04em;border-radius:6px;padding:10px 16px;cursor:pointer}
+html body .awakening button:hover{background:#d4b17a;color:#18120b}
+html body .awakening button:focus-visible{outline:2px solid #f1d6a8;outline-offset:4px}
+html body .awakening .awakening-sound{border-color:#65616b;background:transparent;color:#c5c7cf}
+.awakening-skip{position:absolute;top:calc(16px + env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right));z-index:2}
+.awakening-corner{position:absolute;font-size:10px;letter-spacing:.12em;color:#a6a4aa}
+.awakening-corner-top{top:calc(30px + env(safe-area-inset-top));left:max(22px,env(safe-area-inset-left))}
+.awakening-corner-bottom{bottom:calc(24px + env(safe-area-inset-bottom));left:max(22px,env(safe-area-inset-left))}
+.awakening-progress{height:1px;position:absolute;bottom:0;left:0;width:100%;background:#ffffff12;overflow:hidden}
+.awakening-progress i{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:left;background:var(--intro-gold);animation:awakening-progress 3.35s linear forwards}
+.awakening-slash{position:absolute;z-index:3;pointer-events:none;left:-40%;top:50%;width:180%;height:2px;background:linear-gradient(90deg,transparent,#e7ca99,transparent);opacity:0;transform:translateX(-120%) rotate(-24deg)}
+.awakening[data-leaving=true] .awakening-stage{animation:awakening-exit .65s ease forwards}
+.awakening[data-leaving=true] .awakening-slash{animation:awakening-slash .55s ease-out both}
+.awakening[data-leaving=true]::backdrop{background:transparent}
+@keyframes awakening-rise{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
+@keyframes awakening-draw{to{stroke-dashoffset:0}}
+@keyframes awakening-drift{from{opacity:.08;translate:0 8px}to{opacity:.4;translate:0 -8px}}
+@keyframes awakening-halo{from{opacity:0;scale:.95}to{opacity:1;scale:1}}
+@keyframes awakening-progress{to{transform:scaleX(1)}}
+@keyframes awakening-exit{0%,24%{opacity:1}100%{opacity:0}}
+@keyframes awakening-slash{0%{opacity:0;transform:translateX(-120%) rotate(-24deg)}25%{opacity:.85}100%{opacity:0;transform:translateX(120%) rotate(-24deg)}}
+@media(max-width:540px){.awakening-corner-top{max-width:48%;line-height:1.5}.awakening-actions{gap:8px}.awakening-mark{margin-top:10px}.awakening-corner-bottom{font-size:9px}}
+@media(max-height:460px){.awakening-stage{padding-top:60px;padding-bottom:48px}.awakening-mark{font-size:58px}.awakening-lightning{height:25px}.awakening-actions{margin-top:14px}.awakening-jp{margin-bottom:2px}}
+@media(prefers-reduced-motion:reduce){.awakening *{animation:none!important;transition:none!important}.awakening-bolt{stroke-dashoffset:0}}
