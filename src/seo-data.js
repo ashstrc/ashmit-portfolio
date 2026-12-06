@@ -29,7 +29,7 @@ export const pages={
   '/projects/midnight-aurora':page('Midnight Aurora Engineering Case Study','Explore the portfolio architecture, WebGL rendering, browser experiments and documented V4.7 release verification.'),
   '/projects/documind-ai':page('DocuMind-AI','Local-first document intelligence with OCR, retrieval and optional local generation across Python, browser and Android implementations.'),
   '/projects/kardo':page('KarDO','An early-stage conversational workflow automation project exploring email and notification integrations.'),
-  '/projects/poxy':page('POXY','An ongoing academic Python desktop assistant project exploring voice interaction and automation.'),
+  '/projects/poxy':page('POXY','Academic desktop automation team project exploring deterministic commands, optional LLM planning, local memory and user approval.'),
   '/projects/applied-ai-collection':page('Applied AI Collection','Six internship implementations in sentiment classification, semantic retrieval, knowledge ingestion, research assistance, multimodal and multilingual AI.'),
   '/projects/medical-qa-chatbot':page('Medical QA Chatbot','Medical question retrieval within the Applied AI Collection; an educational demonstration, not clinical advice.',{index:false}),
   '/projects/rakshak-iff':page('Rakshak-IFF','A collaborative embedded systems research concept exploring wearable identification and wireless sensor telemetry.'),

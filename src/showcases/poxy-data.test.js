@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {evaluation,scenarios,chooseScenario,initialTrace,traceStep} from './poxy-data.js';
+import {catalogue} from '../project-catalogue.js';
+test('reported evaluation retains denominators and incomplete test results',()=>{assert.equal((100*evaluation.matched/evaluation.utterances).toFixed(1),'95.9');assert.equal(evaluation.total-evaluation.passed,21);assert.equal(evaluation.parsingSamples,2000)});
+test('sensitive example requires review and supports denial without completion',()=>{let s=initialTrace('draft');assert.equal(traceStep(s,'approve').phase,'idle');s=traceStep(s,'run');assert.equal(s.phase,'review');assert.equal(traceStep(s,'deny').phase,'denied');assert.equal(traceStep(s,'approve').phase,'complete');assert.equal(traceStep(traceStep(s,'deny'),'approve').phase,'denied')});
+test('illustrations reset, select safely and use existing catalogue route',()=>{assert.equal(scenarios.length,3);assert.equal(chooseScenario('unknown').id,'browser');assert.equal(traceStep(initialTrace('offline'),'run').phase,'complete');assert.deepEqual(traceStep(traceStep(initialTrace(),'run'),'reset'),initialTrace());const p=catalogue.find(x=>x.id==='03');assert.equal(p.path,'/projects/poxy');assert.equal(p.status,'academic');assert.ok(p.showcase);assert.equal(p.link,null)});

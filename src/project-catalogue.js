@@ -10,7 +10,7 @@ export const projects = [
   },
   {
     id: '03', title: 'POXY', subtitle: 'AI-powered desktop assistant', tag: 'AI / AUTOMATION', category: 'AI / ML',
-    description: 'My ongoing final-year project: a Python desktop assistant combining LLM-backed commands, voice interaction, clap activation, browser automation and document workflows.',
+    description: 'Ongoing final-year team project exploring deterministic commands, optional LLM planning, voice interaction, local memory, browser workflows and sensitive-action approval.',
     skills: ['Python', 'Groq API', 'Playwright', 'Speech Recognition'],
     artwork: 'poxy', mark: 'P', link: null, button: 'In development'
   },
@@ -55,7 +55,7 @@ export const maturityLabels={
 const meta={
  '01':{status:'testing',featured:1,showcase:true,source:'Public source'},
  '02':{status:'paused',source:'Not linked'},
- '03':{status:'academic',source:'Not linked'},
+ '03':{status:'academic',featured:6,showcase:true,source:'Not linked'},
  '04':{status:'internship',featured:5,showcase:true,source:'Public source'},
  '05':{status:'prototype',source:'GitHub profile'},
  '06':{status:'research',source:'Not linked'},
