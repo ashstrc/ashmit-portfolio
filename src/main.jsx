@@ -93,7 +93,7 @@ function App() {
   return (
     <>
       
-      <DiscoverySystem/><Atmosphere/><Companions/><Tracking/><RyokuRadio/><header className="site-header">
+      <DiscoverySystem/><a className="skip-content" href="#main-content">Skip to content</a><Atmosphere/><Companions/><Tracking/><RyokuRadio/><header className="site-header">
         <nav className="nav wrap" aria-label="Main navigation">
           <Link className="logo" to="/">AK<span>.</span><span className="logo-note"> / portfolio</span></Link>
           <button className="menu-toggle" aria-label="Toggle menu" aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? '✕' : '☰'}</button>
@@ -104,7 +104,7 @@ function App() {
         <Controls/></nav>
       </header>
 
-      <main key={route} className={route==='/'?'home-route':'inner-route'}>
+      <main id="main-content" tabIndex={-1} key={route} className={route==='/'?'home-route':'inner-route'}>
         {route === '/' && <MidnightBanner/>}
         {route === '/' && (<section className="hero wrap" id="home">
           <div className="hero-content">
