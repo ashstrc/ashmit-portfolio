@@ -1,10 +1,62 @@
 import React,{useEffect,useRef,useState} from 'react';
 import './companions.css';
 import RestingCompanion from './RestingCompanion.jsx';
+import {radioSignal} from './radio-engine.js';
 const names={kuro:'Kuro',kitsune:'Kitsune',dev:'Chibi Dev',all:'Party mode',none:'Off'};
+const traits={
+kuro:{speed:118,rest:4500,sleep:12000,color:'#bca1f7',intro:'Quiet observer · professional napper',messages:['Mrrp.','Five more minutes…','You have been approved.','I own this terminal.']},
+kitsune:{speed:185,rest:7200,sleep:30000,color:'#8ce5ee',intro:'Curious spirit · explorer',messages:['A little magic for your journey.','Follow the light.','I found a new path!','The night is full of secrets.']},
+dev:{speed:142,rest:3800,sleep:45000,color:'#a0d8b2',intro:'Focused builder · headphone enthusiast',messages:['It works on my machine.','One more commit.','Nice stack!','Coffee? Then code.']}
+};
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 export default function Companions(){
- const [choice,setChoice]=useState(()=>{try{return localStorage.getItem('aurora-pet')||'kuro'}catch{return 'kuro'}});const [open,setOpen]=useState(false);const nodes=useRef([]);
- useEffect(()=>{const summon=e=>{if(Object.prototype.hasOwnProperty.call(names,e.detail))setChoice(e.detail);};window.addEventListener('portfolio:companion',summon);return()=>window.removeEventListener('portfolio:companion',summon);},[]);
- useEffect(()=>{try{localStorage.setItem('aurora-pet',choice)}catch{}},[choice]);
- useEffect(()=>{if(choice==='none'||matchMedia('(pointer:coarse), (prefers-reduced-motion: reduce)').matches)return;let raf,last=0,previous=0,target={x:innerWidth/2,y:innerHeight/2},active=false,click=0;const pos=nodes.current.slice(0,choice==='all'?3:1).map((_,i)=>({x:target.x-60-i*45,y:target.y+30,dir:1,speed:0,running:false}));const move=e=>{if(e.pointerType==='touch')return;active=true;target={x:e.clientX,y:e.clientY};last=performance.now()};const down=()=>{click=performance.now();last=click};const tick=t=>{const dt=previous?Math.min((t-previous)/1000,.05):0;previous=t;nodes.current.forEach((el,i)=>{if(!el||!pos[i])return;const p=pos[i];const x=Math.max(35,Math.min(innerWidth-35,target.x-60-i*55)),y=Math.max(45,Math.min(innerHeight-45,target.y+40+i*18));const dx=x-p.x,dy=y-p.y,d=Math.hypot(dx,dy);if(active){const remaining=Math.max(0,d-9);const desired=Math.min(145-i*12,Math.sqrt(2*260*remaining));const change=desired-p.speed;p.speed+=Math.sign(change)*Math.min(Math.abs(change),(change>0?220:320)*dt);const step=Math.min(remaining,p.speed*dt);if(d>0){p.x+=dx/d*step;p.y+=dy/d*step}if(Math.abs(dx)>12&&step>0)p.dir=dx>0?1:-1;p.running=p.running?step>0&&p.speed>12:step>0&&p.speed>24;}el.style.transform=`translate3d(${p.x-35}px,${p.y-46}px,0) scaleX(${p.dir})`;el.style.opacity=active?'1':'0';el.dataset.running=String(p.running);el.dataset.idle=String(!p.running&&t-last>6000);el.dataset.sleep=String(active&&!p.running&&t-last>15000);el.dataset.pose=!active||p.running?'run':t-last>15000?'sleep':t-last>6000?'rest':'stand';el.dataset.react=String(click>0&&t-click<450)});raf=requestAnimationFrame(tick)};const visibility=()=>{cancelAnimationFrame(raf);previous=0;if(!document.hidden)raf=requestAnimationFrame(tick)};document.addEventListener("visibilitychange",visibility);window.addEventListener('pointermove',move);window.addEventListener('pointerdown',down);if(!document.hidden)raf=requestAnimationFrame(tick);return()=>{document.removeEventListener('visibilitychange',visibility);cancelAnimationFrame(raf);window.removeEventListener('pointermove',move);window.removeEventListener('pointerdown',down)}},[choice]);
- const pets=choice==='all'?['kuro','kitsune','dev']:['kuro','kitsune','dev'].includes(choice)?[choice]:[];return <><div className="pet-layer" aria-hidden="true">{pets.map((p,i)=><div key={p} ref={el=>nodes.current[i]=el} className="pet" data-kind={p} style={{'--sprite':`url(/${p}.webp)`}}><i/><RestingCompanion kind={p}/><span className="pet-idle-mark"/></div>)}</div><div className="pet-settings"><button aria-label="Companion settings" aria-expanded={open} onClick={()=>setOpen(v=>!v)}>🐾</button>{open&&<div className="pet-menu"><strong>Cursor companion</strong>{Object.entries(names).map(([id,label])=><button key={id} aria-pressed={choice===id} onClick={()=>{setChoice(id);setOpen(false)}}>{label}{choice===id?' ✓':''}</button>)}</div>}</div></>}
+const [choice,setChoice]=useState(()=>{try{const v=localStorage.getItem('aurora-pet');return Object.hasOwn(names,v)?v:'kuro'}catch{return 'kuro'}}),[open,setOpen]=useState(false),[message,setMessage]=useState(null);
+const nodes=useRef([]),actions=useRef({}),messageTimer=useRef(0),lastTalk=useRef(0);
+const pets=choice==='all'?['kuro','kitsune','dev']:traits[choice]?[choice]:[];
+function speak(kind,text){clearTimeout(messageTimer.current);setMessage({kind,text});messageTimer.current=setTimeout(()=>setMessage(null),3300);}
+function greet(kind){const tr=traits[kind];if(!tr)return;actions.current[kind]=performance.now();speak(kind,tr.messages[Math.floor(Math.random()*tr.messages.length)]);}
+useEffect(()=>{const summon=e=>{if(Object.prototype.hasOwnProperty.call(names,e.detail))setChoice(e.detail);};window.addEventListener('portfolio:companion',summon);return()=>{window.removeEventListener('portfolio:companion',summon);clearTimeout(messageTimer.current)}},[]);
+useEffect(()=>{try{localStorage.setItem('aurora-pet',choice)}catch{}setMessage(null);},[choice]);
+useEffect(()=>{
+if(choice==='none')return;
+const coarse=matchMedia('(pointer:coarse)'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let raf=0,previous=0,last=performance.now(),target={x:innerWidth*.5,y:innerHeight*.65},nextSocial=last+20000;
+const pos=pets.map((kind,i)=>({kind,x:Math.max(35,innerWidth-70-i*66),y:innerHeight-110,dir:-1,speed:0,running:false}));
+const move=e=>{if(e.pointerType==='touch')return;target={x:e.clientX,y:e.clientY};last=performance.now();};
+function tick(t){
+const dt=previous?Math.min((t-previous)/1000,.05):0;previous=t;
+const mobile=coarse.matches||reduced.matches;
+const quiet=radioSignal.playing&&radioSignal.index===3;
+const music=radioSignal.playing&&!reduced.matches;
+pos.forEach((p,i)=>{
+const el=nodes.current[i],tr=traits[p.kind];if(!el)return;
+const idle=t-last,react=t-(actions.current[p.kind]||-10000)<900;
+const restAfter=quiet&&p.kind==='kuro'?2000:tr.rest;
+const sleeping=!react&&idle>(quiet&&p.kind==='kuro'?4500:tr.sleep);
+const resting=!react&&idle>restAfter;
+let x=mobile?innerWidth-43-i*65:target.x-64-i*55;
+let y=mobile?innerHeight-110:target.y+45+i*22;
+if(!mobile&&p.kind==='kitsune'&&idle>1200&&!resting){x+=Math.sin(t*.0015)*34;y+=Math.cos(t*.0015)*18;}
+if(!mobile&&p.kind==='dev'){x-=18;y+=12;}
+if(mobile&&innerWidth<360)x-=5;
+x=clamp(x,35,Math.max(35,innerWidth-35));y=clamp(y,48,Math.max(48,innerHeight-75));
+const dx=x-p.x,dy=y-p.y,d=Math.hypot(dx,dy);
+if(mobile){p.x=x;p.y=y;p.speed=0;p.running=false;}
+else{const remaining=Math.max(0,d-9),desired=Math.min(tr.speed,Math.sqrt(2*260*remaining));const change=desired-p.speed;p.speed+=Math.sign(change)*Math.min(Math.abs(change),(change>0?240:340)*dt);const step=Math.min(remaining,p.speed*dt);if(d>0){p.x+=dx/d*step;p.y+=dy/d*step;}if(Math.abs(dx)>10&&step>0)p.dir=dx>0?1:-1;p.running=step>0&&p.speed>18;}
+let pose=p.running?'run':react?'stand':sleeping?'sleep':resting?'rest':'stand';
+const dancing=music&&!p.running&&!sleeping&&(p.kind==='dev'||p.kind==='kitsune')&&radioSignal.index!==3;
+if(dancing)pose='stand';
+el.style.transform='translate3d('+(p.x-35)+'px,'+(p.y-46)+'px,0) scaleX('+p.dir+')';el.style.opacity='1';
+el.style.setProperty('--pet-energy',String(music?radioSignal.bass:0));
+el.dataset.running=String(p.running);el.dataset.pose=pose;el.dataset.sleep=String(pose==='sleep');el.dataset.idle=String(pose==='rest'||pose==='sleep');el.dataset.react=String(react);el.dataset.dance=String(dancing);
+});
+if(!reduced.matches&&choice==='all'&&t>nextSocial&&t-lastTalk.current>18000&&!mobile&&t-last>3500){
+nextSocial=t+26000;const a=pos[0],b=pos[1];if(Math.hypot(a.x-b.x,a.y-b.y)<180){lastTalk.current=t;speak('kitsune',quiet?'Shh… Kuro is dreaming.':'Kuro, shall we explore?');}}
+raf=requestAnimationFrame(tick);
+}
+const visibility=()=>{cancelAnimationFrame(raf);previous=0;if(!document.hidden)raf=requestAnimationFrame(tick);};
+window.addEventListener('pointermove',move,{passive:true});document.addEventListener('visibilitychange',visibility);if(!document.hidden)raf=requestAnimationFrame(tick);
+return()=>{cancelAnimationFrame(raf);window.removeEventListener('pointermove',move);document.removeEventListener('visibilitychange',visibility);};
+},[choice]);
+return <><div className="pet-layer">{pets.map((p,i)=><div key={p} ref={el=>nodes.current[i]=el} className="pet" data-kind={p} style={{'--sprite':'url(/'+p+'.webp)','--pet-color':traits[p].color}}><button className="pet-touch" aria-label={'Greet '+names[p]} onClick={()=>greet(p)}><i/><RestingCompanion kind={p}/><span className="pet-idle-mark"/></button>{message?.kind===p&&<span className="pet-dialogue" role="status">{message.text}</span>}<span className="pet-aura" aria-hidden="true"/></div>)}</div><div className="pet-settings"><button aria-label="Companion settings" aria-expanded={open} onClick={()=>setOpen(v=>!v)}>🐾</button>{open&&<div className="pet-menu"><strong>Spirit companions</strong>{Object.entries(names).map(([id,label])=><button key={id} aria-pressed={choice===id} onClick={()=>{setChoice(id);setOpen(false)}}><span>{label}{choice===id?' ✓':''}</span>{traits[id]&&<small>{traits[id].intro}</small>}</button>)}<small>Tap a companion to greet them.</small></div>}</div></>;
+}
