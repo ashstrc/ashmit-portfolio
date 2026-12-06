@@ -1,3 +1,4 @@
+import {projects,slug} from './project-catalogue.js';
 import Awakening from './Awakening.jsx';
 import {readIntro,rememberIntro} from './awakening-data.js';
 import {useFloatingPanel} from './useFloatingPanel.js';
@@ -24,9 +25,10 @@ import './style.css';
 import './aurora.css';
 import './editorial.css';
 import './signature-motion.css';
-import {Atmosphere,Clock,Controls,Dashboard,Preview,Extras,Tracking,tilt} from './aurora.jsx';
+import {Atmosphere,Clock,Controls,Dashboard,Extras,Tracking} from './aurora.jsx';
 import { BrowserRouter, Link, NavLink, useLocation } from 'react-router-dom';
 
+const ProjectExplorer=React.lazy(()=>import('./ProjectExplorer.jsx'));
 const DukaanShowcase=React.lazy(()=>import('./showcases/DukaanShowcase.jsx'));
 const AmrutamShowcase=React.lazy(()=>import('./showcases/AmrutamShowcase.jsx'));
 const AuroraShowcase=React.lazy(()=>import('./showcases/AuroraShowcase.jsx'));
@@ -44,54 +46,13 @@ const EMAIL = 'ashmitkstrc2004@gmail.com';
 const Arrow = ({ diagonal = false }) => <span aria-hidden="true">{diagonal ? '↗' : '→'}</span>;
 const Chip = ({ children }) => <span className="chip">{children}</span>;
 
-const projects = [
-  {
-    id: '01', title: 'DocuMind-AI', subtitle: 'Private, local-first document intelligence', tag: 'RAG / DOCUMENT AI', category: 'AI / ML',
-    description: 'Local-first document intelligence across three independent implementations: the V3.8 Python RAG engine, V4.8 Chromium extension and V5.8 Android testing beta. Includes OCR, scoped retrieval and optional local AI.',
-    skills: ['Python', 'FAISS', 'OCR', 'Ollama'],
-    artwork: 'med', mark: 'D', link: 'https://github.com/ashstrc/DocuMind-AI', button: 'View on GitHub'
-  },
-  {
-    id: '02', title: 'KarDO', subtitle: 'You ask. We automate.', tag: 'AI / WORKFLOW AUTOMATION', category: 'AI / ML', description: 'An early-stage cloud automation project exploring conversational workflow creation, email prioritization and notifications. Designed to run independently of a personal computer.', skills: ['LLM APIs', 'OAuth', 'Workflow automation'], artwork: 'kardo', mark: 'K', link: null, button: 'In development'
-  },
-  {
-    id: '03', title: 'POXY', subtitle: 'AI-powered desktop assistant', tag: 'AI / AUTOMATION', category: 'AI / ML',
-    description: 'My ongoing final-year project: a Python desktop assistant combining LLM-backed commands, voice interaction, clap activation, browser automation and document workflows.',
-    skills: ['Python', 'Groq API', 'Playwright', 'Speech Recognition'],
-    artwork: 'poxy', mark: 'P', link: null, button: 'In development'
-  },
-  {
-    id: '04', title: 'Medical QA Chatbot', subtitle: 'Semantic medical information retrieval', tag: 'NLP / SEARCH', category: 'AI / ML',
-    description: 'An NLP application using MedQuAD and Sentence Transformers to match user questions with relevant medical information using embeddings and cosine similarity.',
-    skills: ['Python', 'Streamlit', 'Sentence Transformers', 'MedQuAD'],
-    artwork: 'med', mark: '✳', link: 'https://github.com/ashstrc/ElevanceSkills-Data-Science-Internship/tree/main/Task-02-Medical-QA-Chatbot', button: 'View on GitHub'
-  },
-  {
-    id: '06', title: 'Rakshak-IFF', subtitle: 'Wearable safety and monitoring', tag: 'IOT / EMBEDDED', category: 'Systems',
-    description: 'A collaborative wearable identification and safety R&D concept exploring wireless communication and sensor telemetry.',
-    skills: ['ESP32-S3', 'C++', 'ESP-NOW', 'Sensors'],
-    artwork: 'rak', mark: '⌁', link: null, button: 'R&D concept'
-  },
-  {
-    id: '05', title: 'SilentSOS / Aegis', subtitle: 'Discreet safety web application', tag: 'FULL-STACK', category: 'Full-Stack',
-    description: 'Collaborative safety application work involving React interfaces and a Django REST backend, designed around discreet SOS-triggering and emergency communication concepts.',
-    skills: ['React', 'Django REST', 'REST APIs', 'JavaScript'],
-    artwork: 'sos', mark: '◎', link: GITHUB, button: 'Explore GitHub'
-  },
-  {id:'07',title:'Midnight Aurora',subtitle:'Cinematic portfolio and interactive engineering platform',tag:'WEB / ENGINEERING',category:'Full-Stack',description:'A React and WebGL portfolio featuring six live engineering experiments, local preferences, a Node analytics and guestbook backend, and a documented V4.7 acceptance checkpoint.',skills:['React','WebGL','Node.js','Vite'],artwork:'aurora-case-card',mark:'AK.',link:'https://github.com/ashstrc/ashmit-portfolio',button:'View on GitHub'},
-  {id:'08',title:'Amrutam',subtitle:'Transactional healthcare appointment API',tag:'BACKEND / HEALTHCARE',category:'Full-Stack',description:'A healthcare engineering demonstration with role-based access, transactional booking, clinical-record boundaries and simulated billing. Backend release candidate awaiting final acceptance.',skills:['Node.js','Express','PostgreSQL','Prisma'],artwork:'amrutam-case-card',mark:'A',link:'https://github.com/ashstrc/amrutam-healthcare-backend',button:'Public backend'},
-  {id:'09',title:'DukaanOS',subtitle:'Persistent retail management system',tag:'FULL-STACK / RETAIL',category:'Full-Stack',description:'A retail management MVP with persistent inventory, customers, orders and reporting, shop isolation and transactional stock reservations. Release candidate under review; private source.',skills:['Next.js','Express','MongoDB','TypeScript'],artwork:'dukaan-case-card',mark:'D',link:null,button:'Private project'},
-];
-
-projects.sort((a,b)=>a.id.localeCompare(b.id));
-
 const skillGroups = [
   { heading: 'AI & DATA', items: ['Python', 'Machine Learning', 'NLP', 'LLM Integration', 'Sentence Transformers', 'Scikit-learn', 'Pandas', 'NumPy'] },
   { heading: 'FULL-STACK', items: ['React', 'JavaScript', 'Node.js', 'Express', 'Django REST', 'MongoDB', 'REST APIs', 'HTML & CSS'] },
   { heading: 'TOOLS & SYSTEMS', items: ['Git & GitHub', 'Playwright', 'Postman', 'Linux', 'ESP32', 'C++', 'Streamlit'] }
 ];
 
-const slug = p => p.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '');
+
 function App() {
   const { pathname } = useLocation();
   const motion = useMotionPreference();
@@ -109,13 +70,11 @@ function App() {
   useEffect(() => {
     const changed = previousRoute.current !== null && previousRoute.current !== route;
     previousRoute.current = route;
-    window.scrollTo({top:0,left:0,behavior:'instant'});setMenu(false);setFilter('All work');
+    window.scrollTo({top:0,left:0,behavior:'instant'});setMenu(false);
     if(changed){const frame=requestAnimationFrame(()=>document.getElementById('main-content')?.focus({preventScroll:true}));return()=>cancelAnimationFrame(frame)}
   }, [route]);
-  const [filter, setFilter] = useState('All work');
   useEffect(()=>{const media=matchMedia('(min-width: 701px)');const close=()=>{if(media.matches)setMenu(false)};media.addEventListener('change',close);return()=>media.removeEventListener('change',close)},[setMenu]);
   const [copied, setCopied] = useState(false);
-  const visible = filter === 'All work' ? projects : projects.filter(p => p.category === filter);
   const copyEmail = async () => { try { await navigator.clipboard.writeText(EMAIL); setCopied(true); window.setTimeout(() => setCopied(false), 2000); } catch { window.location.href = `mailto:${EMAIL}`; } };
   return (
     <>
@@ -158,16 +117,7 @@ function App() {
         <React.Suspense fallback={<section className="wrap section route-loading" role="status">Loading page…</section>}>
         {route === '/about' && <LivingProfile/>}
 
-        {route === '/projects' && (<section className="section projects-section" id="work">
-          <div className="wrap"><div className="section-label"><span>02 / SELECTED WORK</span><span className="muted-label">A FEW THINGS I'VE BUILT</span></div>
-            <div className="section-heading"><div><h2>Selected <em>work.</em></h2><p>Hands-on work across AI, full-stack software and embedded systems.</p></div><span className="project-count">( {String(projects.length).padStart(2, '0')} PROJECTS )</span></div>
-            <div className="filters" role="group" aria-label="Project filters">{['All work', 'AI / ML', 'Full-Stack', 'Systems'].map(f => <button key={f} className={f===filter?'active':''} aria-pressed={f===filter} onClick={()=>setFilter(f)}>{f}</button>)}</div>
-            <div className="project-grid">{visible.map(p => <article className="project-card" key={p.id} onPointerMove={motion.reduced?undefined:tilt} onPointerLeave={e=>e.currentTarget.style.transform=""}>
-              {p.id==='01'?<Preview/>:<div className={`art ${p.artwork}`}><div className="art-grid"/><div className="art-ring ring-a"/><div className="art-ring ring-b"/><span className="art-symbol">{p.mark}</span><div className="art-caption">{p.tag}</div><span className="art-index">/{p.id}</span></div>}
-              <div className="project-info"><div className="project-top"><span>{p.tag}</span><span>{p.id} / {String(projects.length).padStart(2, '0')}</span></div><h3>{p.title}</h3><div className="subtitle">{p.subtitle}</div><p>{p.description}</p><div className="project-skills">{p.skills.map(s=><Chip key={s}>{s}</Chip>)}</div><Link className="project-link" to={"/projects/"+slug(p)}>View project <Arrow/></Link></div>
-            </article>)}</div>
-          </div>
-        </section>)}
+        {route === '/projects' && <ProjectExplorer/>}
 
         {route === '/skills' && <SkillUniverse/>}
 

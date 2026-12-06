@@ -10,3 +10,7 @@ Added /projects/amrutam with public backend source and candidate PR evidence onl
 
 ## DukaanOS (candidate case study)
 Added /projects/dukaanos using the maintainer-supplied high-level implementation report and verification counts. No private repository links, source snippets, internal identifiers, screenshots or real records are published. The synthetic stock demonstration is purely local state, not live persistence, authentication or concurrency verification. Candidate acceptance and merge remain pending. Test both shops, reserve/oversell, repeated cancellation, reset, direct production URL, responsive layout and both themes. Four portfolio tests cover the illustration and route integration.
+
+
+## Project Explorer
+The /projects route uses a shared project manifest and explicit maturity metadata. Four featured case studies are highlighted; all nine projects remain in the grouped catalogue. Search, category, maturity and sort filters compose, and URL query parameters preserve the filter state on reload or sharing. The featured overview remains visible while filtering the catalogue. Existing project slugs, detail pages and homepage selections remain unchanged. Candidate status is not a release claim; source visibility is explicitly labeled. Test all filter combinations, empty state, reset, direct URLs, keyboard and mobile layout; four unit tests verify metadata, route registration and filtering. No version bump or deployment.

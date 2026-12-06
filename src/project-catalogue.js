@@ -1,0 +1,74 @@
+export const projects = [
+  {
+    id: '01', title: 'DocuMind-AI', subtitle: 'Private, local-first document intelligence', tag: 'RAG / DOCUMENT AI', category: 'AI / ML',
+    description: 'Local-first document intelligence across three independent implementations: the V3.8 Python RAG engine, V4.8 Chromium extension and V5.8 Android testing beta. Includes OCR, scoped retrieval and optional local AI.',
+    skills: ['Python', 'FAISS', 'OCR', 'Ollama'],
+    artwork: 'med', mark: 'D', link: 'https://github.com/ashstrc/DocuMind-AI', button: 'View on GitHub'
+  },
+  {
+    id: '02', title: 'KarDO', subtitle: 'You ask. We automate.', tag: 'AI / WORKFLOW AUTOMATION', category: 'AI / ML', description: 'An early-stage cloud automation project exploring conversational workflow creation, email prioritization and notifications. Designed to run independently of a personal computer.', skills: ['LLM APIs', 'OAuth', 'Workflow automation'], artwork: 'kardo', mark: 'K', link: null, button: 'In development'
+  },
+  {
+    id: '03', title: 'POXY', subtitle: 'AI-powered desktop assistant', tag: 'AI / AUTOMATION', category: 'AI / ML',
+    description: 'My ongoing final-year project: a Python desktop assistant combining LLM-backed commands, voice interaction, clap activation, browser automation and document workflows.',
+    skills: ['Python', 'Groq API', 'Playwright', 'Speech Recognition'],
+    artwork: 'poxy', mark: 'P', link: null, button: 'In development'
+  },
+  {
+    id: '04', title: 'Medical QA Chatbot', subtitle: 'Semantic medical information retrieval', tag: 'NLP / SEARCH', category: 'AI / ML',
+    description: 'An NLP application using MedQuAD and Sentence Transformers to match user questions with relevant medical information using embeddings and cosine similarity.',
+    skills: ['Python', 'Streamlit', 'Sentence Transformers', 'MedQuAD'],
+    artwork: 'med', mark: '✳', link: 'https://github.com/ashstrc/ElevanceSkills-Data-Science-Internship/tree/main/Task-02-Medical-QA-Chatbot', button: 'View on GitHub'
+  },
+  {
+    id: '06', title: 'Rakshak-IFF', subtitle: 'Wearable safety and monitoring', tag: 'IOT / EMBEDDED', category: 'Systems',
+    description: 'A collaborative wearable identification and safety R&D concept exploring wireless communication and sensor telemetry.',
+    skills: ['ESP32-S3', 'C++', 'ESP-NOW', 'Sensors'],
+    artwork: 'rak', mark: '⌁', link: null, button: 'R&D concept'
+  },
+  {
+    id: '05', title: 'SilentSOS / Aegis', subtitle: 'Discreet safety web application', tag: 'FULL-STACK', category: 'Full-Stack',
+    description: 'Collaborative safety application work involving React interfaces and a Django REST backend, designed around discreet SOS-triggering and emergency communication concepts.',
+    skills: ['React', 'Django REST', 'REST APIs', 'JavaScript'],
+    artwork: 'sos', mark: '◎', link: 'https://github.com/ashstrc', button: 'Explore GitHub'
+  },
+  {id:'07',title:'Midnight Aurora',subtitle:'Cinematic portfolio and interactive engineering platform',tag:'WEB / ENGINEERING',category:'Full-Stack',description:'A React and WebGL portfolio featuring six live engineering experiments, local preferences, a Node analytics and guestbook backend, and a documented V4.7 acceptance checkpoint.',skills:['React','WebGL','Node.js','Vite'],artwork:'aurora-case-card',mark:'AK.',link:'https://github.com/ashstrc/ashmit-portfolio',button:'View on GitHub'},
+  {id:'08',title:'Amrutam',subtitle:'Transactional healthcare appointment API',tag:'BACKEND / HEALTHCARE',category:'Full-Stack',description:'A healthcare engineering demonstration with role-based access, transactional booking, clinical-record boundaries and simulated billing. Backend release candidate awaiting final acceptance.',skills:['Node.js','Express','PostgreSQL','Prisma'],artwork:'amrutam-case-card',mark:'A',link:'https://github.com/ashstrc/amrutam-healthcare-backend',button:'Public backend'},
+  {id:'09',title:'DukaanOS',subtitle:'Persistent retail management system',tag:'FULL-STACK / RETAIL',category:'Full-Stack',description:'A retail management MVP with persistent inventory, customers, orders and reporting, shop isolation and transactional stock reservations. Release candidate under review; private source.',skills:['Next.js','Express','MongoDB','TypeScript'],artwork:'dukaan-case-card',mark:'D',link:null,button:'Private project'},
+];
+
+projects.sort((a,b)=>a.id.localeCompare(b.id));
+
+
+export const slug = p => p.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '');
+export const categories=['AI / ML','Full-Stack','Systems'];
+export const maturityLabels={
+ 'checkpoint':'Accepted checkpoint',
+ 'candidate':'Release candidate',
+ 'testing':'Testing / pre-release',
+ 'prototype':'Prototype',
+ 'academic':'Academic project',
+ 'paused':'Development paused',
+ 'research':'R&D concept'
+};
+const meta={
+ '01':{status:'testing',featured:1,showcase:true,source:'Public source'},
+ '02':{status:'paused',source:'Not linked'},
+ '03':{status:'academic',source:'Not linked'},
+ '04':{status:'prototype',source:'Public source'},
+ '05':{status:'prototype',source:'GitHub profile'},
+ '06':{status:'research',source:'Not linked'},
+ '07':{status:'checkpoint',featured:2,showcase:true,source:'Public source'},
+ '08':{status:'candidate',featured:3,showcase:true,source:'Public backend'},
+ '09':{status:'candidate',featured:4,showcase:true,source:'Private source'}
+};
+export const catalogue=projects.map(p=>({...p,...meta[p.id],path:'/projects/'+slug(p)}));
+export const featuredProjects=catalogue.filter(p=>p.featured).sort((a,b)=>a.featured-b.featured);
+export function normalizeFilters({query='',category='all',status='all',sort='featured'}={}){
+ return {query:String(query).slice(0,120),category:categories.includes(category)?category:'all',status:Object.hasOwn(maturityLabels,status)?status:'all',sort:sort==='name'?'name':'featured'};
+}
+export function filterProjects(options={}){
+ const {query,category,status,sort}=normalizeFilters(options);
+ const words=query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+ return catalogue.filter(p=>(category==='all'||p.category===category)&&(status==='all'||p.status===status)&&words.every(word=>[p.title,p.subtitle,p.tag,p.category,p.description,p.skills.join(' '),maturityLabels[p.status],p.source].join(' ').toLowerCase().includes(word))).sort((a,b)=>sort==='name'?a.title.localeCompare(b.title):(a.featured||99)-(b.featured||99)||a.id.localeCompare(b.id));
+}
