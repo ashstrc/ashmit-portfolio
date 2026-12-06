@@ -27,3 +27,22 @@
 @keyframes rest-type{50%{opacity:.35}}
 @keyframes rest-stretch{50%{transform:scaleX(1.1) scaleY(.87)}}
 @keyframes rest-open{from{transform:scaleY(.15)}to{transform:scaleY(1)}}
+
+/* Individual personalities and safe, compact touch interactions. */
+.pet-touch{position:absolute;inset:0;border:0;background:none;padding:0;cursor:pointer;pointer-events:none;color:inherit}
+.pet-touch:focus-visible{outline:2px solid var(--pet-color);border-radius:14px;pointer-events:auto}
+.pet-layer{z-index:19}
+.pet-settings{z-index:60}
+.pet-touch i,.pet-touch svg{pointer-events:none}
+.pet-touch{pointer-events:auto;clip-path:inset(25% 5% 5% 5% round 12px)}
+.pet[data-react=true] .pet-touch{animation:pet-greet .6s ease-out}
+.pet[data-dance=true] .pet-touch{transform:translateY(calc(-2px - 7px * var(--pet-energy,0))) rotate(calc(5deg * var(--pet-energy,0)));transition:transform .1s ease-out}
+.pet-aura{position:absolute;left:18%;right:18%;bottom:8px;height:12px;border-radius:50%;background:var(--pet-color);filter:blur(8px);opacity:0;pointer-events:none}
+.pet[data-dance=true] .pet-aura{opacity:calc(.05 + .38 * var(--pet-energy,0))}
+.pet-dialogue{position:absolute;bottom:96%;left:50%;transform:translateX(-50%);width:max-content;max-width:145px;padding:8px 10px;font-size:11px;line-height:1.4;color:var(--ink);background:var(--bg);border:1px solid var(--pet-color);border-radius:12px;box-shadow:0 6px 20px #0003;pointer-events:none}
+.pet-dialogue:after{content:'';position:absolute;left:50%;top:100%;border:5px solid transparent;border-top-color:var(--pet-color);transform:translateX(-50%)}
+.pet-menu{width:235px;max-width:calc(100vw - 30px)}
+.pet-menu button span,.pet-menu button small{display:block}.pet-menu small{font-size:10px;line-height:1.45;color:var(--muted);margin-top:3px}
+@keyframes pet-greet{0%,100%{transform:translateY(0)}35%{transform:translateY(-10px) rotate(-5deg)}65%{transform:translateY(-4px) rotate(4deg)}}
+@media(pointer:coarse),(prefers-reduced-motion:reduce){.pet-layer,.pet-settings{display:block}.pet-settings{right:12px;bottom:12px}.pet-touch{clip-path:inset(25% 5% 5% 5% round 12px)}.pet-dialogue{left:auto;right:0;transform:none}.pet-menu{bottom:50px}}
+@media(prefers-reduced-motion:reduce){.pet-touch,.pet-rest-art,.pet i,.pet-idle-mark,.rest-tail,.rest-flame,.rest-code{animation:none!important;transition:none!important}}
