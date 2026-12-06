@@ -1,3 +1,4 @@
+import SignatureMotion from './SignatureMotion.jsx';
 import PortfolioEvolution from './PortfolioEvolution.jsx';
 import LivingProfile from './LivingProfile.jsx';
 import SkillUniverse from './skills/SkillUniverse.jsx';
@@ -13,6 +14,7 @@ import { createRoot } from 'react-dom/client';
 import './style.css';
 import './aurora.css';
 import './editorial.css';
+import './signature-motion.css';
 import {Atmosphere,Clock,Controls,Dashboard,Preview,Architecture,Extras,Tracking,tilt} from './aurora.jsx';
 import { BrowserRouter, Link, NavLink, useLocation } from 'react-router-dom';
 
@@ -97,7 +99,7 @@ function App() {
   return (
     <>
       
-      <DiscoverySystem/><a className="skip-content" href="#main-content">Skip to content</a><Atmosphere/><Companions/><Tracking/><RyokuRadio/><header className="site-header">
+      <SignatureMotion/><DiscoverySystem/><a className="skip-content" href="#main-content">Skip to content</a><Atmosphere/><Companions/><Tracking/><RyokuRadio/><header className="site-header">
         <nav className="nav wrap" aria-label="Main navigation">
           <Link className="logo" to="/">AK<span>.</span><span className="logo-note"> / portfolio</span></Link>
           <button className="menu-toggle" aria-label="Toggle menu" aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? '✕' : '☰'}</button>
