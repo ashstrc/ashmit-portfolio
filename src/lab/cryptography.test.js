@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {webcrypto} from 'node:crypto';import {digest,hex,avalanche,compareBits,aesKey,aesEncrypt,aesDecrypt,rsaKeys,rsaEncrypt,rsaDecrypt,fingerprint} from './cryptography.js';
+if(!globalThis.crypto)Object.defineProperty(globalThis,'crypto',{value:webcrypto});
+test('SHA-256 known vector',async()=>assert.equal(hex(await digest('abc')),'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad'));
+test('exact bit difference and avalanche',async()=>{assert.equal(compareBits([0],[255]).count,8);const r=await avalanche('abc');assert.equal(r.original,'616263');assert.equal(r.modified,'606263');assert.equal(r.total,256);assert.ok(r.count>0);});
+test('AES-GCM round trip and tamper rejection',async()=>{const k=await aesKey(),a=await aesEncrypt(k,'hello 世界'),b=await aesEncrypt(k,'hello 世界');assert.equal(await aesDecrypt(k,a),'hello 世界');assert.notDeepEqual(a.iv,b.iv);a.cipher[0]^=1;await assert.rejects(aesDecrypt(k,a));});
+test('RSA OAEP round trip and length limit',async()=>{const k=await rsaKeys(),a=await rsaEncrypt(k,'hello');assert.equal(await rsaDecrypt(k,a),'hello');assert.equal(a.length,256);assert.equal((await fingerprint(k)).length,64);await assert.rejects(rsaEncrypt(k,'x'.repeat(191)));});
