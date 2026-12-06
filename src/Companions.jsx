@@ -1,3 +1,4 @@
+import {record,snapshot} from './discoveries.js';
 import React,{useEffect,useRef,useState} from 'react';
 import './companions.css';
 import RestingCompanion from './RestingCompanion.jsx';
@@ -14,7 +15,7 @@ const [choice,setChoice]=useState(()=>{try{const v=localStorage.getItem('aurora-
 const nodes=useRef([]),actions=useRef({}),messageTimer=useRef(0),lastTalk=useRef(0),conversation=useRef(null);
 const pets=choice==='all'?['kuro','kitsune','dev']:traits[choice]?[choice]:[];
 function speak(kind,text){clearTimeout(messageTimer.current);setMessage({kind,text});messageTimer.current=setTimeout(()=>setMessage(null),3300);}
-function greet(kind){const tr=traits[kind];if(!tr)return;conversation.current=null;actions.current[kind]=performance.now();speak(kind,tr.messages[Math.floor(Math.random()*tr.messages.length)]);}
+function greet(kind){const tr=traits[kind];if(!tr)return;conversation.current=null;actions.current[kind]=performance.now();const first=!snapshot().spirits.includes(kind);record('spirits',kind);const secret={kuro:'The shell has a secret. Try my name.',kitsune:'The old games remember a hidden path.',dev:'There is a sanctuary beyond the terminal.'};speak(kind,first?secret[kind]:tr.messages[Math.floor(Math.random()*tr.messages.length)]);}
 useEffect(()=>{const summon=e=>{if(Object.prototype.hasOwnProperty.call(names,e.detail))setChoice(e.detail);};window.addEventListener('portfolio:companion',summon);return()=>{window.removeEventListener('portfolio:companion',summon);clearTimeout(messageTimer.current)}},[]);
 useEffect(()=>{try{localStorage.setItem('aurora-pet',choice)}catch{}clearTimeout(messageTimer.current);conversation.current=null;setMessage(null);},[choice]);
 useEffect(()=>{
