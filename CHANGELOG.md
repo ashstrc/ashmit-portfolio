@@ -1,5 +1,17 @@
 # Changelog
 
+## 4.7.0 — Midnight Aurora: The Awakening (2026-12-07)
+- First-visit cinematic entrance with skip, silent automatic entry, optional synthesized sound and reduced-motion bypass.
+- Theme-aware artwork, responsive companion panel, radio controls, mobile navigation and opt-in touch editing in the pathfinding and physics labs.
+- Dedicated resume and credential pages, aggregate page-view analytics and redesigned professional homepage workbench.
+- Interactive engineering laboratory (six experiments), skill constellation, profile, developer journal, portfolio evolution and discovery system.
+- DocuMind-AI showcase with historical screenshots and explicitly described implementation status.
+- Route-specific SEO metadata, 31 generated HTML shells, configurable sitemap and canonical URLs.
+- Keyboard navigation, focus management, persistent reduced-motion preference and scoped decorative animation safeguards.
+- Route-level code splitting, single active banner shader, offscreen rendering suspension, theme-aware asset loading and Node static resource caching.
+- Acceptance evidence: 49/49 automated tests passed, Vite production build succeeded in 936 ms, and the maintainer reported passing all seven browser acceptance categories. See [release verification](docs/releases/4.7.0.md).
+- Production domain, search indexing, external social previews, formal accessibility audit and further project showcases remain future work. No deployment is implied.
+
 ## 4.2.0 — Midnight Identity
 - Stable release following successful production build and user avatar testing.
 - Mobile verification remains outstanding.

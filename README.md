@@ -1,42 +1,46 @@
-# Ashmit Kumar — Portfolio Website
+# Midnight Aurora — Ashmit Kumar
 
-A responsive React + Vite portfolio featuring projects, skills, experience, and contact links.
+**V4.7.0 Stable release checkpoint** · React, Vite, WebGL and browser-based engineering experiments.
 
-## Run locally (Arch Linux / any system with Node.js)
+A personal software engineering and AI portfolio with a cinematic first-visit entrance, dual elemental themes, professional credentials, interactive technical demonstrations and a local Node backend.
+
+## Local development
+
+Use a Node.js version supported by the locked Vite version (Node 22.12+ on the 22.x line, or a compatible later supported version). From a checkout:
 
 ```bash
-cd ashmit-portfolio
-npm install
+npm ci
+npm run check
 npm run dev
 ```
 
-Open the localhost URL shown in the terminal (typically http://localhost:5173).
+Open the URL printed by Vite (normally http://localhost:5173). Development proxies API requests to the local backend.
 
-## Production build
+## Production verification
 
 ```bash
 npm run build
-npm run preview
+npm run report:bundle
+npm start
 ```
 
-The production site is generated in `dist/`.
+Open http://localhost:4173. Stop the server with Ctrl+C. The Node server serves generated route HTML and the analytics/guestbook APIs. Use the [release checklist](docs/releases/4.7.0.md) for acceptance.
 
-## Customize before publishing
+## Features
 
-- Update project descriptions, skill lists, project URLs, and contact details in `src/main.jsx`.
-- Replace `public/ashmit-photo.png` with a higher-quality portrait if desired (the supplied image is a screenshot, including a border/overlay).
-- POXY and Rakshak are intentionally marked without invented repository links; add their actual public URLs when ready.
-- The contact email is currently `ashmitkstrc2004@gmail.com`.
-- Review all public-facing claims and project readiness before sharing with recruiters.
+- The Awakening: first-visit entrance, silent by default, skippable.
+- Thunder and water visual themes, optional companions, synthesized Ryoku Radio, reduced-motion controls.
+- Project pages, resume, certificate previews, engineering laboratory, skill universe, journal and evolution archive.
+- Professional homepage with sampled public GitHub activity and aggregate traffic reporting.
 
-## Publish for free
+## Deployment and privacy
 
-Push this project to GitHub and connect the repository to Vercel. For Vite projects the build command is `npm run build` and output directory is `dist`. Alternatively deploy `dist/` as a static site with a hosting provider.
+Set `SITE_URL` at build time to the actual public HTTPS origin before deploying an indexable production build. Without it, builds intentionally use noindex and omit the sitemap. Do not configure a preview with the production origin. Serve generated route HTML before any SPA fallback. Static-only hosting does not provide the persistent Node APIs; the Node deployment needs writable persistent storage and a single instance for its local JSON-backed counters and guestbook. Configure guestbook moderation as documented in the repository before enabling it publicly.
 
-This is a standalone portfolio, not connected to any account or deployment yet.
+Analytics counts page views, not unique visitors; automated traffic can inflate counts. No raw IP, referrer or cookie identifiers are stored by the counter. Guestbook messages require moderation. Theme, motion, entrance and discovery preferences are local to the visitor's browser. Optional GitHub activity fetches use public API requests.
 
-## Routing
-React Router uses clean URLs. Configure your production host to rewrite unknown paths to index.html (SPA fallback). Vite handles this locally.
+Review the public resume, credentials, project links and project status before sharing. Private projects, incomplete implementations and historical screenshots are not represented as production deployments. No formal WCAG conformance or measured Core Web Vitals claim is made.
 
-## V4 Midnight Aurora
-Run `npm install && npm run dev`. For real page-view counts run `npm run build && npm start` in a separate terminal (port 4173); dev proxies API requests there. Counts are anonymous daily page views, not unique visitors, stored in visits.json; no IPs or cookies collected by this counter. Public endpoint can be inflated by bots; not suitable for audited metrics. Deploy to a Node host with persistent disk for durable counts. Static hosting does not provide the API. GitHub calendar depends on ghchart.rshah.org; profile link remains available. Add your verified resume as public/resume.pdf and rebuild. Certification gallery is intentionally empty pending supplied evidence. Other projects retain existing descriptions; no invented screenshots. The landscape is original SVG artwork. 
+## Documentation
+
+See [changelog](CHANGELOG.md), [release verification](docs/releases/4.7.0.md), [SEO](docs/SEO.md), [accessibility](docs/ACCESSIBILITY.md), [performance](docs/PERFORMANCE.md), [assets](docs/ASSETS.md), [mobile](docs/MOBILE.md), [entrance](docs/AWAKENING.md), [analytics](docs/ANALYTICS.md), [credentials](docs/CREDENTIALS.md) and [home hub](docs/HOME-HUB.md).
