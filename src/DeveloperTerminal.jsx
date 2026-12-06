@@ -3,7 +3,7 @@ import {entries} from './journal-data.js';
 import React,{useEffect,useRef,useState} from 'react';
 import {useNavigate} from 'react-router-dom';
 import './terminal.css';
-const routes={home:'/',about:'/about',projects:'/projects',skills:'/skills',experience:'/experience',resume:'/resume',certifications:'/certifications',analytics:'/analytics',journal:'/journal',evolution:'/evolution',lab:'/lab',pathfinding:'/lab/pathfinding',neural:'/lab/neural',physics:'/lab/physics',semantic:'/lab/semantic',shader:'/lab/shader',crypto:'/lab/crypto',guestbook:'/guestbook',contact:'/contact',documind:'/projects/documind-ai',kardo:'/projects/kardo',poxy:'/projects/poxy'};
+const routes={home:'/',about:'/about',projects:'/projects',skills:'/skills',experience:'/experience',resume:'/resume',certifications:'/certifications',analytics:'/analytics',journal:'/journal',evolution:'/evolution',lab:'/lab',pathfinding:'/lab/pathfinding',neural:'/lab/neural',physics:'/lab/physics',semantic:'/lab/semantic',shader:'/lab/shader',crypto:'/lab/crypto',guestbook:'/guestbook',contact:'/contact',documind:'/projects/documind-ai',aurora:'/projects/midnight-aurora',kardo:'/projects/kardo',poxy:'/projects/poxy'};
 const commands=['help','whoami','neofetch','ls','cd','open','projects','skills','pwd','date','theme','summon','clear','history','echo','exit','music','journal','evolution','guestbook','discoveries','lab','sudo'];
 const welcome='AK / RYOKU SHELL v1.0\nAn interactive portfolio, not a system shell.\nType help to discover available commands.';
 const logo=['       /\\','      /  \\','     /\\   \\','    /      \\','   /   ,,   \\','  /   |  |  -\\',' /_-\'\'    \'\'-_\\'].join('\n');

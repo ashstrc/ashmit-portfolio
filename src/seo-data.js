@@ -24,6 +24,7 @@ export const pages={
   '/guestbook':page('Guestbook','Leave a moderated message in the portfolio guestbook.',{index:false}),
   '/discoveries':page('Discoveries','Explore your local portfolio discoveries.',{index:false}),
   '/sanctuary':page('Midnight Aurora','A quiet space within the portfolio.',{index:false}),
+  '/projects/midnight-aurora':page('Midnight Aurora Engineering Case Study','Explore the portfolio architecture, WebGL rendering, browser experiments and documented V4.7 release verification.'),
   '/projects/documind-ai':page('DocuMind-AI','Local-first document intelligence with OCR, retrieval and optional local generation across Python, browser and Android implementations.'),
   '/projects/kardo':page('KarDO','An early-stage conversational workflow automation project exploring email and notification integrations.'),
   '/projects/poxy':page('POXY','An ongoing academic Python desktop assistant project exploring voice interaction and automation.'),

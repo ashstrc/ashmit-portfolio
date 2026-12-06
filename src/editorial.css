@@ -59,3 +59,5 @@
 .inner-route .btn-outline:hover{color:var(--bg);background:var(--ink)}
 @media(max-width:700px){.editorial-detail{padding-top:25px}.detail-heading{padding:15px 0 26px}.detail-meta{gap:10px;margin-top:24px}.detail-meta strong{font-size:12px}.detail-meta span{font-size:9px}.detail-overview{grid-template-columns:1fr;gap:24px;padding-block:30px}.detail-overview aside{padding:18px}.detail-next{margin-top:30px}.detail-next strong{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.inner-route{animation:none!important}}
+
+.art.aurora-case-card{background:linear-gradient(135deg,#3c3021,#142b42)!important}.project-aurora-case-card .editorial-project-art{background:linear-gradient(135deg,#3c3021,#142b42)}
