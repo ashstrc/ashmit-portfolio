@@ -1,0 +1,46 @@
+.credentials-page{padding-top:48px;padding-bottom:64px}
+.credentials-header{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;padding:30px 0 34px;border-bottom:1px solid var(--line)}
+.credentials-header h1{font-size:clamp(42px,7vw,76px);letter-spacing:-.055em;line-height:1.05;margin:14px 0}
+.credentials-header h1 span{color:var(--element-accent,var(--accent))}
+.credentials-header p{max-width:520px;margin-bottom:0;color:var(--muted)}
+.credential-stats{display:flex;gap:26px;flex-shrink:0}
+.credential-stats div{display:grid;gap:6px;min-width:82px}
+.credential-stats strong{font-size:38px;font-weight:500;letter-spacing:-.06em;color:var(--ink);line-height:1}
+.credential-stats span,.credential-count,.credential-note{font-size:12px;color:var(--muted)}
+.credential-filters{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 12px}
+.credential-filters button{border:1px solid var(--line);color:var(--muted);background:var(--surface);border-radius:999px;padding:9px 13px;font:inherit;font-size:13px;cursor:pointer}
+.credential-filters button span{margin-left:8px;font-size:11px;opacity:.75}
+.credential-filters button[aria-pressed=true]{color:var(--ink);border-color:var(--element-accent,var(--accent))}
+.credential-count{margin-bottom:18px}
+.credential-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.credential-card{min-width:0;display:flex;flex-direction:column;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:18px;transition:border-color .2s}
+.credential-card:hover{border-color:var(--element-accent,var(--accent))}
+.credential-image{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:4/3;border:0;background:color-mix(in srgb,var(--bg) 90%,var(--ink));padding:14px;overflow:hidden;cursor:zoom-in}
+.credential-image:disabled{cursor:default}
+.credential-image img{width:100%;height:100%;object-fit:contain;border-radius:5px;filter:drop-shadow(0 6px 10px #0003)}
+.credential-placeholder{position:absolute;color:var(--muted);font:12px monospace;padding:8px}
+.credential-zoom{position:absolute;right:20px;bottom:20px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:8px 11px}
+.credential-body{display:flex;flex-direction:column;flex:1;padding:22px}
+.credential-meta{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+.credential-meta span:first-child{color:var(--element-accent,var(--accent))}
+.credential-body h2{font-size:clamp(21px,3vw,27px);line-height:1.18;margin:14px 0 7px}
+.credential-body p{font-size:14px;color:var(--muted);margin:0 0 20px;flex:1}
+.credential-details{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--muted);padding:14px 0;border-top:1px solid var(--line)}
+.credential-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-size:13px}
+.credential-actions .btn{font-size:13px;padding:9px 14px}
+.credential-actions button:disabled{opacity:.48;cursor:not-allowed}
+.credential-issuer-link{color:var(--muted)}
+.credential-note{margin-top:24px;max-width:75ch}
+.credential-empty{border:1px dashed var(--line);border-radius:18px;background:var(--surface);padding:36px}
+.credential-viewer{width:min(1040px,94vw);max-width:94vw;max-height:94vh;padding:0;overflow:auto;overscroll-behavior:contain}
+.credential-viewer::backdrop{background:#05070be6;backdrop-filter:blur(12px)}
+.credential-viewer-inner{padding:22px}
+.credential-viewer header{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:18px}
+.credential-viewer h2{font-size:clamp(20px,3vw,28px);margin:8px 0 0}
+.credential-viewer header button{font-size:24px;line-height:1;cursor:pointer}
+.credential-full-image{display:block;width:100%;max-height:68vh;object-fit:contain;background:var(--bg);border-radius:6px}
+.credential-viewer-details{display:flex;gap:8px 18px;flex-wrap:wrap;margin:14px 0;color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+.credential-viewer-details p{margin:0}
+.credentials-page button:focus-visible,.credentials-page a:focus-visible,.credential-viewer button:focus-visible,.credential-viewer a:focus-visible{outline:2px solid var(--element-accent,var(--accent));outline-offset:3px}
+@media(max-width:650px){.credentials-header{display:grid;gap:20px}.credential-grid{grid-template-columns:1fr}.credential-body{padding:18px}.credential-viewer-inner{padding:14px}.credential-stats strong{font-size:30px}.credentials-page{padding-top:30px}}
+@media(prefers-reduced-motion:reduce){.credential-card{transition:none}}
