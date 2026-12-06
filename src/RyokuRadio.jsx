@@ -1,3 +1,4 @@
+import {unlock} from './discoveries.js';
 import React,{useEffect,useRef,useState} from 'react';
 import {RadioEngine,tracks} from './radio-engine.js';
 import './radio.css';
@@ -8,7 +9,7 @@ export default function RyokuRadio(){
 const [index,setIndex]=useState(()=>Math.max(0,Math.min(3,Number(read('track',0))||0))),[volume,setVolume]=useState(()=>Math.max(0,Math.min(1,Number(read('volume',.65))||0))),[open,setOpen]=useState(false),[playing,setPlaying]=useState(false),[busy,setBusy]=useState(false),[position,setPosition]=useState(0),[error,setError]=useState('');
 const engine=useRef(null),canvas=useRef(null),request=useRef(0),state=useRef({});if(!engine.current)engine.current=new RadioEngine();const e=engine.current;state.current={index,playing,position,busy,volume};
 const track=tracks[index];
-async function start(i=index,p=position){const id=++request.current;setBusy(true);setError('');e.pause();e.setVolume(state.current.volume);setPlaying(false);setIndex(i);setPosition(p);try{const ok=await e.play(i,p);if(ok&&id===request.current)setPlaying(true);}catch(err){if(id===request.current)setError('Audio could not start. Tap play to retry.');}finally{if(id===request.current)setBusy(false);}}
+async function start(i=index,p=position){const id=++request.current;setBusy(true);setError('');e.pause();e.setVolume(state.current.volume);setPlaying(false);setIndex(i);setPosition(p);try{const ok=await e.play(i,p);if(ok&&id===request.current){setPlaying(true);unlock('radio');}}catch(err){if(id===request.current)setError('Audio could not start. Tap play to retry.');}finally{if(id===request.current)setBusy(false);}}
 function pause(){++request.current;e.pause();setPosition(e.time);setPlaying(false);setBusy(false);}
 function toggle(){if(state.current.playing||state.current.busy)pause();else start(state.current.index,state.current.position>=tracks[state.current.index].duration?0:state.current.position);}
 function skip(d){const s=state.current,i=(s.index+d+tracks.length)%tracks.length;if(s.playing||s.busy)start(i,0);else{setIndex(i);setPosition(0);}}
