@@ -1,3 +1,5 @@
+import {useMotionPreference} from './useMotionPreference.js';
+import './accessibility.css';
 import Seo from './Seo.jsx';
 import DocuMindShowcase from './showcases/DocuMindShowcase.jsx';
 import SignatureMotion from './SignatureMotion.jsx';
@@ -11,7 +13,7 @@ import DeveloperJournal from './DeveloperJournal.jsx';
 import RyokuRadio from './RyokuRadio.jsx';
 import Companions from './Companions.jsx';
 import MidnightBanner from './MidnightBanner.jsx';
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { createRoot } from 'react-dom/client';
 import './style.css';
 import './aurora.css';
@@ -74,30 +76,39 @@ const skillGroups = [
 const slug = p => p.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '');
 function App() {
   const { pathname } = useLocation();
+  const motion = useMotionPreference();
+  const previousRoute = useRef(null);
+  const menuButton = useRef(null);
   const route = pathname.replace(/\/$/, '') || '/';
   const detail = projects.find(p => route === '/projects/' + slug(p));
-  useEffect(() => { window.scrollTo(0, 0); setMenu(false); setFilter('All work'); }, [route]);
+  useEffect(() => {
+    const changed = previousRoute.current !== null && previousRoute.current !== route;
+    previousRoute.current = route;
+    window.scrollTo({top:0,left:0,behavior:'instant'});setMenu(false);setFilter('All work');
+    if(changed){const frame=requestAnimationFrame(()=>document.getElementById('main-content')?.focus({preventScroll:true}));return()=>cancelAnimationFrame(frame)}
+  }, [route]);
   const [filter, setFilter] = useState('All work');
   const [menu, setMenu] = useState(false);
+  useEffect(()=>{if(!menu)return;const escape=e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]')){setMenu(false);menuButton.current?.focus()}};window.addEventListener('keydown',escape);return()=>window.removeEventListener('keydown',escape)},[menu]);
   const [copied, setCopied] = useState(false);
   const visible = filter === 'All work' ? projects : projects.filter(p => p.category === filter);
   const copyEmail = async () => { try { await navigator.clipboard.writeText(EMAIL); setCopied(true); window.setTimeout(() => setCopied(false), 2000); } catch { window.location.href = `mailto:${EMAIL}`; } };
   return (
     <>
       
-      <Seo/><SignatureMotion/><DiscoverySystem/><a className="skip-content" href="#main-content">Skip to content</a><Atmosphere/><Companions/><Tracking/><RyokuRadio/><header className="site-header">
+      <Seo/>{!motion.reduced&&<SignatureMotion/>}<DiscoverySystem/><a className="skip-content" href="#main-content" onClick={e=>{e.preventDefault();const target=document.getElementById('main-content');target?.focus();target?.scrollIntoView({block:'start',behavior:'instant'})}}>Skip to content</a><Atmosphere reduced={motion.reduced}/>{!motion.reduced&&<Companions/>}<Tracking/><RyokuRadio/><header className="site-header">
         <nav className="nav wrap" aria-label="Main navigation">
           <Link className="logo" to="/">AK<span>.</span><span className="logo-note"> / portfolio</span></Link>
-          <button className="menu-toggle" aria-label="Toggle menu" aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? '✕' : '☰'}</button>
-          <div className={`nav-links ${menu ? 'open' : ''}`}>
+          <button ref={menuButton} type="button" className="menu-toggle" aria-controls="primary-nav-links" aria-label={menu?"Close navigation":"Open navigation"} aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? '✕' : '☰'}</button>
+          <div id="primary-nav-links" className={`nav-links ${menu ? 'open' : ''}`}>
             {['Home','About','Projects','Skills','Experience'].map(item => <NavLink end={item==='Home'} to={item==='Home'?'/':`/${item.toLowerCase()}`} key={item}>{item}</NavLink>)}
             <NavLink className="nav-contact" to="/contact">Let’s talk <Arrow diagonal/></NavLink>
           </div>
-        <Controls/></nav>
+        <Controls motion={motion}/></nav>
       </header>
 
       <main id="main-content" tabIndex={-1} key={route} className={route==='/'?'home-route':'inner-route'}>
-        {route === '/' && <MidnightBanner/>}
+        {route === '/' && <MidnightBanner reduced={motion.reduced}/>}
         {route === '/' && (<section className="hero wrap" id="home">
           <div className="hero-content">
             <div className="available"><i/> OPEN TO REMOTE ROLES & FREELANCE WORK</div><Clock/>
@@ -126,7 +137,7 @@ function App() {
           <div className="wrap"><div className="section-label"><span>02 / SELECTED WORK</span><span className="muted-label">A FEW THINGS I'VE BUILT</span></div>
             <div className="section-heading"><div><h2>Selected <em>work.</em></h2><p>Hands-on work across AI, full-stack software and embedded systems.</p></div><span className="project-count">( {String(projects.length).padStart(2, '0')} PROJECTS )</span></div>
             <div className="filters" role="group" aria-label="Project filters">{['All work', 'AI / ML', 'Full-Stack', 'Systems'].map(f => <button key={f} className={f===filter?'active':''} aria-pressed={f===filter} onClick={()=>setFilter(f)}>{f}</button>)}</div>
-            <div className="project-grid">{visible.map(p => <article className="project-card" key={p.id} onPointerMove={tilt} onPointerLeave={e=>e.currentTarget.style.transform=""}>
+            <div className="project-grid">{visible.map(p => <article className="project-card" key={p.id} onPointerMove={motion.reduced?undefined:tilt} onPointerLeave={e=>e.currentTarget.style.transform=""}>
               {p.id==='01'?<Preview/>:<div className={`art ${p.artwork}`}><div className="art-grid"/><div className="art-ring ring-a"/><div className="art-ring ring-b"/><span className="art-symbol">{p.mark}</span><div className="art-caption">{p.tag}</div><span className="art-index">/{p.id}</span></div>}
               <div className="project-info"><div className="project-top"><span>{p.tag}</span><span>{p.id} / {String(projects.length).padStart(2, '0')}</span></div><h3>{p.title}</h3><div className="subtitle">{p.subtitle}</div><p>{p.description}</p><div className="project-skills">{p.skills.map(s=><Chip key={s}>{s}</Chip>)}</div><Link className="project-link" to={"/projects/"+slug(p)}>View project <Arrow/></Link></div>
             </article>)}</div>
@@ -143,7 +154,7 @@ function App() {
           </div>
         </div></section>)}
 
-        {route === '/contact' && (<section className="section contact-section wrap" id="contact"><div className="contact-panel"><div className="contact-grid"/><div className="contact-top"><span className="section-label">05 / LET’S CONNECT</span><span className="contact-star">✳</span></div><div className="contact-body"><h2>Have an idea?<br/><em>Let’s build it.</em></h2><p>Available for paid freelance projects, remote software roles and AI/ML internships. Have a project in mind? Get in touch.</p><div className="contact-actions"><a href={`mailto:${EMAIL}`} className="btn btn-light">Say hello <Arrow diagonal/></a><button className="btn btn-contact-outline" onClick={copyEmail}>{copied ? 'Email copied ✓' : 'Copy email'} <span aria-hidden="true">⧉</span></button></div></div></div>
+        {route === '/contact' && (<section className="section contact-section wrap" id="contact"><div className="contact-panel"><div className="contact-grid"/><div className="contact-top"><span className="section-label">05 / LET’S CONNECT</span><span className="contact-star">✳</span></div><div className="contact-body"><h2>Have an idea?<br/><em>Let’s build it.</em></h2><p>Available for paid freelance projects, remote software roles and AI/ML internships. Have a project in mind? Get in touch.</p><div className="contact-actions"><a href={`mailto:${EMAIL}`} className="btn btn-light">Say hello <Arrow diagonal/></a><button className="btn btn-contact-outline" onClick={copyEmail}>{copied ? 'Email copied ✓' : 'Copy email'} <span aria-hidden="true">⧉</span></button><span className="copy-feedback" role="status">{copied?"Email copied to clipboard.":""}</span></div></div></div>
         </section>)}
       {route === '/' && <section className="section wrap selected-home"><div className="section-label">SELECTED PROJECTS / 01—03</div><div className="section-heading"><div><h2>What I’m building<span>.</span></h2><p>Applied AI, automation and practical software.</p></div><Link to="/projects" className="project-link">All projects <Arrow/></Link></div><div className="editorial-projects">{projects.slice(0,3).map((p,i)=><Link className={'editorial-project project-'+p.artwork} key={p.id} to={'/projects/'+slug(p)}><div className="editorial-project-art">{i===0?<img src="/documind/scanner.webp" alt="DocuMind Android scanner interface" loading="lazy"/>:<span className="project-monogram" aria-hidden="true">{p.mark}</span>}<span className="project-art-label">{i===0?'ANDROID PROTOTYPE':'IN DEVELOPMENT'}</span></div><div className="editorial-project-body"><div className="project-top"><span>{p.tag}</span><span>{p.id}</span></div><h3>{p.title}<Arrow diagonal/></h3><p>{p.subtitle}</p><div className="project-skills">{p.skills.slice(0,3).map(skill=><Chip key={skill}>{skill}</Chip>)}</div></div></Link>)}</div></section>}{route === '/' && <Dashboard/>}
         {detail?.id==='01' && <DocuMindShowcase/>}

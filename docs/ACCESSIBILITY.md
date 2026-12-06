@@ -1,0 +1,7 @@
+# Accessibility checkpoint
+
+The header includes a persistent reduced-motion toggle. The operating system's preference always takes precedence; a manual reduce preference is stored locally when possible. Reduced mode unmounts decorative background and banner WebGL, stops route sweeps, disables project tilt and hides moving companions, retaining static theme artwork. Audio remains opt-in and functional experiments remain available. The toggle does not globally disable the simulation engines.
+
+Keyboard changes: skip link explicitly focuses main content; route navigation focuses the new main landmark; mobile navigation identifies its controlled region and closes with Escape. The command palette has a named dialog and labeled search field, no-results feedback and guarded open/close. The terminal now uses Ctrl+Space for completion rather than trapping Tab. Focus outlines are theme-aware, including forced-colors support. The light-theme breathing button is visible.
+
+Manual acceptance: both themes at desktop/mobile widths; Tab/Shift+Tab, skip link, mobile menu Escape, palette Ctrl+K and terminal Ctrl+backtick, terminal completion and exit, route focus, dialogs, reduced motion system changes and manual persistence, contrast and zoom (200%), screen reader announcements. Verify all interactive laboratory experiments separately. Two preference-policy tests are included in npm run check. No WCAG conformance claim is made: browser, assistive technology, contrast and touch-target audits remain required.

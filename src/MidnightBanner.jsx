@@ -1,20 +1,20 @@
 import ThunderScene from './ThunderScene.jsx';
 import React,{useRef,useState,useEffect} from 'react';
 import './midnight-banner.css';
-export default function MidnightBanner(){
+export default function MidnightBanner({reduced=false}){
  const [active,setActive]=useState(false);
  const timer=useRef(null), last=useRef(-Infinity);
  useEffect(()=>()=>clearTimeout(timer.current),[]);
  function breathe(){
-  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches || performance.now()-last.current<5000)return;
+  if(reduced||window.matchMedia('(prefers-reduced-motion: reduce)').matches || performance.now()-last.current<5000)return;
   last.current=performance.now();setActive(true);
   timer.current=setTimeout(()=>setActive(false),2200);
  }
- return <div className="wrap midnight-banner breathing-banner" data-active={active} onPointerEnter={breathe}>
+ return <div className="wrap midnight-banner breathing-banner" data-active={active&&!reduced} onPointerEnter={breathe}>
  <div className="zenitsu-art" aria-hidden="true"/>
- <ThunderScene active={active}/>
+ {!reduced&&<ThunderScene active={active}/>}
  <div className="giyu-art" aria-hidden="true"/>
- <ThunderScene active={active} water/>
+ {!reduced&&<ThunderScene active={active} water/>}
  <svg className="breathing-art" viewBox="0 0 1000 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
  <defs>
  <linearGradient id="breathSky" x2="0" y2="1"><stop stopColor="var(--breath-sky)"/><stop offset="1" stopColor="var(--breath-ground)"/></linearGradient>
@@ -49,6 +49,6 @@ export default function MidnightBanner(){
  </g>
  <rect width="1000" height="280" filter="url(#breathGrain)" opacity=".065" pointerEvents="none"/>
  </svg>
- <button className="breath-trigger" type="button" onClick={breathe} aria-label="Activate banner breathing effect"><span className="breath-dark-label">Thunder</span><span className="breath-light-label">Water</span> · Breathing</button>
+ <button className="breath-trigger" type="button" disabled={reduced} onClick={breathe} aria-label="Activate banner breathing effect"><span className="breath-dark-label">Thunder</span><span className="breath-light-label">Water</span> · Breathing</button>
  </div>;
 }
