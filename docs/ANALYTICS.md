@@ -1,0 +1,9 @@
+# Portfolio analytics
+
+The dashboard reads aggregate page views from the included Node server at /api/visits?range=7|30|90. It is not a unique visitor counter. Daily totals use UTC and include the current partial day. The prior comparison is the immediately preceding equal-length interval. No previous views means no percentage baseline.
+
+Storage: visits.json by default; override ANALYTICS_FILE with a persistent writable path. Existing date-to-count files are read as legacy totals with unknown page attribution, and converted to v2 on the next successful write. Back up the file before deployment. Writes are serialized and atomically renamed; run a single Node process per storage file. Corrupt files disable analytics rather than overwriting history. Do not commit the file. Static-only deployments cannot serve the API.
+
+Tracking stores bounded predefined page labels, never raw paths, query strings, cookies, visitor IDs or IP addresses. The same file can contain development and production traffic if shared. For separate environments set ANALYTICS_FILE to distinct persistent files outside the public build. Bots and fabricated requests may affect counts: basic request validation and a global 240-post/minute limit are not bot detection. Reverse proxy/host logs are independent from this module.
+
+Verification: npm run check; open /analytics in both themes, switch date ranges, navigate between pages, refresh and check page counts. Test an empty isolated file and a legacy fixture; verify persisted counts after restart. The dashboard includes accessible daily data and an explicit unavailable state.
