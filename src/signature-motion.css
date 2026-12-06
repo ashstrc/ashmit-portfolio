@@ -17,12 +17,12 @@
 @keyframes signature-water{0%{opacity:0;transform:translateX(-110%) rotate(-12deg)}24%{opacity:.65}65%{opacity:.4}100%{opacity:0;transform:translateX(110%) rotate(-12deg)}}
 .signature-progress{position:fixed;top:0;left:0;width:100%;height:2px;z-index:91;pointer-events:none;background:var(--element-accent,var(--accent));transform:scaleX(var(--signature-progress,0));transform-origin:left center;opacity:.85}
 .signature-reveal{transition:opacity .48s cubic-bezier(.2,.7,.3,1),translate .48s cubic-bezier(.2,.7,.3,1)}
-.signature-pending{opacity:0;translate:0 14px}
+.signature-pending{opacity:.72;translate:0 10px}
 .signature-pending:focus-within{opacity:1;translate:none}
 .hero-content>.eyebrow,.hero-content>.editorial-name,.hero-content>.editorial-role,.hero-content>.hero-text,.hero-content>.hero-actions{animation:signature-type .52s cubic-bezier(.2,.75,.25,1) both}
 .hero-content>.editorial-name{animation-delay:45ms}.hero-content>.editorial-role{animation-delay:85ms}.hero-content>.hero-text{animation-delay:125ms}.hero-content>.hero-actions{animation-delay:165ms}
 @keyframes signature-type{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
 @media(hover:hover) and (pointer:fine){.hero-actions .btn,.profile-actions .btn,.profile-cinema-links a,.profile-closing .btn,.detail-actions .btn,.contact-actions .btn{transition:background .18s,color .18s,border-color .18s,translate .2s cubic-bezier(.2,.75,.25,1)}.hero-actions .btn:hover,.profile-actions .btn:hover,.profile-cinema-links a:hover,.profile-closing .btn:hover,.detail-actions .btn:hover,.contact-actions .btn:hover{translate:0 -2px}.journal-home-link>span:last-child,.project-link>span:last-child{display:inline-block;transition:translate .2s ease}.journal-home-link:hover>span:last-child,.project-link:hover>span:last-child{translate:3px -2px}}
 .hero-actions .btn:active,.profile-cinema-links a:active,.detail-actions .btn:active,.contact-actions .btn:active{translate:0 1px}
-@media(max-width:700px){.signature-pending{translate:0 8px}.signature-transition[data-element=thunder] i{box-shadow:none}.signature-transition[data-element=water] i{height:25%}}
+@media(max-width:700px){.signature-pending{translate:0 6px}.signature-transition[data-element=thunder] i{box-shadow:none}.signature-transition[data-element=water] i{height:25%}}
 @media(prefers-reduced-motion:reduce){.signature-transition,.signature-progress{display:none!important}.signature-pending{opacity:1!important;translate:none!important}.signature-reveal{transition:none!important}.hero-content>*{animation:none!important}}
