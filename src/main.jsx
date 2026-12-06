@@ -1,3 +1,4 @@
+import RyokuRadio from './RyokuRadio.jsx';
 import Companions from './Companions.jsx';
 import MidnightBanner from './MidnightBanner.jsx';
 import React, { useState, useEffect } from 'react';
@@ -89,7 +90,7 @@ function App() {
   return (
     <>
       
-      <Atmosphere/><Companions/><Tracking/><header className="site-header">
+      <Atmosphere/><Companions/><Tracking/><RyokuRadio/><header className="site-header">
         <nav className="nav wrap" aria-label="Main navigation">
           <Link className="logo" to="/">AK<span>.</span><span className="logo-note"> / portfolio</span></Link>
           <button className="menu-toggle" aria-label="Toggle menu" aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? '✕' : '☰'}</button>
