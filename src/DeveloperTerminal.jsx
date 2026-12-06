@@ -3,7 +3,7 @@ import {entries} from './journal-data.js';
 import React,{useEffect,useRef,useState} from 'react';
 import {useNavigate} from 'react-router-dom';
 import './terminal.css';
-const routes={home:'/',about:'/about',projects:'/projects',skills:'/skills',experience:'/experience',resume:'/resume',certifications:'/certifications',analytics:'/analytics',journal:'/journal',lab:'/lab',pathfinding:'/lab/pathfinding',neural:'/lab/neural',physics:'/lab/physics',semantic:'/lab/semantic',shader:'/lab/shader',guestbook:'/guestbook',contact:'/contact',documind:'/projects/documind-ai',kardo:'/projects/kardo',poxy:'/projects/poxy'};
+const routes={home:'/',about:'/about',projects:'/projects',skills:'/skills',experience:'/experience',resume:'/resume',certifications:'/certifications',analytics:'/analytics',journal:'/journal',lab:'/lab',pathfinding:'/lab/pathfinding',neural:'/lab/neural',physics:'/lab/physics',semantic:'/lab/semantic',shader:'/lab/shader',crypto:'/lab/crypto',guestbook:'/guestbook',contact:'/contact',documind:'/projects/documind-ai',kardo:'/projects/kardo',poxy:'/projects/poxy'};
 const commands=['help','whoami','neofetch','ls','cd','open','projects','skills','pwd','date','theme','summon','clear','history','echo','exit','music','journal','guestbook','discoveries','lab','sudo'];
 const welcome='AK / RYOKU SHELL v1.0\nAn interactive portfolio, not a system shell.\nType help to discover available commands.';
 const logo=['       /\\','      /  \\','     /\\   \\','    /      \\','   /   ,,   \\','  /   |  |  -\\',' /_-\'\'    \'\'-_\\'].join('\n');
@@ -15,7 +15,7 @@ useEffect(()=>{if(scroll.current)scroll.current.scrollTop=scroll.current.scrollH
 function add(text,kind='output'){setLines(old=>[...old,{kind,text}].slice(-180));}
 function go(name){const path=routes[name?.replace(/^\//,'')||'home'];if(!path){add('Unknown destination. Use ls to list pages.','error');return;}nav(path);onClose();}
 function run(raw){const cmd=raw.trim();if(!cmd)return;history.current.push(cmd);cursor.current=history.current.length;draft.current='';add('visitor@ryoku:~ $ '+cmd,'command');const [name,...args]=cmd.split(/\s+/);const arg=args.join(' ');switch(name.toLowerCase()){
-case 'help':add('DISCOVER\n  whoami     Developer profile\n  neofetch   Portfolio system information\n  projects   Featured work\n  skills     Technical toolkit\n  journal [latest]  Engineering archive\n  discoveries  Visitor collection\n  lab [pathfinding|neural|physics|semantic|shader]  Engineering experiments\nNAVIGATE\n  ls         List portfolio pages\n  cd NAME    Open a page\n  open NAME  Same as cd\nCUSTOMIZE\n  theme dark | light | toggle\n  summon kuro | kitsune | dev | all | none\n  music play | pause | next | open\nSHELL\n  history, clear, echo, pwd, date, exit\n  ↑ ↓ command history · Tab completion');break;
+case 'help':add('DISCOVER\n  whoami     Developer profile\n  neofetch   Portfolio system information\n  projects   Featured work\n  skills     Technical toolkit\n  journal [latest]  Engineering archive\n  discoveries  Visitor collection\n  lab [pathfinding|neural|physics|semantic|shader|crypto]  Engineering experiments\nNAVIGATE\n  ls         List portfolio pages\n  cd NAME    Open a page\n  open NAME  Same as cd\nCUSTOMIZE\n  theme dark | light | toggle\n  summon kuro | kitsune | dev | all | none\n  music play | pause | next | open\nSHELL\n  history, clear, echo, pwd, date, exit\n  ↑ ↓ command history · Tab completion');break;
 case 'whoami':add('Ashmit Kumar\nSoftware Developer / AI Engineer\nApplied AI, automation, privacy-first software and full-stack engineering.');break;
 case 'neofetch':add(logo+'\n\nvisitor@ryoku\n------------------\nEnvironment: AK Portfolio\nShell: Ryoku Web Shell\nUI: React / Vite\nGraphics: WebGL / GLSL\nTheme: '+(document.documentElement.dataset.theme||'dark')+'\nHost: Browser sandbox');break;
 case 'ls':add(Object.keys(routes).join('   '));break;
@@ -33,7 +33,7 @@ case 'exit':onClose();break;
 case 'music':if(['play','pause','next','prev','open','close','toggle'].includes(arg)){window.dispatchEvent(new CustomEvent('portfolio:music',{detail:arg}));add('Radio command sent: '+arg);if(arg==='open')onClose();}else add('Usage: music play | pause | next | prev | open | close | toggle');break;
 case 'discoveries':nav('/discoveries');onClose();break;
 case 'sanctuary':nav('/sanctuary');onClose();break;
-case 'lab':go(['pathfinding','neural','physics','semantic','shader'].includes(arg)?arg:'lab');break;
+case 'lab':go(['pathfinding','neural','physics','semantic','shader','crypto'].includes(arg)?arg:'lab');break;
 case 'guestbook':go('guestbook');break;
 case 'journal':if(!arg||arg==='latest'){nav(arg==='latest'?'/journal/'+entries[0].id:'/journal');onClose();}else add('Usage: journal | journal latest');break;
 case 'sudo':unlock('kuro');add('Permission denied. Kuro is the only root user.','error');break;
