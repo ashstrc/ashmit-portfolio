@@ -31,13 +31,10 @@ const music=radioSignal.playing&&!reduced.matches;
 const kuro=pos.find(p=>p.kind==='kuro');
 const gathering=t-last>2800;
 const quietGroup=gathering&&!!kuro&&t-Math.max(last,actions.current.kuro||0)>(quiet?4500:traits.kuro.sleep);
-// Prefer the empty right gutter; on narrow screens use a bottom dock.
-const content=document.querySelector('main .wrap');
-const bounds=content?.getBoundingClientRect();
-const gutter=bounds?innerWidth-bounds.right:0;
-const vertical=!mobile&&gutter>=100;
-const dockX=vertical?Math.min(innerWidth-45,bounds.right+gutter*.5):innerWidth-43;
-const dockY=vertical?Math.max(110,Math.min(innerHeight-250,innerHeight*.42)):innerHeight-125;
+// Keep the group near the pointer, reserving room for every companion.
+const spacing=78, groupWidth=(pos.length-1)*spacing;
+const anchorX=clamp(target.x-65-groupWidth/2,35,Math.max(35,innerWidth-35-groupWidth));
+const anchorY=clamp(target.y+(target.y>innerHeight-150?-65:55),75,Math.max(75,innerHeight-85));
 pos.forEach((p,i)=>{
 const el=nodes.current[i],tr=traits[p.kind];if(!el)return;
 const idle=t-Math.max(last,actions.current[p.kind]||0),react=t-(actions.current[p.kind]||-10000)<900;
@@ -48,13 +45,9 @@ let x=mobile?innerWidth-43-i*65:target.x-64-i*55;
 let y=mobile?innerHeight-110:target.y+45+i*22;
 if(!mobile&&!gathering&&p.kind==='kitsune'&&idle>1200&&!resting){x+=Math.sin(t*.0015)*34;y+=Math.cos(t*.0015)*18;}
 if(!mobile&&p.kind==='dev'){x-=18;y+=12;}
-if(gathering||mobile){
-x=vertical?dockX:dockX-i*78;
-y=vertical?dockY+i*98:dockY;
-}
-// Followers occupy separate slots, including while tracking a stationary cursor.
-else if(choice==='all'){x=target.x-70-i*82;y=target.y+48+i*12;
-if(x<35){x=target.x+65+i*82;}if(x>innerWidth-35){x=innerWidth-35-i*78;}
+if(mobile){x=innerWidth-43-i*78;y=innerHeight-125;}
+else if(gathering||choice==='all'){
+x=anchorX+i*spacing;y=anchorY;
 }
 if(mobile&&innerWidth<360)x-=5;
 x=clamp(x,35,Math.max(35,innerWidth-35));y=clamp(y,48,Math.max(48,innerHeight-75));
