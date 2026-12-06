@@ -46,3 +46,14 @@
 @keyframes pet-greet{0%,100%{transform:translateY(0)}35%{transform:translateY(-10px) rotate(-5deg)}65%{transform:translateY(-4px) rotate(4deg)}}
 @media(pointer:coarse),(prefers-reduced-motion:reduce){.pet-layer,.pet-settings{display:block}.pet-settings{right:12px;bottom:12px}.pet-touch{clip-path:inset(25% 5% 5% 5% round 12px)}.pet-dialogue{left:auto;right:0;transform:none}.pet-menu{bottom:50px}}
 @media(prefers-reduced-motion:reduce){.pet-touch,.pet-rest-art,.pet i,.pet-idle-mark,.rest-tail,.rest-flame,.rest-code{animation:none!important;transition:none!important}}
+
+/* Keep the artwork on a single animation layer during greetings. */
+.pet .pet-touch{clip-path:none;overflow:visible;background:transparent!important;box-shadow:none;appearance:none;-webkit-tap-highlight-color:transparent}
+.pet[data-react=true] .pet-touch{animation:pet-greet .6s ease-out both}
+.pet[data-running=false][data-react=true] .pet-touch i{animation:none;transform:none;filter:none;opacity:1;background-position:0 0}
+.pet[data-running=true][data-react=true] .pet-touch i{animation:pet-run 1.2s steps(8) infinite;transform:none;filter:none}
+.pet[data-react=true] .pet-rest-art{transition:none;opacity:0}
+.pet[data-react=true] .pet-touch i{transition:none}
+.pet .pet-dialogue{transform:translateX(-50%)}
+.pet[data-facing="-1"] .pet-dialogue{transform:translateX(-50%) scaleX(-1)}
+@media(prefers-reduced-motion:reduce){.pet[data-react=true] .pet-touch,.pet[data-react=true] .pet-touch i{animation:none!important}}
