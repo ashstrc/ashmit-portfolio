@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- Added TraceForce v1.0.0 as a released flagship, with a dedicated engineering case study, homepage card, catalogue filters, command palette and SEO route. Release and CI evidence are linked; no live hosted service is claimed.
+
 ## 4.8.0 — Midnight Aurora: Engineering Archive (2026-12-07)
 - Project Explorer with URL-backed search, category and maturity filtering, sorting, and curated flagship case studies.
 - Seven technical case studies: DocuMind-AI, Midnight Aurora, Amrutam, DukaanOS, Applied AI Collection, POXY and Rakshak-IFF; eight catalogue entries including KarDO.

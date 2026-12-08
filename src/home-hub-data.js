@@ -11,6 +11,7 @@ export function recentActivity(groups,limit=5){
   return [...new Map(groups.flat().map(event=>[event.id,event])).values()].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,limit);
 }
 export const building=[
+  {name:'TraceForce',label:'V1.0.0 RELEASED',note:'Local-first AI developer infrastructure; tracing, replay, evaluations and recovery.',route:'/projects/traceforce'},
   {name:'Midnight Aurora',label:'ACTIVE DEVELOPMENT',note:'V4.7 accepted checkpoint; engineering showcases and V5.0 preparation.',route:'/projects/midnight-aurora',active:true},
   {name:'DocuMind-AI',label:'TESTING / PRE-RELEASE',note:'Local-first document intelligence across Python, browser and Android prototypes.',route:'/projects/documind-ai'},
   {name:'KarDO',label:'DEVELOPMENT PAUSED',note:'Conversational automation prototype.',route:'/projects/kardo'},
