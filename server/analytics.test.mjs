@@ -10,7 +10,7 @@ test('legacy counts are retained without inventing page attribution',()=>{
   assert.equal(report.total,5);assert.equal(report.previousTotal,2);assert.equal(report.allTime,7);assert.equal(report.unattributed,5);assert.deepEqual(report.pages,[]);
 });
 test('only bounded route labels are collected, without queries or hidden paths',()=>{
-  assert.equal(pageLabel('/'),'Home');assert.equal(pageLabel('/projects/documind-ai'),'DocuMind-AI');assert.equal(pageLabel('/journal/custom-slug'),'Journal entry');assert.equal(pageLabel('/sanctuary'),null);assert.equal(pageLabel('/contact?email=secret'),null);assert.equal(pageLabel('/arbitrary-personal-data'),null);
+  assert.equal(pageLabel('/'),'Home');assert.equal(pageLabel('/projects/documind-ai'),'DocuMind-AI');assert.equal(pageLabel('/projects/traceforce'),'TraceForce');assert.equal(pageLabel('/journal/custom-slug'),'Journal entry');assert.equal(pageLabel('/sanctuary'),null);assert.equal(pageLabel('/contact?email=secret'),null);assert.equal(pageLabel('/arbitrary-personal-data'),null);
 });
 test('concurrent writes persist totals and attribution across restart',async()=>{
   const dir=await fs.mkdtemp(path.join(os.tmpdir(),'aurora-analytics-'));const file=path.join(dir,'visits.json');
