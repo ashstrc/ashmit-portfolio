@@ -31,6 +31,8 @@ jobs:
           cache-dependency-path: source/package-lock.json
       - name: Test and build static edition
         working-directory: source
+        env:
+          VITE_ANALYTICS_ORIGIN: ${{ vars.VITE_ANALYTICS_ORIGIN }}
         run: |
           git rev-parse HEAD
           npm ci

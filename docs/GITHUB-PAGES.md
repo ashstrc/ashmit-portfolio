@@ -4,7 +4,7 @@ Source stays in `ashstrc/ashmit-portfolio`. The separate public user-site reposi
 
 ## Local checks
 
-Run `npm ci && npm run check && npm run build:pages`. Use `npm run preview` to inspect the Pages build, including direct `/projects/traceforce/`, resume, analytics and guestbook routes. The Pages build explicitly disables analytics requests and guestbook forms and explains why; the normal build and Node backend are preserved. Do not use the production SITE_URL for unrelated preview builds. Review the already-public resume and credential assets before publication.
+Run `npm ci && npm run check && npm run build:pages`. Use `npm run preview` to inspect the Pages build, including direct `/projects/traceforce/`, resume, analytics and guestbook routes. The Pages build disables analytics requests unless an optional public analytics Worker origin is configured, and disables guestbook forms; the normal build and Node backend are preserved. Do not use the production SITE_URL for unrelated preview builds. Review the already-public resume and credential assets before publication.
 
 ## One-time activation
 
@@ -15,3 +15,5 @@ The workflow also runs manually and twice hourly (at minutes 17 and 47 UTC) to p
 ## Live acceptance
 
 Confirm the workflow succeeds and the environment URL is https://ashstrc.github.io/. Check homepage, projects, direct TraceForce route and refresh, both themes, mobile layout, resume and certificates, labs, developer terminal, analytics/guestbook static notices, robots.txt and sitemap.xml. Verify unknown routes show 404. The site does not run Node or store shared data. GitHub activity is still fetched from the public GitHub API subject to its limits. Persistent analytics and moderated guestbook remain available in the original Node deployment, not on Pages. No claim of live deployment until the workflow and public URLs are verified.
+
+To enable live public analytics without moving the site, see [Cloudflare Worker setup](PUBLIC-ANALYTICS.md). Guestbook still requires a separate backend.

@@ -6,3 +6,6 @@ dist/
 server/data/
 
 /visits.json
+
+worker/wrangler.local.toml
+.wrangler/

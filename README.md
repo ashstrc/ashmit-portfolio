@@ -35,7 +35,7 @@ Open http://localhost:4173. Stop the server with Ctrl+C. The Node server serves 
 
 ## GitHub Pages (static public site)
 
-The intended free public URL is `https://ashstrc.github.io/`. Keep this repository as the source. A separate public `ashstrc.github.io` repository runs the workflow in `deploy/pages.yml`, builds the public source `main`, runs tests, and deploys only the verified static output. See [one-time setup and verification](docs/GITHUB-PAGES.md). The Pages build keeps the frontend routes and browser features; analytics and guestbook explicitly explain the missing persistent backend without sending API requests. The normal Node build remains unchanged.
+The intended free public URL is `https://ashstrc.github.io/`. Keep this repository as the source. A separate public `ashstrc.github.io` repository runs the workflow in `deploy/pages.yml`, builds the public source `main`, runs tests, and deploys only the verified static output. See [one-time setup and verification](docs/GITHUB-PAGES.md). The Pages build keeps the frontend routes and browser features; an optional Cloudflare Worker + D1 enables public aggregate analytics, otherwise analytics and guestbook show explicit unavailable notices. The normal Node build remains unchanged.
 
 ## Deployment and privacy
 

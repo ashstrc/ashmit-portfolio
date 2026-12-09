@@ -1,51 +1,9 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-const fixedPages=new Map([['/','Home'],['/about','About'],['/projects','Projects'],['/skills','Skills'],['/experience','Experience'],['/contact','Contact'],['/resume','Resume'],['/certifications','Certifications'],['/analytics','Analytics'],['/lab','Engineering laboratory'],['/journal','Developer journal'],['/evolution','Portfolio evolution'],['/guestbook','Guestbook'],['/discoveries','Discoveries']]);
-const projectPages=new Map([['traceforce','TraceForce'],['applied-ai-collection','Applied AI Collection'],['dukaanos','DukaanOS'],['amrutam','Amrutam'],['midnight-aurora','Midnight Aurora'],['documind-ai','DocuMind-AI'],['kardo','KarDO'],['poxy','POXY'],['medical-qa-chatbot','Medical QA chatbot'],['aegis','Aegis'],['rakshak','Rakshak'],['rakshak-iff','Rakshak']]);
-const labels=new Set([...fixedPages.values(),...projectPages.values(),'Project detail','Lab experiment','Journal entry']);
-const ranges=new Set([7,30,90]);
-const validDay=s=>/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString().slice(0,10)===s;
-const validCount=n=>Number.isSafeInteger(n)&&n>=0;
-export function pageLabel(route){
-  if(typeof route!=='string'||route.length>160||route.includes('?')||route.includes('#'))return null;
-  if(['/projects/silentsos-aegis','/projects/aegis'].includes(route))return null;
-  if(fixedPages.has(route))return fixedPages.get(route);
-  if(/^\/projects\/[a-z0-9-]+$/.test(route))return projectPages.get(route.split('/')[2])||'Project detail';
-  if(/^\/lab\/[a-z0-9-]+$/.test(route))return 'Lab experiment';
-  if(/^\/journal\/[a-z0-9-]+$/.test(route))return 'Journal entry';
-  return null;
-}
-export function normalize(raw){
-  if(!raw||typeof raw!=='object'||Array.isArray(raw))throw Error('Invalid analytics file');
-  const days={};
-  if(raw.version===2){
-    if(!raw.days||typeof raw.days!=='object'||Array.isArray(raw.days))throw Error('Invalid analytics days');
-    for(const [date,row] of Object.entries(raw.days)){
-      if(!validDay(date)||!row||!validCount(row.total)||!row.pages||typeof row.pages!=='object'||Array.isArray(row.pages))throw Error('Invalid analytics row');
-      const pages={};let sum=0;
-      for(const [label,count] of Object.entries(row.pages)){if(!labels.has(label)||!validCount(count))throw Error('Invalid analytics page');pages[label]=count;sum+=count}
-      if(sum>row.total)throw Error('Page counts exceed total');
-      days[date]={total:row.total,pages};
-    }
-  }else{
-    for(const [date,total] of Object.entries(raw)){if(!validDay(date)||!validCount(total))throw Error('Invalid legacy analytics file');days[date]={total,pages:{}}}
-  }
-  return {version:2,days};
-}
-export function summarize(state,range=30,now=new Date()){
-  if(!ranges.has(range))throw Error('Unsupported analytics range');
-  const end=new Date(now);end.setUTCHours(0,0,0,0);
-  const dates=Array.from({length:range*2},(_,i)=>new Date(+end-(range*2-1-i)*86400000).toISOString().slice(0,10));
-  const previousTotal=dates.slice(0,range).reduce((sum,date)=>sum+(state.days[date]?.total||0),0);
-  const pages={};let attributed=0;
-  const days=dates.slice(range).map(date=>{
-    const row=state.days[date];if(row)for(const [label,count] of Object.entries(row.pages)){pages[label]=(pages[label]||0)+count;attributed+=count}
-    return {date,count:row?.total||0};
-  });
-  const total=days.reduce((sum,d)=>sum+d.count,0);
-  return {range,days,total,previousTotal,attributed,unattributed:total-attributed,activeDays:days.filter(d=>d.count>0).length,allTime:Object.values(state.days).reduce((sum,row)=>sum+row.total,0),pages:Object.entries(pages).map(([page,count])=>({page,count})).filter(x=>x.count>0).sort((a,b)=>b.count-a.count||a.page.localeCompare(b.page))};
-}
+import {labels,ranges,pageLabel,normalize,summarize} from '../shared/analytics.mjs';
+export {pageLabel,normalize,summarize} from '../shared/analytics.mjs';
+
 export async function openAnalytics(file){
   let state;
   try{state=normalize(JSON.parse(await fs.readFile(file,'utf8')))}catch(e){if(e.code!=='ENOENT')throw e;state={version:2,days:{}}}
