@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Prepared optional Cloudflare Worker + D1 public page-view analytics using the existing dashboard, bounded aggregate counters, and a configurable public endpoint. Local Node analytics remains independent.
 - Added a GitHub Pages build profile, static service notices, verified route shells, and a separate-repository scheduled deployment workflow template. The existing Node deployment remains supported.
 - Added TraceForce v1.0.0 as a released flagship, with a dedicated engineering case study, homepage card, catalogue filters, command palette and SEO route. Release and CI evidence are linked; no live hosted service is claimed.
 
