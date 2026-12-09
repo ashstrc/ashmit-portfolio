@@ -29,6 +29,7 @@ export const projects = [
   {id:'07',title:'Midnight Aurora',subtitle:'Cinematic portfolio and interactive engineering platform',tag:'WEB / ENGINEERING',category:'Full-Stack',description:'A React and WebGL portfolio featuring six live engineering experiments, local preferences, a Node analytics and guestbook backend, and a documented V4.7 acceptance checkpoint.',skills:['React','WebGL','Node.js','Vite'],artwork:'aurora-case-card',mark:'AK.',link:'https://github.com/ashstrc/ashmit-portfolio',button:'View on GitHub'},
   {id:'08',title:'Amrutam',subtitle:'Transactional healthcare appointment API',tag:'BACKEND / HEALTHCARE',category:'Full-Stack',description:'A healthcare engineering demonstration with role-based access, transactional booking, clinical-record boundaries and simulated billing. Backend release candidate awaiting final acceptance.',skills:['Node.js','Express','PostgreSQL','Prisma'],artwork:'amrutam-case-card',mark:'A',link:'https://github.com/ashstrc/amrutam-healthcare-backend',button:'Public backend'},
   {id:'09',title:'DukaanOS',subtitle:'Persistent retail management system',tag:'FULL-STACK / RETAIL',category:'Full-Stack',description:'A retail management MVP with persistent inventory, customers, orders and reporting, shop isolation and transactional stock reservations. Release candidate under review; private source.',skills:['Next.js','Express','MongoDB','TypeScript'],artwork:'dukaan-case-card',mark:'D',link:null,button:'Private project'},
+  {id:'10',title:'TraceForce',subtitle:'Local-first AI execution observability and evaluation',tag:'AI / DEVELOPER INFRASTRUCTURE',category:'AI / ML',description:'Apache-2.0 developer infrastructure with nested execution traces, bounded synthetic replay, durable jobs, versioned evaluations and verified PostgreSQL recovery. v1.0.0 released for local single-operator use.',skills:['Python','FastAPI','PostgreSQL','Redis','React','TypeScript','Docker','Ollama'],artwork:'traceforce',mark:'TF',link:'https://github.com/ashstrc/TraceForce',button:'View on GitHub'},
 ];
 
 projects.sort((a,b)=>a.id.localeCompare(b.id));
@@ -37,6 +38,7 @@ projects.sort((a,b)=>a.id.localeCompare(b.id));
 export const slug = p => p.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '');
 export const categories=['AI / ML','Full-Stack','Systems'];
 export const maturityLabels={
+ 'released':'Released',
  'checkpoint':'Accepted checkpoint',
  'candidate':'Release candidate',
  'testing':'Testing / pre-release',
@@ -47,14 +49,15 @@ export const maturityLabels={
  'internship':'Internship implementation'
 };
 const meta={
- '01':{status:'testing',featured:1,showcase:true,source:'Public source'},
+ '10':{status:'released',featured:1,showcase:true,source:'Public source'},
+ '01':{status:'testing',featured:2,showcase:true,source:'Public source'},
  '02':{status:'paused',source:'Not linked'},
- '03':{status:'academic',featured:6,showcase:true,source:'Not linked'},
- '04':{status:'internship',featured:5,showcase:true,source:'Public source'},
+ '03':{status:'academic',featured:7,showcase:true,source:'Not linked'},
+ '04':{status:'internship',featured:6,showcase:true,source:'Public source'},
  '06':{status:'research',showcase:true,source:'Not linked'},
- '07':{status:'checkpoint',featured:2,showcase:true,source:'Public source'},
- '08':{status:'candidate',featured:3,showcase:true,source:'Public backend'},
- '09':{status:'candidate',featured:4,showcase:true,source:'Private source'}
+ '07':{status:'checkpoint',featured:3,showcase:true,source:'Public source'},
+ '08':{status:'candidate',featured:4,showcase:true,source:'Public backend'},
+ '09':{status:'candidate',featured:5,showcase:true,source:'Private source'}
 };
 export const catalogue=projects.map(p=>({...p,...meta[p.id],path:'/projects/'+slug(p)}));
 export const featuredProjects=catalogue.filter(p=>p.featured).sort((a,b)=>a.featured-b.featured);

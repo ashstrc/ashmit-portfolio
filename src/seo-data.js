@@ -24,6 +24,7 @@ export const pages={
   '/guestbook':page('Guestbook','Leave a moderated message in the portfolio guestbook.',{index:false}),
   '/discoveries':page('Discoveries','Explore your local portfolio discoveries.',{index:false}),
   '/sanctuary':page('Midnight Aurora','A quiet space within the portfolio.',{index:false}),
+  '/projects/traceforce':page('TraceForce AI Developer Infrastructure','Open-source local-first AI tracing, synthetic replay, durable jobs, local model evaluation and verified database recovery in TraceForce v1.0.0.'),
   '/projects/dukaanos':page('DukaanOS Retail Management','Retail engineering case study covering persistent shop workflows, stock reservation and cancellation integrity.'),
   '/projects/amrutam':page('Amrutam Healthcare Backend','Engineering case study of a healthcare appointment API, transactional booking and a documented release candidate.'),
   '/projects/midnight-aurora':page('Midnight Aurora Engineering Case Study','Explore the portfolio architecture, WebGL rendering, browser experiments and documented V4.7 release verification.'),
