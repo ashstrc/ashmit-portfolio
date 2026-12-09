@@ -1,4 +1,5 @@
 import {projects,slug} from './project-catalogue.js';
+import {staticHosting,StaticServiceNotice} from './StaticServiceNotice.jsx';
 import Awakening from './Awakening.jsx';
 import {readIntro,rememberIntro} from './awakening-data.js';
 import {useFloatingPanel} from './useFloatingPanel.js';
@@ -147,7 +148,7 @@ function App() {
         {detail && !['01','03','04','06','07','08','09','10'].includes(detail.id) && <section className="section wrap detail editorial-detail"><Link to="/projects" className="project-link detail-back">← All projects</Link><header className="detail-heading"><div className="section-label detail-label">{detail.tag}<span>PROJECT / {detail.id}</span></div><h1>{detail.title}<span>.</span></h1><p className="detail-subtitle">{detail.subtitle}</p><div className="detail-meta"><div><span>DOMAIN</span><strong>{detail.category}</strong></div><div><span>PROJECT STATUS</span><strong>{detail.id==='01'?'Development prototype':detail.id==='06'?'R&D concept':detail.link?'Project portfolio':'In development'}</strong></div><div><span>TECHNOLOGIES</span><strong>{detail.skills.length} core tools</strong></div></div><div className="detail-actions">{detail.link && <a className="btn btn-primary" href={detail.link} target="_blank" rel="noopener noreferrer">{detail.button} <Arrow diagonal/></a>}<a className="btn btn-outline" href="#project-overview">Project overview <Arrow/></a></div></header><div className="detail-overview" id="project-overview"><div><span className="section-label">01 / OVERVIEW</span><h2>About the project.</h2><p>{detail.description}</p></div><aside><span className="section-label">02 / TOOLKIT</span><h3>Technical stack</h3><div className="project-skills">{detail.skills.map(s=><Chip key={s}>{s}</Chip>)}</div></aside></div>{<div className={'art detail-art '+detail.artwork}><span className="art-symbol">{detail.mark}</span><span className="art-caption">{detail.tag}</span></div>}<nav className="detail-next" aria-label="More projects"><Link to="/projects">← All projects</Link><Link to={'/projects/'+slug(projects[(projects.indexOf(detail)+1)%projects.length])}><span>Next project</span><strong>{projects[(projects.indexOf(detail)+1)%projects.length].title} →</strong></Link></nav></section>}
         {route==='/evolution'&&<PortfolioEvolution/>}
         {(route==='/journal'||route.startsWith('/journal/'))&&<DeveloperJournal/>}
-        {route==='/guestbook'&&<Guestbook/>}
+        {route==='/guestbook'&&(staticHosting?<StaticServiceNotice service="guestbook"/>:<Guestbook/>)}
         {['/lab','/lab/pathfinding','/lab/neural','/lab/physics','/lab/semantic','/lab/shader','/lab/crypto'].includes(route)&&<EngineeringLab/>}
         {route==='/discoveries'&&<Collection/>}
         {route==='/sanctuary'&&<Sanctuary/>}

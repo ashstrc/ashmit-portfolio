@@ -30,8 +30,12 @@ Open http://localhost:4173. Stop the server with Ctrl+C. The Node server serves 
 
 - The Awakening: first-visit entrance, silent by default, skippable.
 - Thunder and water visual themes, optional companions, synthesized Ryoku Radio, reduced-motion controls.
-- Searchable Project Explorer with eight curated entries, seven technical case studies, resume, certificate previews, engineering laboratory, skill universe, journal and evolution archive.
+- Searchable Project Explorer with nine curated entries, eight technical case studies, resume, certificate previews, engineering laboratory, skill universe, journal and evolution archive.
 - Professional homepage with sampled public GitHub activity and aggregate traffic reporting.
+
+## GitHub Pages (static public site)
+
+The intended free public URL is `https://ashstrc.github.io/`. Keep this repository as the source. A separate public `ashstrc.github.io` repository runs the workflow in `deploy/pages.yml`, builds the public source `main`, runs tests, and deploys only the verified static output. See [one-time setup and verification](docs/GITHUB-PAGES.md). The Pages build keeps the frontend routes and browser features; analytics and guestbook explicitly explain the missing persistent backend without sending API requests. The normal Node build remains unchanged.
 
 ## Deployment and privacy
 
